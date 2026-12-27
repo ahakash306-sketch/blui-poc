@@ -27,6 +27,13 @@ export function TextField({ label, type = 'text', value, onChange, onBlur, icon:
   const input = useRef<HTMLInputElement>(null)
   const [revealed, setRevealed] = useState(false)
   const password = type === 'password'
+  const numeric = type === 'number'
+  const change = (next: string) => {
+    // Reject mixed input as a unit so pasting "1.5" never becomes "15".
+    if (numeric && !/^[0-9]*$/.test(next)) return
+    if (type === 'tel' && (!/^\+?[0-9 ().-]*$/.test(next) || next.replace(/\D/g, '').length > 15)) return
+    onChange(next)
+  }
   const clearable = type === 'search' && value !== '' && !readOnly
   const Action = password ? (revealed ? EyeOff : Eye) : X
   const Indicator = feedback && indicators[feedback.kind]
@@ -34,14 +41,15 @@ export function TextField({ label, type = 'text', value, onChange, onBlur, icon:
   const count = results.filter(rule => rule.met).length
 
   return (
-    <HeroField className="blui-field" type={password && revealed ? 'text' : type}
-      value={value} onChange={onChange} onBlur={onBlur} name={name} autoComplete={autoComplete}
+    <HeroField className="blui-field" type={numeric || (password && revealed) ? 'text' : type}
+      value={value} onChange={change} onBlur={onBlur} name={name} autoComplete={autoComplete}
       isDisabled={disabled} isReadOnly={readOnly} isInvalid={feedback?.kind === 'error'}>
       <div className="field-control" data-filled={value !== ''}>
         {Icon && <Icon aria-hidden size={20} />}
         <div className="field-stack">
           <Label>{label}</Label>
-          <Input ref={input} />
+          <Input ref={input} inputMode={numeric ? 'numeric' : undefined}
+            pattern={numeric ? '[0-9]*' : undefined} />
         </div>
         {(password || clearable) && (
           <button type="button" disabled={disabled} className="field-action"

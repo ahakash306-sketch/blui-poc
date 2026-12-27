@@ -1,6 +1,37 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
+test('quantity rejects non-digits and preserves the previous value on invalid paste', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/#fields')
+  const quantity = page.getByLabel('Quantity')
+  await quantity.pressSequentially('0a2e3-4+')
+  await expect(quantity).toHaveValue('0234')
+  await page.evaluate(() => navigator.clipboard.writeText('1.5'))
+  await quantity.press('Control+a')
+  await quantity.press('Control+v')
+  await expect(quantity).toHaveValue('0234')
+  await page.evaluate(() => navigator.clipboard.writeText('123'))
+  await quantity.press('Control+a')
+  await quantity.press('Control+v')
+  await expect(quantity).toHaveValue('123')
+  await quantity.clear()
+  await expect(quantity).toHaveValue('')
+})
+
+test('phone accepts international formatting and website validates on blur', async ({ page }) => {
+  await page.goto('/#fields')
+  const phone = page.getByLabel('Phone number')
+  await phone.pressSequentially('+91 (987) 654-3210a')
+  await expect(phone).toHaveValue('+91 (987) 654-3210')
+  const website = page.getByLabel('Website')
+  await website.fill('example')
+  await website.press('Tab')
+  await expect(website).toHaveAttribute('aria-invalid', 'true')
+  await website.fill('https://example.com')
+  await expect(website).not.toHaveAttribute('aria-invalid', 'true')
+})
+
 test('floating label, validation and field feedback', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' })
   await page.goto('/#fields')
