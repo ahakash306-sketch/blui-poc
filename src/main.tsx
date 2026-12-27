@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Moon, Sun, Plus, Trash2 } from 'lucide-react'
 import { Button } from './Button'
+import { Fields } from './Fields'
 import './playground.css'
 
 const variants = ['primary', 'secondary', 'tertiary', 'outline', 'ghost', 'danger', 'danger-soft'] as const
 const sizes = ['sm', 'md', 'lg'] as const
 
 function Playground() {
+  const [fields, setFields] = useState(location.hash === '#fields')
   const [dark, setDark] = useState(matchMedia('(prefers-color-scheme: dark)').matches)
   const [content, setContent] = useState('Text')
   const [state, setState] = useState('Ready')
@@ -17,10 +19,15 @@ function Playground() {
     <main className={dark ? 'dark' : 'light'} data-theme={dark ? 'dark' : 'light'}>
       <div className="sheet">
         <header>
-          <h1>blui. <span>Buttons</span></h1>
+          <h1>blui. <span>{fields ? 'Text fields' : 'Buttons'}</span></h1>
           <Button variant="outline" icon={dark ? Sun : Moon} label={dark ? 'Light mode' : 'Dark mode'}
             onPress={() => setDark(!dark)} />
         </header>
+        <nav className="mt-6 flex gap-4" aria-label="Components">
+          <Button label="Buttons" variant={fields ? 'ghost' : 'secondary'} onPress={() => setFields(false)} />
+          <Button label="Text fields" variant={fields ? 'secondary' : 'ghost'} onPress={() => setFields(true)} />
+        </nav>
+        {fields ? <Fields /> : <>
         <div className="controls">
           <label>Content
             <select value={content} onChange={event => setContent(event.target.value)}>
@@ -54,6 +61,7 @@ function Playground() {
             </div>
           )
         })}
+        </>}
       </div>
     </main>
   )

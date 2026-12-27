@@ -1,0 +1,97 @@
+@import "./field-tokens.css";
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  align-items: start;
+}
+.blui-field {
+  width: 100%;
+  min-width: 0;
+  gap: .375rem;
+  color: var(--blui-field-text);
+}
+.field-control {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 3.5rem;
+  padding: .375rem 1rem;
+  border-radius: .75rem;
+  background: var(--blui-field-background);
+  box-shadow: inset 0 0 0 1px var(--blui-field-border);
+}
+@media (min-width: 48rem) { .field-control { border-radius: .625rem; } }
+@media (min-width: 64rem) { .field-control { border-radius: .5rem; } }
+.field-control:hover {
+  background: var(--blui-field-background-hover);
+  box-shadow: inset 0 0 0 1px var(--blui-field-border-hover);
+}
+.field-control:focus-within { box-shadow: inset 0 0 0 2px var(--blui-field-border-focus); }
+.blui-field[data-invalid] .field-control { box-shadow: inset 0 0 0 2px var(--blui-field-border-error); }
+.blui-field[data-readonly] .field-control { background: var(--blui-field-background-readonly); }
+.blui-field[data-disabled] .field-control {
+  background: var(--blui-field-background-disabled);
+  box-shadow: inset 0 0 0 1px var(--blui-field-border-disabled);
+  color: var(--blui-field-text-disabled);
+}
+.field-stack {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding-top: 1rem;
+}
+.field-stack .label {
+  position: absolute;
+  top: .5rem;
+  left: 0;
+  font: 400 1rem/1.5rem "Figtree Variable", sans-serif;
+  color: var(--blui-field-label);
+  transition: top 160ms, font-size 160ms, line-height 160ms;
+}
+.field-control:is(:focus-within, [data-filled=true]) .label,
+.field-control:has(input:autofill) .label {
+  top: 0;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1rem;
+}
+.field-stack .input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: inherit;
+  font: 400 1rem/1.5rem "Figtree Variable", sans-serif;
+}
+.field-stack input::-webkit-search-cancel-button { appearance: none; }
+.field-action {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline: -12px;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.field-action:focus-visible { outline: 2px solid var(--blui-focus-ring); }
+.blui-field svg { flex-shrink: 0; }
+.field-feedback, .field-description, .field-description li {
+  color: var(--blui-field-helper);
+  font: 400 .875rem/1.25rem "Figtree Variable", sans-serif;
+  overflow-wrap: anywhere;
+}
+.field-description, .field-feedback.error { padding-inline: .25rem; }
+.field-feedback, .field-description li { display: flex; gap: .5rem; align-items: center; }
+.field-description li { margin-top: .25rem; }
+.field-feedback.error { color: var(--blui-feedback-error-text); }
+.field-feedback.warning { color: var(--blui-feedback-warning-text); }
+.field-feedback.success, .field-description li.success { color: var(--blui-feedback-success-text); }
+@media (prefers-reduced-motion: reduce) { .field-stack .label { transition: none; } }

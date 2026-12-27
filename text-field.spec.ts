@@ -1,0 +1,55 @@
+import { expect, test } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+
+test('floating label, validation and field feedback', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' })
+  await page.goto('/#fields')
+  const email = page.getByLabel('Email address')
+  const label = page.getByText('Email address', { exact: true })
+  await expect(label).toHaveCSS('font-size', '16px')
+  await email.focus()
+  await expect(label).toHaveCSS('font-size', '12px')
+  await email.fill('alex@')
+  await page.keyboard.press('Tab')
+  await expect(email).toHaveAttribute('aria-invalid', 'true')
+  await expect(email).toHaveAccessibleDescription('Enter a valid email address.')
+  await expect(label).toHaveCSS('font-size', '12px')
+  await email.fill('alex@example.com')
+  await expect(email).toHaveAccessibleDescription('Use your work email.')
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await email.clear()
+  await page.keyboard.press('Tab')
+  await expect(label).toHaveCSS('font-size', '16px')
+})
+
+test('password checklist and accessible actions', async ({ page }) => {
+  await page.goto('/#fields')
+  const password = page.getByLabel('Create password')
+  await password.fill('example1')
+  await expect(page.getByText('2 of 3 requirements met')).toBeVisible()
+  await password.fill('example1!')
+  await expect(page.getByText('3 of 3 requirements met')).toBeVisible()
+  await page.getByRole('button', { name: 'Show password' }).click()
+  await expect(password).toHaveAttribute('type', 'text')
+  await page.getByRole('button', { name: 'Hide password' }).click()
+  await expect(password).toHaveAttribute('type', 'password')
+  const search = page.getByRole('searchbox')
+  await search.fill('Design')
+  await page.getByRole('button', { name: 'Clear search' }).click()
+  await expect(search).toHaveValue('')
+  await expect(search).toBeFocused()
+})
+
+test('responsive field geometry and accessibility in both themes', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/#fields')
+  for (const [width, radius] of [[1440, 8], [1280, 8], [768, 10], [320, 12]]) {
+    await page.setViewportSize({ width, height: 900 })
+    await expect(page.locator('.field-control').first()).toHaveCSS('border-radius', radius + 'px')
+    await expect(page.locator('.field-control').first()).toHaveCSS('height', '56px')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+  }
+  expect((await new AxeBuilder({ page }).analyze()).violations.map(v => v.id)).toEqual([])
+  await page.getByRole('button', { name: 'Dark mode' }).click()
+  expect((await new AxeBuilder({ page }).analyze()).violations.map(v => v.id)).toEqual([])
+})

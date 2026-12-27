@@ -1,0 +1,37 @@
+:root {
+  --blui-feedback-success-text: #166534;
+  --blui-feedback-warning-text: #92400e;
+  --blui-field-background: #ffffff;
+  --blui-field-background-hover: #fafafa;
+  --blui-field-background-disabled: #f5f5f5;
+  --blui-field-background-readonly: #fafafa;
+  --blui-field-border: #737373;
+  --blui-field-border-hover: #404040;
+  --blui-field-border-focus: #2348d9;
+  --blui-field-border-error: #b91c1c;
+  --blui-field-border-disabled: #d4d4d4;
+  --blui-field-text: #101010;
+  --blui-field-placeholder: #525252;
+  --blui-field-text-disabled: #737373;
+  --blui-field-label: #404040;
+  --blui-field-helper: #525252;
+}
+
+.dark {
+  --blui-feedback-success-text: #bbf7d0;
+  --blui-feedback-warning-text: #fde68a;
+  --blui-field-background: #1c1c1c;
+  --blui-field-background-hover: #292929;
+  --blui-field-background-disabled: #292929;
+  --blui-field-background-readonly: #1c1c1c;
+  --blui-field-border: #737373;
+  --blui-field-border-hover: #d4d4d4;
+  --blui-field-border-focus: #99b2ff;
+  --blui-field-border-error: #fca5a5;
+  --blui-field-border-disabled: #404040;
+  --blui-field-text: #f5f5f5;
+  --blui-field-placeholder: #a3a3a3;
+  --blui-field-text-disabled: #737373;
+  --blui-field-label: #d4d4d4;
+  --blui-field-helper: #a3a3a3;
+}
