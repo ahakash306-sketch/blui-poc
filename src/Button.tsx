@@ -15,7 +15,7 @@ export function Button({ label, icon: Icon, iconOnly, isPending, ...props }: Pro
   return (
     <HeroButton {...props} type="button" className="blui-button"
       isIconOnly={iconOnly} aria-label={iconOnly ? label : undefined}
-      isPending={isPending} aria-busy={isPending}>
+      isPending={isPending}>
       {Symbol && <Symbol aria-hidden className={isPending ? 'loading' : undefined} />}
       {!iconOnly && label}
     </HeroButton>
