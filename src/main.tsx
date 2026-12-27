@@ -44,7 +44,7 @@ function Playground() {
               <span>{variant}</span>
               {sizes.map(size => (
                 <Button key={size} variant={variant} size={size}
-                  label={label}
+                  label={state === 'Loading' ? (danger ? 'Deleting…' : 'Adding…') : label}
                   {...(content === 'Icon only'
                     ? { icon, iconOnly: true as const }
                     : { icon: content === 'Text' ? undefined : icon })}
@@ -54,7 +54,6 @@ function Playground() {
             </div>
           )
         })}
-        <footer>Colors and corner radii are provisional.</footer>
       </div>
     </main>
   )

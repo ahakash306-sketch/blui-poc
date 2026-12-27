@@ -1,6 +1,35 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
+test('blui dimensions and interaction colors match the foundation examples', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+  await page.goto('/')
+  const buttons = page.getByRole('button', { name: 'Add' })
+  for (const [width, heights, radii] of [
+    [1440, [32, 40, 48], [6, 8, 12]],
+    [1280, [32, 40, 48], [6, 8, 12]],
+    [768, [40, 44, 48], [8, 10, 16]],
+    [360, [44, 48, 48], [8, 12, 20]]
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 })
+    for (const i of [0, 1, 2]) {
+      await expect(buttons.nth(i)).toHaveCSS('height', heights[i] + 'px')
+      await expect(buttons.nth(i)).toHaveCSS('border-radius', radii[i] + 'px')
+    }
+  }
+  const primary = buttons.nth(1)
+  await expect(primary).toHaveCSS('font-family', /Figtree/)
+  await expect(primary).toHaveCSS('font-weight', '600')
+  await expect(primary).toHaveCSS('background-color', 'rgb(35, 72, 217)')
+  await primary.hover()
+  await expect(primary).toHaveCSS('background-color', 'rgb(29, 56, 173)')
+  await page.mouse.down()
+  await expect(primary).toHaveCSS('background-color', 'rgb(25, 47, 137)')
+  await page.mouse.up()
+  await page.getByRole('button', { name: 'Dark mode' }).click()
+  await expect(primary).toHaveCSS('background-color', 'rgb(153, 178, 255)')
+})
+
 test('keyboard activation and unavailable states', async ({ page }) => {
   await page.goto('/')
   const buttons = page.getByRole('button', { name: 'Add' })

@@ -1,15 +1,15 @@
 main {
   min-height: 100dvh;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Google Sans Flex Variable", sans-serif;
+  background: var(--blui-surface-canvas);
+  color: var(--blui-text-primary);
+  font-family: "Figtree Variable", sans-serif;
   padding: 2rem 1rem;
 }
 .dark { color-scheme: dark; }
 .sheet { max-width: 52rem; margin: auto; }
 header, .controls, label { display: flex; align-items: center; gap: .75rem; }
 header { justify-content: space-between; }
-h1 { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -.04em; }
+h1 { font-family: "Google Sans Flex Variable", sans-serif; font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -.04em; }
 h1 span { font-weight: 500; }
 .controls { margin-top: 2rem; flex-wrap: wrap; gap: 1rem; }
 select {
@@ -35,6 +35,6 @@ p, footer { margin-block: 1rem; font-size: .875rem; }
   .grid-row { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
   .grid-row span:first-child { grid-column: 1 / -1; }
   .headings span:first-child { display: none; }
-  .grid-row button { max-width: 100%; padding-inline: .25rem; }
+  .grid-row button { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
   h1 span { display: block; }
 }

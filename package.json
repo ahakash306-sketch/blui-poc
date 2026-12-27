@@ -17,6 +17,7 @@
   },
   "homepage": "https://github.com/ahakash306-sketch/blui-poc#readme",
   "dependencies": {
+    "@fontsource-variable/figtree": "6.0.0",
     "@fontsource-variable/google-sans-flex": "6.0.1",
     "@heroui/react": "3.2.9",
     "@heroui/styles": "3.2.9",

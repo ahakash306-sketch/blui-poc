@@ -1,10 +1,19 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 @import "@fontsource-variable/google-sans-flex/index.css";
+@import "@fontsource-variable/figtree/index.css";
+@import "./tokens.css";
 
 .blui-button {
-  font-family: "Google Sans Flex Variable", sans-serif;
-  border-radius: .75rem;
+  font: 600 .875rem/1.25rem "Figtree Variable", sans-serif;
+  border-radius: var(--radius);
+  background: var(--fill);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--edge, transparent);
+  border: 0;
+  opacity: 1;
+  transform: none;
+  scale: none;
   gap: .5rem;
   height: auto;
   min-height: var(--height);
@@ -17,22 +26,87 @@
   position: absolute;
   inset: min(0px, (var(--height) - 2.75rem) / 2);
 }
-.blui-button.button--sm { --height: 2.75rem; --padding: .75rem; }
-.blui-button.button--md { --height: 3rem; --padding: 1rem; }
-.blui-button.button--lg { --height: 3rem; --padding: 1.25rem; }
+.blui-button.button--sm { --height: 2.75rem; --padding: .75rem; --radius: .5rem; --icon: 1rem; }
+.blui-button.button--md { --height: 3rem; --padding: 1rem; --radius: .75rem; --icon: 1.25rem; }
+.blui-button.button--lg {
+  --height: 3rem;
+  --padding: 1.25rem;
+  --radius: 1.25rem;
+  --icon: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.blui-button > svg { width: var(--icon); height: var(--icon); flex-shrink: 0; }
 .blui-button:not(.button--icon-only) { padding-inline: var(--padding); }
 .blui-button.button--icon-only { width: var(--height); padding: 0; }
 @media (min-width: 48rem) {
   .blui-button.button--sm { --height: 2.5rem; }
-  .blui-button.button--md { --height: 2.75rem; }
+  .blui-button.button--md { --height: 2.75rem; --radius: .625rem; }
+  .blui-button.button--lg { --radius: 1rem; }
 }
 @media (min-width: 64rem) {
-  .blui-button.button--sm { --height: 2rem; }
-  .blui-button.button--md { --height: 2.5rem; }
+  .blui-button.button--sm { --height: 2rem; --radius: .375rem; }
+  .blui-button.button--md { --height: 2.5rem; --radius: .5rem; }
+  .blui-button.button--lg { --radius: .75rem; }
+}
+.blui-button.button--primary {
+  --fill: var(--blui-action-primary-default);
+  --hover: var(--blui-action-primary-hover);
+  --pressed: var(--blui-action-primary-pressed);
+  --ink: var(--blui-action-primary-text);
+  --disabled: var(--blui-action-primary-disabled);
+  --disabled-ink: var(--blui-action-primary-text-disabled);
+}
+.blui-button.button--secondary {
+  --fill: var(--blui-action-secondary-default);
+  --hover: var(--blui-action-secondary-hover);
+  --pressed: var(--blui-action-secondary-pressed);
+  --ink: var(--blui-action-secondary-text);
+  --disabled: var(--blui-action-secondary-disabled);
+  --disabled-ink: var(--blui-action-secondary-text-disabled);
+}
+.blui-button.button--tertiary {
+  --fill: var(--blui-action-tertiary-default);
+  --hover: var(--blui-action-tertiary-hover);
+  --pressed: var(--blui-action-tertiary-pressed);
+  --ink: var(--blui-action-tertiary-text);
+  --disabled: var(--blui-action-tertiary-disabled);
+  --disabled-ink: var(--blui-action-tertiary-text-disabled);
+}
+.blui-button.button--danger {
+  --fill: var(--blui-action-destructive-default);
+  --hover: var(--blui-action-destructive-hover);
+  --pressed: var(--blui-action-destructive-pressed);
+  --ink: var(--blui-action-destructive-text);
+  --disabled: var(--blui-action-destructive-disabled);
+  --disabled-ink: var(--blui-action-destructive-text-disabled);
+}
+.blui-button.button--outline { --edge: var(--blui-border-strong); }
+.blui-button.button--danger-soft {
+  --fill: var(--blui-feedback-error-surface);
+  --ink: var(--blui-feedback-error-text);
+}
+.blui-button:is([data-hovered], [data-pressed]):not([data-pending], :disabled) {
+  background: var(--hover, var(--blui-surface-hover));
+}
+.blui-button[data-pressed]:not([data-pending], :disabled) {
+  background: var(--pressed, var(--blui-surface-pressed));
+}
+.blui-button.button--danger-soft:is([data-hovered], [data-pressed]) {
+  --edge: var(--blui-feedback-error-border);
+}
+.blui-button:disabled {
+  background: var(--disabled, var(--blui-surface-disabled));
+  color: var(--disabled-ink, var(--blui-text-disabled));
+  opacity: 1;
+}
+.blui-button:is(.button--outline, .button--danger-soft):disabled {
+  --edge: var(--blui-border-disabled);
 }
 .blui-button:focus-visible {
-  outline: 3px solid var(--foreground);
-  outline-offset: 3px;
+  outline: 2px solid var(--blui-focus-ring);
+  outline-offset: 2px;
+  --edge: transparent;
 }
 .loading { animation: spin 1s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
