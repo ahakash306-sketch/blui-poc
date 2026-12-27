@@ -1,11 +1,17 @@
 import { useRef, useState } from 'react'
-import { Description, FieldError, Input, Label, TextField as HeroField } from '@heroui/react'
+import { Description, FieldError, Input, Label, TextArea, TextField as HeroField } from '@heroui/react'
+import { getCountries, getCountryCallingCode, type CountryCode } from 'libphonenumber-js'
+import { ChevronDown } from 'lucide-react'
 import { Circle, CircleAlert, CircleCheck, Eye, EyeOff, Info, LoaderCircle, TriangleAlert, X, type LucideIcon } from 'lucide-react'
 import './text-field.css'
 
 const indicators = { helper: Info, error: CircleAlert, warning: TriangleAlert, success: CircleCheck, loading: LoaderCircle }
 type Feedback = { kind: keyof typeof indicators; message: string }
 type Rule = { label: string; passes: (value: string) => boolean }
+const regionNames = new Intl.DisplayNames(['en'], { type: 'region' })
+const countries = getCountries().map(code => ({
+  code, name: regionNames.of(code) ?? code, prefix: '+' + getCountryCallingCode(code)
+})).sort((a, b) => a.name.localeCompare(b.name))
 
 type Props = {
   label: string
@@ -20,18 +26,26 @@ type Props = {
   readOnly?: boolean
   autoComplete?: string
   name?: string
+  rows?: number
+  country?: CountryCode
+  onCountryChange?: (country: CountryCode) => void
 }
 
 export function TextField({ label, type = 'text', value, onChange, onBlur, icon: Icon, feedback,
-  rules = [], disabled, readOnly, autoComplete, name }: Props) {
+  rules = [], disabled, readOnly, autoComplete, name, rows, country, onCountryChange }: Props) {
   const input = useRef<HTMLInputElement>(null)
   const [revealed, setRevealed] = useState(false)
   const password = type === 'password'
   const numeric = type === 'number'
+  const prefix = type === 'tel' && country ? '+' + getCountryCallingCode(country) : ''
   const change = (next: string) => {
     // Reject mixed input as a unit so pasting "1.5" never becomes "15".
     if (numeric && !/^[0-9]*$/.test(next)) return
-    if (type === 'tel' && (!/^\+?[0-9 ().-]*$/.test(next) || next.replace(/\D/g, '').length > 15)) return
+    if (type === 'tel') {
+      if (prefix && next.startsWith(prefix)) next = next.slice(prefix.length).trimStart()
+      if ((prefix && next.includes('+')) || !/^\+?[0-9 ().-]*$/.test(next)) return
+      if (next.replace(/\D/g, '').length + Math.max(0, prefix.length - 1) > 15) return
+    }
     onChange(next)
   }
   const clearable = type === 'search' && value !== '' && !readOnly
@@ -44,12 +58,24 @@ export function TextField({ label, type = 'text', value, onChange, onBlur, icon:
     <HeroField className="blui-field" type={numeric || (password && revealed) ? 'text' : type}
       value={value} onChange={change} onBlur={onBlur} name={name} autoComplete={autoComplete}
       isDisabled={disabled} isReadOnly={readOnly} isInvalid={feedback?.kind === 'error'}>
-      <div className="field-control" data-filled={value !== ''}>
+      <div className="field-control" data-filled={value !== ''} data-multiline={!!rows}>
+        {prefix && (
+          <div className="country-code">
+            <span aria-hidden>{prefix}</span><ChevronDown size={16} aria-hidden />
+            <select aria-label="Country calling code" name="country" value={country}
+              disabled={disabled || readOnly || !onCountryChange} autoComplete="tel-country-code"
+              onChange={event => onCountryChange?.(event.target.value as CountryCode)}>
+              {countries.map(item => <option key={item.code} value={item.code}>{item.name} {item.prefix}</option>)}
+            </select>
+          </div>
+        )}
         {Icon && <Icon aria-hidden size={20} />}
         <div className="field-stack">
           <Label>{label}</Label>
-          <Input ref={input} inputMode={numeric ? 'numeric' : undefined}
-            pattern={numeric ? '[0-9]*' : undefined} />
+          {rows ? <TextArea rows={rows} /> : (
+            <Input ref={input} inputMode={numeric ? 'numeric' : undefined}
+              pattern={numeric ? '[0-9]*' : undefined} />
+          )}
         </div>
         {(password || clearable) && (
           <button type="button" disabled={disabled} className="field-action"

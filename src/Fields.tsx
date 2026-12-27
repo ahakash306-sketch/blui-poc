@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, Lock, Mail, Phone, Search } from 'lucide-react'
+import { Link, Lock, Mail, Search } from 'lucide-react'
+import type { CountryCode } from 'libphonenumber-js'
 import { TextField } from './TextField'
 
 const rules = [
@@ -10,6 +11,7 @@ const rules = [
 
 export function Fields() {
   const [values, setValues] = useState<Record<string, string>>({})
+  const [country, setCountry] = useState<CountryCode>('IN')
   const [touched, setTouched] = useState<Record<string, boolean>>({})
   const markTouched = (name: string) => () => setTouched(prev => ({ ...prev, [name]: true }))
   const bind = (name: string) => ({
@@ -32,7 +34,8 @@ export function Fields() {
       <TextField {...bind('password')} label="Create password" type="password" autoComplete="new-password"
         icon={Lock} rules={rules} />
       <TextField {...bind('search')} label="Search" type="search" icon={Search} />
-      <TextField {...bind('phone')} label="Phone number" type="tel" icon={Phone} autoComplete="tel"
+      <TextField {...bind('phone')} label="Phone number" type="tel" country={country}
+        onCountryChange={setCountry} autoComplete="tel-national"
         onBlur={markTouched('phone')}
         feedback={invalidPhone ? { kind: 'error', message: 'Enter a phone number with digits.' } : undefined} />
       <TextField {...bind('website')} label="Website" type="url" icon={Link} autoComplete="url"
@@ -40,6 +43,7 @@ export function Fields() {
         feedback={invalidWebsite ? { kind: 'error', message: 'Enter a full URL, such as https://example.com.' } : undefined} />
       <TextField {...bind('quantity')} label="Quantity" type="number"
         feedback={{ kind: 'helper', message: 'Whole numbers only.' }} />
+      <TextField {...bind('message')} label="Message" rows={4} />
     </section>
   )
 }

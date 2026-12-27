@@ -22,14 +22,30 @@ test('quantity rejects non-digits and preserves the previous value on invalid pa
 test('phone accepts international formatting and website validates on blur', async ({ page }) => {
   await page.goto('/#fields')
   const phone = page.getByLabel('Phone number')
-  await phone.pressSequentially('+91 (987) 654-3210a')
-  await expect(phone).toHaveValue('+91 (987) 654-3210')
+  const country = page.getByLabel('Country calling code')
+  await expect(country).toHaveValue('IN')
+  await phone.pressSequentially('(987) 654-3210a')
+  await expect(phone).toHaveValue('(987) 654-3210')
+  await country.selectOption('GB')
+  await expect(page.getByText('+44', { exact: true })).toBeVisible()
+  await expect(phone).toHaveValue('(987) 654-3210')
+  await phone.fill('+44 1234567890')
+  await expect(phone).toHaveValue('1234567890')
   const website = page.getByLabel('Website')
   await website.fill('example')
   await website.press('Tab')
   await expect(website).toHaveAttribute('aria-invalid', 'true')
   await website.fill('https://example.com')
   await expect(website).not.toHaveAttribute('aria-invalid', 'true')
+})
+
+test('multiline message retains line breaks and the floating label', async ({ page }) => {
+  await page.goto('/#fields')
+  const message = page.getByLabel('Message')
+  await message.fill('First line\nSecond line')
+  await message.press('Tab')
+  await expect(message).toHaveValue('First line\nSecond line')
+  await expect(page.getByText('Message', { exact: true })).toHaveCSS('font-size', '12px')
 })
 
 test('floating label, validation and field feedback', async ({ page }) => {

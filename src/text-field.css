@@ -58,7 +58,8 @@
   font-weight: 600;
   line-height: 1rem;
 }
-.field-stack .input {
+.field-control[data-filled=true] .label { transition: none; }
+.field-stack .input, .field-stack textarea {
   display: block;
   width: 100%;
   min-width: 0;
@@ -71,6 +72,25 @@
   color: inherit;
   font: 400 1rem/1.5rem "Figtree Variable", sans-serif;
 }
+.field-control[data-multiline=true] { padding-block: 1rem; }
+.field-stack textarea { height: auto; resize: vertical; min-height: 3rem; }
+.country-code {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  min-height: 44px;
+  padding-right: .75rem;
+  border-right: 1px solid var(--blui-field-border);
+}
+.country-code select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.country-code:focus-within { outline: 2px solid var(--blui-focus-ring); outline-offset: 2px; }
 .field-stack input::-webkit-search-cancel-button { appearance: none; }
 .field-action {
   display: grid;
