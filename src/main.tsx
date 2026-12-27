@@ -1,0 +1,63 @@
+import { useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { Moon, Sun, Plus, Trash2 } from 'lucide-react'
+import { Button } from './Button'
+import './playground.css'
+
+const variants = ['primary', 'secondary', 'tertiary', 'outline', 'ghost', 'danger', 'danger-soft'] as const
+const sizes = ['sm', 'md', 'lg'] as const
+
+function Playground() {
+  const [dark, setDark] = useState(matchMedia('(prefers-color-scheme: dark)').matches)
+  const [content, setContent] = useState('Text')
+  const [state, setState] = useState('Ready')
+  const [feedback, setFeedback] = useState('')
+
+  return (
+    <main className={dark ? 'dark' : 'light'} data-theme={dark ? 'dark' : 'light'}>
+      <div className="sheet">
+        <header>
+          <h1>blui. <span>Buttons</span></h1>
+          <Button variant="outline" icon={dark ? Sun : Moon} label={dark ? 'Light mode' : 'Dark mode'}
+            onPress={() => setDark(!dark)} />
+        </header>
+        <div className="controls">
+          <label>Content
+            <select value={content} onChange={event => setContent(event.target.value)}>
+              <option>Text</option><option>Icon + text</option><option>Icon only</option>
+            </select>
+          </label>
+          <label>State
+            <select value={state} onChange={event => setState(event.target.value)}>
+              <option>Ready</option><option>Disabled</option><option>Loading</option>
+            </select>
+          </label>
+        </div>
+        <p role="status">{state === 'Ready' ? feedback || 'Press a button or use Tab, Enter and Space.' : state}</p>
+        <div className="grid-row headings"><span>Variant</span>{sizes.map(size => <span key={size}>{size}</span>)}</div>
+        {variants.map(variant => {
+          const danger = variant.startsWith('danger')
+          const label = danger ? 'Delete' : 'Add'
+          const icon = danger ? Trash2 : Plus
+          return (
+            <div className="grid-row" key={variant}>
+              <span>{variant}</span>
+              {sizes.map(size => (
+                <Button key={size} variant={variant} size={size}
+                  label={label}
+                  {...(content === 'Icon only'
+                    ? { icon, iconOnly: true as const }
+                    : { icon: content === 'Text' ? undefined : icon })}
+                  isDisabled={state === 'Disabled'} isPending={state === 'Loading'}
+                  onPress={() => setFeedback(`${label} · ${variant} · ${size}`)} />
+              ))}
+            </div>
+          )
+        })}
+        <footer>Colors and corner radii are provisional.</footer>
+      </div>
+    </main>
+  )
+}
+
+createRoot(document.getElementById('root')!).render(<Playground />)

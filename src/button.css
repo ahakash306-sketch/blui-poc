@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@import "@fontsource-variable/google-sans-flex/index.css";
+
+.blui-button {
+  font-family: "Google Sans Flex Variable", sans-serif;
+  border-radius: .75rem;
+  gap: .5rem;
+  height: auto;
+  min-height: var(--height);
+  min-width: var(--height);
+  position: relative;
+  white-space: normal;
+}
+.blui-button::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, (var(--height) - 2.75rem) / 2);
+}
+.blui-button.button--sm { --height: 2.75rem; --padding: .75rem; }
+.blui-button.button--md { --height: 3rem; --padding: 1rem; }
+.blui-button.button--lg { --height: 3rem; --padding: 1.25rem; }
+.blui-button:not(.button--icon-only) { padding-inline: var(--padding); }
+.blui-button.button--icon-only { width: var(--height); padding: 0; }
+@media (min-width: 48rem) {
+  .blui-button.button--sm { --height: 2.5rem; }
+  .blui-button.button--md { --height: 2.75rem; }
+}
+@media (min-width: 64rem) {
+  .blui-button.button--sm { --height: 2rem; }
+  .blui-button.button--md { --height: 2.5rem; }
+}
+.blui-button:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 3px;
+}
+.loading { animation: spin 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .blui-button, .blui-button * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    scale: none !important;
+  }
+}

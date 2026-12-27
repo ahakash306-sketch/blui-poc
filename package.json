@@ -1,0 +1,40 @@
+{
+  "name": "blui-poc",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "test": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahakash306-sketch/blui-poc.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/ahakash306-sketch/blui-poc/issues"
+  },
+  "homepage": "https://github.com/ahakash306-sketch/blui-poc#readme",
+  "dependencies": {
+    "@fontsource-variable/google-sans-flex": "6.0.1",
+    "@heroui/react": "3.2.9",
+    "@heroui/styles": "3.2.9",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  },
+  "private": true
+}
