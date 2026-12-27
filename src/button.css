@@ -81,6 +81,10 @@
   --disabled: var(--blui-action-destructive-disabled);
   --disabled-ink: var(--blui-action-destructive-text-disabled);
 }
+.blui-button:is(.button--outline, .button--ghost) {
+  --fill: transparent;
+  --ink: var(--blui-text-primary);
+}
 .blui-button.button--outline { --edge: var(--blui-border-strong); }
 .blui-button.button--danger-soft {
   --fill: var(--blui-feedback-error-surface);

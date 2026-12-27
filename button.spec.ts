@@ -28,6 +28,9 @@ test('blui dimensions and interaction colors match the foundation examples', asy
   await page.mouse.up()
   await page.getByRole('button', { name: 'Dark mode' }).click()
   await expect(primary).toHaveCSS('background-color', 'rgb(153, 178, 255)')
+  for (const index of [9, 12]) {
+    await expect(buttons.nth(index)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  }
 })
 
 test('keyboard activation and unavailable states', async ({ page }) => {
