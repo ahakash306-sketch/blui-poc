@@ -15,7 +15,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - run: npm test -- --reporter=github,line
       - name: Report browser failures
         if: failure()
         run: |
