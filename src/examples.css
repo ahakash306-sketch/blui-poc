@@ -1,0 +1,12 @@
+.example-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--blui-form-gap);
+  width: min(100%, 480px);
+  margin: var(--blui-section-gap) auto 0;
+}
+.example-stack:has(.blui-accordion) { max-width: 400px; }
+.example-stack h2 { font: 600 var(--blui-heading-size)/var(--blui-heading-line) "Google Sans Flex Variable", sans-serif; }
+.example-stack label { flex-wrap: wrap; }
+.example-stack select { margin-left: auto; }
+.avatar-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }

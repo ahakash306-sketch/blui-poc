@@ -1,6 +1,6 @@
 # blui next steps
 
-Start from `feat/signup-form`. Buttons and Text Fields are ready for review, including Text Area and the phone country selector. Select and the searchable country picker are ready for review. Keep library publishing and Code Connect for the batch release.
+Start from `feat/accordion-alert-avatar`. Buttons and Text Fields are ready for review, including Text Area and the phone country selector. Select and the searchable country picker are ready for review. Keep library publishing and Code Connect for the batch release.
 
 1. **Select and searchable country picker.** Review the standalone Select and Phone picker. Confirm keyboard navigation, empty results, mobile layout and focus after selection.
 2. **Checkbox, radio group and switch.** Cover independent choices, one choice per group and immediate settings. Include disabled states, visible focus and accessible group labels.
@@ -8,6 +8,6 @@ Start from `feat/signup-form`. Buttons and Text Fields are ready for review, inc
 4. **Token updates.** Try a manual Figma export that generates CSS changes for review in GitHub. Test a single color change before expanding the workflow.
 5. **Batch release.** Review the library, publish the approved components with an editor account and connect them to React through Code Connect.
 
-After the form review, continue with accordions, alerts and avatars.
+Review Accordion, Alert, Alert Dialog and Avatar in both themes. Check single and multiple expansion, dialog focus return and avatar fallbacks.
 
 For each component, create the Figma examples and usage guide, implement the React playground and run browser checks before moving on.

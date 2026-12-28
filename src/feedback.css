@@ -1,0 +1,71 @@
+.blui-alert {
+  --tone: var(--blui-text-primary);
+  --indicator: var(--tone);
+  align-items: center;
+  gap: var(--blui-icon-gap);
+  padding: 12px 16px;
+  background: var(--blui-field-background);
+  border-radius: var(--blui-card-radius);
+  box-shadow: none;
+  overflow-wrap: anywhere;
+  font: 400 16px/24px "Figtree Variable", sans-serif;
+}
+.blui-alert[data-tone=info] { --tone: var(--blui-action-tertiary-text); }
+.blui-alert[data-tone=success] { --tone: var(--blui-feedback-success-text); --indicator: var(--blui-success-strong); }
+.blui-alert[data-tone=warning] { --tone: var(--blui-feedback-warning-text); --indicator: var(--blui-warning-strong); }
+.blui-alert[data-tone=error] { --tone: var(--blui-field-border-error); }
+.blui-alert .alert__indicator { color: var(--indicator); padding: 0; flex-shrink: 0; }
+.blui-alert .alert__content { min-width: 0; gap: 4px; }
+.blui-alert .alert__title { color: var(--tone); font: inherit; font-weight: 600; margin: 0; }
+.blui-alert .alert__description { color: var(--blui-field-label); font: inherit; }
+.blui-alert .blui-button { flex-shrink: 0; max-width: 45%; overflow-wrap: anywhere; }
+.blui-alert:is([data-tone=success],[data-tone=warning]) .button--primary {
+  --fill: var(--indicator);
+  --ink: var(--blui-on-strong);
+  --hover: color-mix(in srgb, var(--indicator) 90%, var(--blui-text-primary));
+  --pressed: color-mix(in srgb, var(--indicator) 80%, var(--blui-text-primary));
+}
+.blui-alert .button--ghost { color: var(--indicator); }
+.blui-backdrop { background: rgb(0 0 0 / .4); }
+.blui-dialog-container { padding: 16px; }
+.blui-dialog {
+  width: min(100%, 360px);
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  position: relative;
+  padding: var(--blui-modal-padding);
+  gap: var(--blui-form-gap);
+  background: var(--blui-field-background);
+  color: var(--blui-text-primary);
+  border-radius: var(--blui-modal-radius);
+  box-shadow: var(--blui-modal-shadow);
+  font: 400 16px/24px "Figtree Variable", sans-serif;
+}
+.blui-dialog .modal__header { display: flex; flex-direction: column; gap: 12px; padding: 0; }
+.blui-dialog[data-align=center] .modal__header { align-items: center; text-align: center; }
+.blui-dialog .modal__heading { color: var(--blui-text-primary); font: 600 16px/24px "Figtree Variable", sans-serif; }
+.blui-dialog .modal__heading + div { color: var(--blui-field-label); }
+.blui-dialog .modal__icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--blui-feedback-error-surface);
+  color: var(--blui-field-border-error);
+}
+.blui-dialog .button--ghost { position: absolute; top: 8px; right: 8px; }
+.blui-dialog .modal__footer { display: flex; gap: 8px; padding: 0; margin-top: 0; }
+.blui-dialog .modal__footer:not([data-layout=actions]) button { flex: 1 1 0; }
+.blui-dialog .modal__footer button { min-height: 44px; }
+.blui-dialog .modal__footer[data-layout=vertical] { flex-direction: column-reverse; }
+.blui-dialog .modal__footer[data-layout=vertical] button { width: 100%; }
+@media (max-width: 47.99rem) {
+  .blui-dialog .modal__footer { flex-direction: column-reverse; }
+  .blui-dialog .modal__footer button { width: 100%; }
+}
+.blui-dialog-container[data-entering] { animation: dialog-in var(--blui-dialog-enter) var(--blui-enter-easing); }
+.blui-dialog-container[data-exiting] { animation: dialog-in var(--blui-dialog-exit) var(--blui-exit-easing) reverse; }
+@keyframes dialog-in { from { transform: translateY(8px); opacity: 0; } }
+.blui-dialog svg { stroke-width: 1.5; }

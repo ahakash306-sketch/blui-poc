@@ -4,7 +4,7 @@ import { LoaderCircle, type LucideIcon } from 'lucide-react'
 import './button.css'
 import './iconMotion.js'
 
-type Props = Pick<ComponentProps<typeof HeroButton>, 'type' | 'size' | 'variant' | 'onPress' | 'isDisabled' | 'isPending'> & {
+type Props = Pick<ComponentProps<typeof HeroButton>, 'autoFocus' | 'type' | 'size' | 'variant' | 'onPress' | 'isDisabled' | 'isPending'> & {
   label: string
 } & (
   | { icon?: LucideIcon; iconOnly?: false }

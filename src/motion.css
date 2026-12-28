@@ -4,6 +4,8 @@
   --blui-toggle-duration: 160ms;
   --blui-popover-duration: 200ms;
   --blui-popover-exit-duration: 140ms;
+  --blui-dialog-enter: 240ms;
+  --blui-dialog-exit: 200ms;
   --blui-page-duration: 300ms;
   --blui-icon-duration: 400ms;
   --blui-state-easing: cubic-bezier(.4, 0, .2, 1);
@@ -18,6 +20,8 @@
     --blui-toggle-duration: 0ms;
     --blui-popover-duration: 0ms;
     --blui-popover-exit-duration: 0ms;
+    --blui-dialog-enter: 0ms;
+    --blui-dialog-exit: 0ms;
     --blui-page-duration: 0ms;
     --blui-icon-duration: 0ms;
   }

@@ -116,3 +116,32 @@
     --blui-heading-line: 36px;
   }
 }
+
+:root {
+  --blui-divider: #e5e5e5;
+  --blui-subtle: #fafafa;
+  --blui-success-tint: #f0fdf4;
+  --blui-warning-tint: #fffbeb;
+  --blui-success-strong: #15803d;
+  --blui-warning-strong: #b45309;
+  --blui-on-strong: #fff;
+  --blui-modal-shadow: 0 4px 12px #0000001f, 0 12px 24px #00000029;
+  --blui-modal-padding: 16px;
+  --blui-modal-radius: 24px;
+  --blui-card-radius: 16px;
+}
+.dark, :root:has(main.dark) {
+  --blui-divider: #404040;
+  --blui-subtle: #1c1c1c;
+  --blui-success-tint: #052e16;
+  --blui-warning-tint: #451a03;
+  --blui-success-strong: #86efac;
+  --blui-warning-strong: #fcd34d;
+  --blui-on-strong: #101010;
+  --blui-modal-shadow: 0 4px 12px #0000003d, 0 12px 24px #00000066;
+}
+@media (min-width: 48rem) { :root { --blui-modal-padding: 24px; } }
+@media (min-width: 64rem) {
+  :root { --blui-modal-radius: 20px; --blui-card-radius: 12px; }
+}
+@media (min-width: 90rem) { :root { --blui-modal-padding: 32px; } }

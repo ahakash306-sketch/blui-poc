@@ -4,6 +4,7 @@ import { Moon, Sun, Plus, Trash2 } from 'lucide-react'
 import { Button } from './Button'
 import { Fields } from './Fields'
 import { Signup } from './Signup'
+import { Accordions, Alerts, Avatars } from './Examples'
 import { Choices } from './Choices'
 import './playground.css'
 
@@ -15,6 +16,10 @@ function Playground() {
   const fields = page === 'fields'
   const signup = page === 'signup'
   const choices = page === 'choices'
+  const examples: Partial<Record<string, typeof Accordions>> = { accordion: Accordions, alerts: Alerts, avatars: Avatars }
+  const Example = examples[page]
+  const title = Example ? page[0].toUpperCase() + page.slice(1) :
+    signup ? 'Sign up' : choices ? 'Choice controls' : fields ? 'Text fields' : 'Buttons'
   const [dark, setDark] = useState(matchMedia('(prefers-color-scheme: dark)').matches)
   const [content, setContent] = useState('Text')
   const [state, setState] = useState('Ready')
@@ -24,17 +29,19 @@ function Playground() {
     <main className={dark ? 'dark' : 'light'} data-theme={dark ? 'dark' : 'light'}>
       <div className="sheet">
         <header>
-          <h1>blui. <span>{signup ? 'Sign up' : choices ? 'Choice controls' : fields ? 'Text fields' : 'Buttons'}</span></h1>
+          <h1>blui. <span>{title}</span></h1>
           <Button variant="outline" icon={dark ? Sun : Moon} label={dark ? 'Light mode' : 'Dark mode'}
             onPress={() => setDark(!dark)} />
         </header>
         <nav className="mt-6 flex flex-wrap gap-4" aria-label="Components">
-          <Button label="Buttons" variant={fields || choices || signup ? 'ghost' : 'secondary'} onPress={() => setPage('')} />
+          <Button label="Buttons" variant={fields || choices || signup || Example ? 'ghost' : 'secondary'} onPress={() => setPage('')} />
           <Button label="Text fields" variant={fields ? 'secondary' : 'ghost'} onPress={() => setPage('fields')} />
           <Button label="Choices" variant={choices ? 'secondary' : 'ghost'} onPress={() => setPage('choices')} />
           <Button label="Sign up" variant={signup ? 'secondary' : 'ghost'} onPress={() => setPage('signup')} />
+          {Object.keys(examples).map(key => <Button key={key} label={key[0].toUpperCase() + key.slice(1)}
+            variant={page === key ? 'secondary' : 'ghost'} onPress={() => setPage(key)} />)}
         </nav>
-        {signup ? <Signup /> : choices ? <Choices /> : fields ? <Fields /> : <>
+        {Example ? <Example /> : signup ? <Signup /> : choices ? <Choices /> : fields ? <Fields /> : <>
         <div className="controls">
           <label>Content
             <select value={content} onChange={event => setContent(event.target.value)}>

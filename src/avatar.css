@@ -1,0 +1,28 @@
+.blui-avatar {
+  --avatar-size: 40px;
+  --avatar-radius: 9999px;
+  --avatar-label: 14px;
+  --avatar-ink: var(--blui-action-tertiary-text);
+  --avatar-tint: var(--blui-action-secondary-default);
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  background: var(--avatar-tint);
+}
+.blui-avatar[data-size=xs] { --avatar-size: 24px; --avatar-label: 12px; }
+.blui-avatar[data-size=sm] { --avatar-size: 32px; --avatar-label: 12px; }
+.blui-avatar[data-size=lg] { --avatar-size: 48px; --avatar-label: 16px; }
+.blui-avatar[data-size=xl] { --avatar-size: 64px; --avatar-label: 18px; }
+.blui-avatar[data-size="2xl"] { --avatar-size: 96px; --avatar-label: 18px; }
+.blui-avatar[data-tone=default] { --avatar-ink: var(--blui-text-primary); --avatar-tint: var(--blui-subtle); }
+.blui-avatar[data-tone=success] { --avatar-ink: var(--blui-feedback-success-text); --avatar-tint: var(--blui-success-tint); }
+.blui-avatar[data-tone=warning] { --avatar-ink: var(--blui-feedback-warning-text); --avatar-tint: var(--blui-warning-tint); }
+.blui-avatar[data-tone=danger] { --avatar-ink: var(--blui-feedback-error-text); --avatar-tint: var(--blui-feedback-error-surface); }
+.blui-avatar[data-surface=plain] { --avatar-tint: var(--blui-subtle); }
+.blui-avatar .avatar__fallback {
+  background: transparent;
+  color: var(--avatar-ink);
+  font: 600 var(--avatar-label)/1.25 "Figtree Variable", sans-serif;
+}
+.blui-avatar[data-size="2xl"] .avatar__fallback { font-weight: 700; }
+.blui-avatar svg { width: 50%; height: 50%; }
+.blui-avatar img { object-fit: cover; transition: opacity var(--blui-toggle-duration) var(--blui-enter-easing); }
