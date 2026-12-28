@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; connect-src 'self' ws://127.0.0.1:* ws://localhost:*; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta content="width=device-width,initial-scale=1" name="viewport"/><title>blui. — Design system</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTA1IiBoZWlnaHQ9IjUwNSIgdmlld0JveD0iLTI1IC0xNTAgNTU1IDU1NSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3QgeD0iLTI1IiB5PSItMTUwIiB3aWR0aD0iNTU1IiBoZWlnaHQ9IjU1NSIgcng9Ijk1IiBmaWxsPSIjMTAxMTE0Ii8+PHBhdGggZD0iTTEwMi41NSAyNTMuMDYyQzg2LjczNzQgMjUzLjA2MiA3Mi40MzYyIDI0OS45ODEgNTkuNjQ2NSAyNDMuODE4QzQ2Ljg1NjggMjM3LjU0IDM3LjQ5NzEgMjI4Ljk5NCAzMS41NjczIDIxOC4xODFIMjQuMjQyM0wzMy44MzQ2IDIxMC4xNThWMjUzSDBWNC44ODcyMUwzNS40MDQyIDQuODg3MjFWOTQuMDA0NEwzMi45NjI2IDk1Ljc0ODRDMzguNjU5OCA4NS43NDkyIDQ3LjY3MDcgNzcuNzg0NyA1OS45OTUzIDcxLjg1NDlDNzIuMzIgNjUuOTI1MiA4NS45ODE3IDYyLjk2MDMgMTAwLjk4MSA2Mi45NjAzQzEyNS45NzkgNjIuOTYwMyAxNDcuMzcyIDcxLjg1NDkgMTY1LjE2MiA4OS42NDQzQzE4My4wNjcgMTA3LjQzNCAxOTIuMDIgMTMwLjI4MSAxOTIuMDIgMTU4LjE4NUMxOTIuMDIgMTg1LjUwOSAxODMuMjQyIDIwOC4xODIgMTY1LjY4NSAyMjYuMjAzQzE0OC4yNDQgMjQ0LjEwOSAxMjcuMTk5IDI1My4wNjIgMTAyLjU1IDI1My4wNjJaTTk0LjE3ODcgMjIwLjc5N0MxMTEuOTY4IDIyMC43OTcgMTI2LjYxOCAyMTUuMTU4IDEzOC4xMjkgMjAzLjg4QzE0OS43NTYgMTkyLjYwMSAxNTUuNTY5IDE3Ny4zNyAxNTUuNTY5IDE1OC4xODVDMTU1LjU2OSAxMzkuMTE3IDE0OS44MTQgMTIzLjg4NiAxMzguMzAzIDExMi40OTFDMTI2Ljc5MiAxMDAuOTgxIDExMi4wODQgOTUuMjI1MiA5NC4xNzg3IDk1LjIyNTJDNzYuODU0NSA5NS4yMjUyIDYyLjQ5NTEgMTAxLjA5NyA1MS4xMDA3IDExMi44NEMzOS44MjI1IDEyNC40NjcgMzQuMDY3MSAxMzkuNTgyIDMzLjgzNDYgMTU4LjE4NUMzMy42MDIgMTc1Ljg1OSAzOS4xMjQ5IDE5MC43NDEgNTAuNDAzMSAyMDIuODMzQzYxLjY4MTMgMjE0LjgwOSA3Ni4yNzMxIDIyMC43OTcgOTQuMTc4NyAyMjAuNzk3WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTIwMC4yNCAyNTMuMDYyVjQuODg3MjFIMjM1LjQ4MUwyMzUuNjQ0IDI1My4wNjJIMjAwLjI0WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTMwNy42OTcgMjUzLjA2MkMyODcuNjk4IDI1My4wNjIgMjcyLjA2IDI0Ny4wMTYgMjYwLjc4MiAyMzQuOTI0QzI0OS41MDMgMjIyLjcxNSAyNDMuODY0IDIwNi40MzcgMjQzLjg2NCAxODYuMDlWNjYuMjczOUgyNzkuMjY4VjE3NS44QzI3OS4yNjggMTkwLjMzNCAyODIuNTI0IDIwMS40OTYgMjg5LjAzNSAyMDkuMjg2QzI5NS41NDYgMjE2Ljk2IDMwNS4zNzEgMjIwLjc5NyAzMTguNTEgMjIwLjc5N0MzMzIuNjk1IDIyMC43OTcgMzQ0LjAzMSAyMTUuOTcyIDM1Mi41MTkgMjA2LjMyMUMzNjEuMTIzIDE5Ni41NTUgMzY1LjQyNSAxODQuMTcyIDM2NS40MjUgMTY5LjE3M1Y2Ni4yNzM5SDQwMC42NTRMMzk5Ljc4MyAyNTNIMzY2LjEyMlYyMDQuNDAzTDM4My41NjMgMjIxLjY2OUgzNjYuMTIyQzM2MC4zMDkgMjMxLjY2OCAzNTIuNDYgMjM5LjQgMzQyLjU3OCAyNDQuODY1QzMzMi44MTEgMjUwLjMyOSAzMjEuMTg0IDI1My4wNjIgMzA3LjY5NyAyNTMuMDYyWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTQyNi42NDEgNTQuNTYxOEM0MTkuMTk5IDU0LjU2MTggNDEyLjk3OSA1Mi4xNzgzIDQwNy45NzkgNDcuNDExMkM0MDMuMDk2IDQyLjY0NDIgNDAwLjY1NCAzNi41NCA0MDAuNjU0IDI5LjA5ODdDNDAwLjY1NCAyMS43NzM3IDQwMy4wOTYgMTUuNzg1OCA0MDcuOTc5IDExLjEzNUM0MTIuOTc5IDYuMzY3OTEgNDE5LjE5OSAzLjk4NDM4IDQyNi42NDEgMy45ODQzOEM0MzQuMTk4IDMuOTg0MzggNDQwLjQxOSA2LjM2NzkxIDQ0NS4zMDIgMTEuMTM1QzQ1MC4xODUgMTUuNzg1OCA0NTIuNjI3IDIxLjc3MzcgNDUyLjYyNyAyOS4wOTg3QzQ1Mi42MjcgMzYuNTQgNDUwLjE4NSA0Mi42NDQyIDQ0NS4zMDIgNDcuNDExMkM0NDAuNDE5IDUyLjE3ODMgNDM0LjE5OCA1NC41NjE4IDQyNi42NDEgNTQuNTYxOFoiIGZpbGw9IiMyMzQ4RDkiLz4KPHBhdGggZD0iTTQwOS4xNDEgMjUzLjA2MlY2Ni4wNjE4SDQ0My45NzlMNDQ0LjE0MSAyNTMuMDYySDQwOS4xNDFaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNDc4LjYxMyAyNTMuMDYyQzQ3MS4xNzIgMjUzLjA2MiA0NjQuOTUyIDI1MC42NzggNDU5Ljk1MiAyNDUuOTExQzQ1NS4wNjkgMjQxLjE0NCA0NTIuNjI3IDIzNS4wNCA0NTIuNjI3IDIyNy41OTlDNDUyLjYyNyAyMjAuMjc0IDQ1NS4wNjkgMjE0LjI4NiA0NTkuOTUyIDIwOS42MzVDNDY0Ljk1MiAyMDQuODY4IDQ3MS4xNzIgMjAyLjQ4NCA0NzguNjEzIDIwMi40ODRDNDg2LjE3MSAyMDIuNDg0IDQ5Mi4zOTEgMjA0Ljg2OCA0OTcuMjc1IDIwOS42MzVDNTAyLjE1OCAyMTQuMjg2IDUwNC42IDIyMC4yNzQgNTA0LjYgMjI3LjU5OUM1MDQuNiAyMzUuMDQgNTAyLjE1OCAyNDEuMTQ0IDQ5Ny4yNzUgMjQ1LjkxMUM0OTIuMzkxIDI1MC42NzggNDg2LjE3MSAyNTMuMDYyIDQ3OC42MTMgMjUzLjA2MloiIGZpbGw9IiMyMzQ4RDkiLz4KPC9zdmc+">
+<style>
+
+*{box-sizing:border-box}html{--bg:white;--ink:#101010;--mut:#596071;--line:#e4e6ed;--soft:#f6f7fa;--blue:#2348d9;--ice:#eaf0ff;--dot:#cdd6f1;scroll-behavior:smooth;scroll-padding-top:88px}
+html.dark{color-scheme:dark;--bg:#101010;--ink:#f5f5f5;--mut:#b1b6c5;--line:#303239;--soft:#191b21;--blue:#99b2ff;--ice:#192b6b;--dot:#394366}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree Variable",Arial,sans-serif;transition:background .24s,color .24s}
+.wrap{width:min(1184px,90%);margin:auto}header{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}
+.row,nav,.tools,button,a,.tabs{display:flex;align-items:center;gap:10px}header .wrap{height:76px;gap:44px}
+.logo svg{width:68px;height:auto}nav{gap:30px}a,button{font:600 14px "Figtree Variable",Arial,sans-serif;text-decoration:none;color:inherit;cursor:pointer;justify-content:center}button,.btn,select,input{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 15px;height:40px;color:inherit}button,a,.ic{transition:all .18s}button:hover,.btn:hover{background:var(--soft);border-color:var(--dot)}button:active,.btn:active{transform:scale(.96)}nav a:hover,footer a:hover{color:var(--blue)}
+.tools{margin-left:auto}
+.ic{width:19px;height:19px;flex:none}
+.square{width:40px;padding:0}
+.plain{border:0;background:transparent}
+.search{color:var(--mut);background:var(--soft);font-weight:500}kbd{font:12px Arial;background:var(--bg);padding:3px 6px;border:1px solid var(--line);border-radius:5px;margin-left:30px}#menu{display:none}
+h1,h2,h3{font-family:"Google Sans Flex Variable","Figtree Variable",Arial,sans-serif;letter-spacing:-.05em;line-height:1.07;margin:0;font-weight:600}h1{font-size:clamp(46px,5.4vw,76px)}h2{font-size:clamp(32px,3.3vw,46px)}h3{font-size:24px;letter-spacing:-.03em}p{color:var(--mut);margin:14px 0 24px;max-width:56ch}em{color:var(--blue);font-style:normal}
+.primary,.primary:hover{background:#2348d9;color:white;border-color:#2348d9}
+.primary:hover{background:#1737be;box-shadow:0 5px 16px #2348d932}
+.row{flex-wrap:wrap}
+.stage{background-image:radial-gradient(var(--dot) .85px,transparent 1px);background-size:18px 18px}
+section{padding:60px 0;border-top:1px solid var(--line)}
+.tabs{gap:6px;flex-wrap:wrap;margin:26px 0 20px}
+.tabs button{background:none;border:0;color:var(--mut);height:42px;font-size:15px}
+.tabs button:hover{background:var(--soft)}button[aria-pressed=true],.tabs button[aria-pressed=true]{color:var(--blue);background:var(--ice);border-color:transparent}
+.lab{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 320px}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:340px;padding:36px;gap:22px;background-color:color-mix(in srgb,var(--soft) 55%,var(--bg));text-align:center;min-width:0}
+.panel{padding:26px;border-left:1px solid var(--line);min-width:0}
+.panel p,small{font-size:14px;color:var(--mut)}label{display:block;font-size:14px;font-weight:600;margin:16px 0 0}select,input{display:block;margin-top:6px;width:100%;font:400 16px "Figtree Variable",Arial;accent-color:#2348d9;min-width:0}select{appearance:none;padding-right:30px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23848999' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center/16px}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:10px}
+.sw{height:186px;flex-direction:column;align-items:start;justify-content:end;padding:16px;border:1px solid #80808030;border-radius:14px;gap:4px;font-size:16px}
+.sw:hover{transform:translateY(-6px)}code{font:13px monospace;overflow-wrap:anywhere}
+.sample{max-width:100%;overflow-wrap:anywhere}
+.stage small{background:var(--bg);padding:4px 8px;border-radius:6px}
+.glyphs{display:grid;gap:8px;width:min(520px,100%)}
+.glyphs button{height:54px;padding:0}
+.rail{background:var(--ice);border-radius:40px;padding:6px;width:90%}
+.ball{height:40px;width:40px;background:#2348d9;border-radius:50%;position:relative;left:0}
+.columns{height:190px;display:grid}
+.columns i{background:#466cff30;border:1px solid #6286ff77;border-radius:4px}details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer;font-weight:600;font-size:19px}footer{padding:32px 0;border-top:1px solid var(--line)}footer .row{justify-content:space-between}dialog{color:inherit;background:var(--bg);width:min(92%,520px);border:1px solid var(--line);padding:20px;border-radius:20px}dialog::backdrop{background:#080e2466;backdrop-filter:blur(5px)}dialog input{flex:1;margin:0}dialog a{justify-content:start;padding:12px;border-radius:8px}dialog a:hover{background:var(--ice)}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 20px;z-index:8}#toast:empty{display:none}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}select:focus{outline:none;box-shadow:none;border-color:var(--line)}html.keyboard select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:1000px){header .wrap{gap:24px}nav{gap:16px}
+.search span,kbd{display:none}
+.search{width:40px;padding:0}
+.lab{grid-template-columns:minmax(0,1fr) 260px}
+.stage{padding:22px}
+.sw{padding:8px}
+.palette{grid-template-columns:repeat(2,1fr)}
+.sw{height:106px}}
+@media(max-width:800px){.lab{grid-template-columns:1fr}
+.panel{border:0;border-top:1px solid var(--line)}header .wrap{height:64px}
+.logo svg{width:58px}nav{display:none}nav.open{display:grid;position:absolute;top:100%;left:0;width:100%;background:var(--bg);padding:22px;border-bottom:1px solid var(--line)}#menu{display:flex}section{padding:36px 0}
+.tabs button{font-size:14px;padding:0 10px;gap:6px}
+.stage{min-height:280px}
+.tools{gap:4px}h1{font-size:clamp(36px,9vw,58px)}
+.sw{height:110px;padding:12px}
+.palette{grid-template-columns:repeat(2,1fr)}
+.stage{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+header .wrap{gap:28px}nav{gap:22px}
+.under{margin-top:28px}
+.under .row,.devicebar{justify-content:space-between}
+.under p{max-width:75ch}pre{font:14px/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:20px;border-radius:12px}#parts{margin:10px 0 26px}#parts div{display:flex;gap:10px;align-items:center;padding:9px 0;color:var(--mut);border-bottom:1px solid var(--line);font-size:15px}
+.screen{border:1px solid var(--line);border-radius:20px}
+#workspace{container-type:inline-size;width:min(100%,820px);border:1px solid var(--line);border-radius:16px;background:var(--bg);text-align:left;box-shadow:0 4px 14px #1010100a;transition:width .3s}
+summary{overflow-wrap:anywhere}
+.lab>*{min-width:0}
+.screen .inner p{margin-bottom:22px}
+.devicebar{margin-bottom:16px}
+.devicebar .tabs{margin:0}
+@media(max-width:1110px){.search span,kbd{display:none}
+.search{width:40px;padding:0}nav{gap:15px}header .wrap{gap:16px}}
+@media(min-width:801px) and (max-width:900px){nav{gap:10px}nav a{font-size:13px}}
+@media(max-width:650px){.screen,#patternStage{padding:9px}
+.devicebar .tabs{gap:0}
+.devicebar .tabs button{padding:0 7px}
+.devicebar .tabs svg{display:none}
+.under button{font-size:14px}}
+.tokenhero{border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px);background:var(--soft);min-width:0}
+.tokenhero h3{margin:20px 0}
+.tokenhero small{letter-spacing:.04em}#heroChain{display:grid;gap:8px;margin:18px 0}#heroChain>div{display:grid;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px}#heroSample{padding:22px;border-radius:12px;margin:12px 0;transition:background .2s,color .2s}
+.maprow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.maprow span{display:flex;align-items:center;gap:8px}
+.maprow i{width:22px;height:22px;border:1px solid var(--line);border-radius:5px}
+.intro{isolation:isolate;position:relative;overflow:hidden;text-align:center;display:grid;place-items:center;background:var(--bg)}
+.headline{width:100%;min-width:0}
+.intro h1{line-height:1.04;font-weight:600;text-wrap:balance}
+.intro em{display:block}
+.intro p{font-size:clamp(17px,1.5vw,21px);line-height:1.5;margin:26px auto 32px;text-wrap:balance}
+.intro .btn{width:fit-content;margin:auto;height:50px;border-radius:12px;padding:0 24px;font-size:16px;box-shadow:0 5px 14px #2348d925}
+.intro .btn:hover{transform:translateY(-2px);background:#183abe}
+.intro .btn:active{transform:scale(.97)}
+#foundations{border:none}#semantics{scroll-margin-top:96px;margin-top:64px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.compare .tokenhero{border-radius:18px}
+.compare h3{margin-top:12px}
+.maprow{overflow-wrap:anywhere}
+summary{display:flex;justify-content:space-between;align-items:center;gap:12px}summary::-webkit-details-marker{display:none}summary svg{transition:transform .2s}details[open]>summary svg{transform:rotate(180deg)}svg[data-icon]{overflow:visible}svg[data-icon]>*{transform-box:fill-box;transform-origin:center}
+@media(max-width:800px){.compare{grid-template-columns:1fr}
+.headline{max-width:580px}
+.maprow{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.intro .btn:hover{transform:none}}
+
+#example:hover:enabled{filter:brightness(.88);box-shadow:0 2px 6px #0002}#example:disabled{cursor:default}#example:disabled svg:first-child{animation:spin 1s linear infinite}#example:disabled[style*="0.45"] svg{animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.index{padding:64px 0 88px}
+.index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.index-tile{display:flex;position:relative;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;min-width:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg);padding:0;text-decoration:none}
+.tile-art{aspect-ratio:1.12;display:grid;place-items:center;overflow:hidden}
+.tile-art svg{width:76%;height:76%;display:block}
+.tile-label{padding:24px 42px 24px 24px}
+.tile-label h3{font-size:24px;margin:0}
+.tile-label p{font-size:15px;margin:8px 0 0;color:var(--mut)}
+.tile-arrow{position:absolute;right:20px;bottom:24px}
+.index-tile:hover{border-color:var(--blue)}
+.doclayout{display:block;max-width:1120px;padding-top:40px;padding-bottom:64px}
+.docbody{width:100%;min-width:0}
+.docbody>section{padding-top:0}
+.catalog-mode .doclayout{display:none}
+.detail-mode .intro,.detail-mode .index{display:none}
+.detail-mode .docbody>section:not(.current){display:none}
+.detail-mode .docbody>section.current{display:block}
+.principle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.principle{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
+.principle-art{display:grid;place-items:center;min-height:170px;font-size:88px;line-height:1;background:var(--ice);color:var(--blue)}
+.principle-copy{padding:24px}
+.principle-copy h3{margin:8px 0;font-size:25px}
+.principle-copy .example{border-top:1px solid var(--line);padding-top:16px}
+.principle-copy small{color:var(--mut)}
+@media(max-width:900px){.index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.index-grid,.principle-grid{grid-template-columns:1fr}
+.index{padding:32px 0}
+.tile-label{padding:20px 36px 20px 20px}}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr}
+.logo{justify-self:start}header nav{gap:32px}header nav a{position:relative;min-height:40px;font-size:15px}
+.brew span{pointer-events:none;position:absolute;top:100%;left:50%;transform:translate(-50%,5px);background:var(--ink);color:var(--bg);padding:7px 12px;font-size:13px;border-radius:8px;opacity:0;transition:.16s;z-index:2}
+.brew:is(:hover,:focus-visible) span{opacity:1;transform:translate(-50%,0)}
+.intro{padding:72px 4% 76px;min-height:0}
+.hero-kicker,.eyebrow{display:block;color:var(--blue);font-size:13px;letter-spacing:.08em;font-weight:700;text-transform:uppercase;margin-bottom:20px}
+.intro h1{font-size:clamp(40px,6.1vw,88px);letter-spacing:-.062em}
+.intro p{max-width:58ch}
+.index{padding-top:0;border:0;scroll-margin-top:100px}
+.index-grid{gap:18px}
+.index-tile{gap:0;color:var(--ink);border-radius:22px}
+.tile-art{height:176px;aspect-ratio:auto;position:relative;background:#dce5ff;color:#2348d9;isolation:isolate}
+.tile-art:before,.tile-art:after{content:'';position:absolute;width:195px;height:195px;border:1px solid currentColor;opacity:.21;transform:rotate(45deg);border-radius:44px;transition:transform .4s}
+.tile-art:after{width:248px;height:248px}
+.tile-art span{display:grid;place-items:center;border-radius:26px;background:#2348d9;color:white;width:90px;height:90px;z-index:1;box-shadow:0 8px 16px #10101014}
+.tile-art span svg{height:46px;width:46px;stroke-width:1.5}
+.index-tile:is(:nth-child(2),:nth-child(4),:nth-child(6)) .tile-art{background:#2348d9;color:white}
+.index-tile:is(:nth-child(2),:nth-child(4),:nth-child(6)) .tile-art span{color:#2348d9;background:#fff}
+.index-tile:nth-child(3n+1) .tile-art:before,.index-tile:nth-child(3n+1) .tile-art:after{border-radius:50%}
+.index-tile:nth-child(3n) .tile-art:before,.index-tile:nth-child(3n) .tile-art:after{width:78%;height:105px;border-radius:60px;transform:rotate(-22deg)}
+.index-tile:nth-child(3n) .tile-art:after{transform:rotate(22deg)}
+.index-tile:is(:hover,:focus-visible) .tile-art:before{transform:scale(1.2) rotate(60deg)}
+.index-tile:is(:hover,:focus-visible) .tile-art:after{transform:scale(.85) rotate(-40deg)}
+.tile-label{font-weight:400;flex:1}
+.tile-arrow{bottom:auto;top:197px;font-size:22px;color:var(--blue)}
+.tile-label p{line-height:1.45}
+.index-tile:hover{box-shadow:0 8px 24px #2348d910}
+.doclayout{max-width:1240px}
+.detail-mode .doclayout{display:grid;grid-template-columns:204px minmax(0,1fr);gap:48px}
+.docnav{align-self:start;position:sticky;top:96px;max-height:calc(100svh - 108px);overflow:auto;padding:4px}
+.docnav a{justify-content:start;padding:8px 12px;border-radius:8px;color:var(--mut);font-size:15px;font-weight:500}
+.docnav a:is(:hover,[aria-current="page"]){background:var(--ice);color:var(--blue)}
+.docnav>a:first-child,.next{color:var(--blue)}
+.next{justify-content:end;margin:24px 0}
+.docbody>section{border:0;margin:0!important;overflow-wrap:anywhere}
+.docbody h2{margin-bottom:22px}
+.docbody p{max-width:70ch}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-top:1px solid var(--line);padding:26px 0;margin-top:30px}
+.explain h3{font-size:21px}
+.notice{background:var(--ice);padding:22px;border-radius:16px;margin-top:32px;color:var(--ink)}
+.notice b{display:block;margin-bottom:6px}
+.steps li{padding:6px 0;max-width:65ch}
+.steps li::marker{color:var(--blue);font-weight:700}#files{margin-bottom:36px}#files pre{max-height:380px;overflow:auto}
+.nest{width:min(90%,270px);height:156px;background:#dce5ff}
+.nest div{background:#2348d9;height:100%}
+.glyphs{grid-template-columns:repeat(auto-fit,minmax(52px,1fr));max-height:390px;overflow:auto;padding:5px}
+.sample{max-width:100%}
+.under .row{flex-wrap:wrap}
+#results{max-height:52vh;overflow:auto}
+.tokenhero,.explain>*{min-width:0}
+
+@media(max-width:1190px){.lab{grid-template-columns:1fr}
+.panel{border:0;border-top:1px solid var(--line)}
+.compare{grid-template-columns:1fr}}
+@media(max-width:900px){.detail-mode .doclayout{grid-template-columns:1fr;gap:20px;padding-top:14px}
+.docnav{position:static;max-height:none}
+.explain{grid-template-columns:1fr;gap:8px}header nav{gap:16px}}
+@media(max-width:800px){header .wrap{display:flex}
+.brew span{position:static;opacity:1;transform:none!important;color:var(--blue);background:var(--ice)}
+.intro{padding:56px 5%}
+.intro h1{font-size:clamp(34px,7.6vw,56px)}
+.intro p{font-size:17px}
+.tile-art{height:144px}
+.tile-arrow{top:164px}
+.intro .btn{height:48px}
+.docbody .stage{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){*::before,*::after{transition:none!important}
+.tile-art:before,.tile-art:after{transform:none!important}}
+
+
+.docnav{display:flex;flex-direction:column;gap:3px}
+.docnav-label{font-size:12px;font-weight:650;color:var(--mut);padding:12px 12px 4px}
+.docnav>a{display:flex;align-items:center;min-height:40px;box-sizing:border-box;text-decoration:none}
+.docnav>a[aria-current="page"]{font-weight:650}
+.docnav>a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.docnav>a[href="#primitives"]{margin-top:12px}
+@media(max-width:900px){.docnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.docnav-label,.docnav>a:first-child{grid-column:1/-1}
+.docnav>a:not(:first-child){display:flex;min-height:44px;padding:10px 12px;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.docnav>a[href="#primitives"]{margin-top:0}}
+@media(max-width:360px){.docnav{grid-template-columns:1fr}}
+
+@media(max-width:900px){.docnav a{min-width:0}}
+</style>
+<style>.detail-mode .blui-scale{display:none}.blui-scale{padding:32px 0 96px}.scale-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:32px}.scale-heading h2{font-size:clamp(32px,4.5vw,64px);letter-spacing:-.05em;line-height:1.05;margin:12px 0}.scale-heading p{max-width:54ch}.scale-total{display:grid;gap:4px;min-width:200px}.scale-total strong{font-size:clamp(64px,9vw,120px);line-height:.9;letter-spacing:-.08em;color:var(--blue)}.scale-total span{font-size:14px}.scale-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.scale-card{border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0;background:var(--bg);overflow:hidden}.scale-card h3{font-size:19px;margin:0}.scale-art{width:100%;height:130px;color:var(--blue);display:block;margin:14px 0}.scale-metrics{display:flex;gap:18px;flex-wrap:wrap}.scale-metrics>div{display:grid;gap:4px;flex:1;min-width:95px}.scale-metrics strong{font-size:38px;line-height:1;letter-spacing:-.05em}.scale-metrics span{font-size:13px}.scale-theme{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}.scale-theme h3{font-size:30px;margin:12px 0}.scale-theme-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scale-mini{padding:16px;border-radius:14px;display:grid;gap:12px;font-size:13px;border:1px solid #8885}.scale-mini.light{background:#f5f7fc;color:#171b25}.scale-mini.dark{background:#171b25;color:#fff}.scale-mini i,.scale-mini b{height:8px;border-radius:8px;background:currentColor;opacity:.2;width:85%}.scale-mini b{width:60%}.scale-mini em{font-style:normal;background:#2348d9;color:white;padding:9px;border-radius:8px;text-align:center}.scale-card:hover .pulse{animation:scale-pulse .7s ease alternate 2;transform-box:fill-box;transform-origin:center}.scale-card:hover .morph{animation:scale-morph .8s ease alternate 2}.scale-card:hover .travel{animation:scale-travel 1.2s ease both;offset-path:path('M20 100C110 100 100 20 240 20');cx:0;cy:0}@keyframes scale-pulse{to{transform:translateY(-7px)}}@keyframes scale-morph{to{rx:35px}}@keyframes scale-travel{to{offset-distance:100%}}@media(max-width:900px){.scale-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.scale-heading,.scale-theme{display:grid;grid-template-columns:1fr}.scale-grid{grid-template-columns:1fr}.blui-scale{padding-bottom:48px}.scale-card{padding:18px}}@media(prefers-reduced-motion:reduce){.blui-scale *{animation:none!important;transition:none!important}}
+.scale-total strong,.scale-metrics strong{font-weight:300}
+.scale-type text,.scale-dimension rect,.scale-shape .scale-art>* ,.scale-effects rect,.scale-mini{transition:transform .45s cubic-bezier(.2,.75,.25,1),opacity .45s ease,filter .45s ease;transform-box:fill-box;transform-origin:center}
+.scale-type .type-main{fill:var(--blue)}.scale-type .type-cap,.scale-type .type-lower{transform-origin:center bottom}.scale-type:hover .type-cap{transform:translateX(-3px) scale(.94)}.scale-type:hover .type-lower{transform:translateX(7px) scale(1.07)}.scale-type:hover .type-hierarchy text:nth-child(1){transform:translateX(8px) scale(1.08)}.scale-type:hover .type-hierarchy text:nth-child(2){transform:translateX(5px)}.scale-type:hover .type-hierarchy text:nth-child(3){transform:translateX(2px);opacity:1}
+.scale-dimension:hover rect:nth-child(1){transform:scaleY(.48)}.scale-dimension:hover rect:nth-child(2){transform:scaleY(.65)}.scale-dimension:hover rect:nth-child(3){transform:scaleY(.82)}.scale-dimension:hover rect:nth-child(4){transform:scaleY(.95)}.scale-dimension:hover rect:nth-child(5){transform:scaleY(.7)}.scale-dimension:hover rect:nth-child(6){transform:scaleY(.5)}
+.scale-shape:hover rect:first-child{transform:rotate(-12deg) scale(.9)}.scale-shape:hover circle{transform:scale(.83)}
+.scale-effects:hover rect:nth-child(1){transform:translate(-14px,2px);filter:drop-shadow(0 2px 2px #0003)}.scale-effects:hover rect:nth-child(2){transform:translate(-6px,0);filter:drop-shadow(0 4px 3px #0004)}.scale-effects:hover rect:nth-child(3){transform:translate(2px,-5px);filter:drop-shadow(0 6px 4px #0004)}.scale-effects:hover rect:nth-child(4){transform:translate(10px,-10px);filter:drop-shadow(0 9px 5px #0005)}
+.scale-theme:hover .scale-mini.light{transform:translateY(-5px)}.scale-theme:hover .scale-mini.dark{transform:translateY(5px)}
+.scale-motion:hover .travel{animation:scale-travel 1.2s ease both}
+@media(prefers-reduced-motion:reduce){.blui-scale *{animation:none!important;transition:none!important;transform:none!important}}
+</style><style>
+#cs,#patternStage,.stage.screen { min-width:0; padding: 12px; }
+#cs,#patternStage { padding-block:0; }
+#cs:has(.blui-preview),#patternStage:has(.blui-preview) { display:grid; grid-template-columns:minmax(0,1fr); align-content:center; }
+#cs .blui-preview,#patternStage .blui-preview { min-height:340px; }
+#workspace { width:100%; max-width:100%; min-width:0; overflow:clip; }
+#workspace .blui-preview { position:relative; left:50%; transform:translateX(-50%); width:var(--device-width); }
+@container (width < 480px) { #workspace .blui-preview { width:100%; } }
+.dark #workspace { background:#101010; }
+.dark .blui-preview { color-scheme:dark; }
+.blui-preview { color-scheme:light; }
+.blui-preview { display:block; width:100%; border:0; min-height:340px; }
+
+#parts { margin:12px 0 24px; }
+#primitives .tabs,#components .tabs,.devicebar { flex-wrap:wrap; }
+#cp label { margin-top:12px; }
+#cp input,#cp select { min-height:44px; }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body id="home" class="catalog-mode">
+<header><div class="wrap row"><a aria-label="Blui home" class="logo" href="#home"><svg aria-hidden="true" focusable="false" width="505" height="254" viewBox="0 0 505 254" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M102.55 253.062C86.7374 253.062 72.4362 249.981 59.6465 243.818C46.8568 237.54 37.4971 228.994 31.5673 218.181H24.2423L33.8346 210.158V253H0V4.88721L35.4042 4.88721V94.0044L32.9626 95.7484C38.6598 85.7492 47.6707 77.7847 59.9953 71.8549C72.32 65.9252 85.9817 62.9603 100.981 62.9603C125.979 62.9603 147.372 71.8549 165.162 89.6443C183.067 107.434 192.02 130.281 192.02 158.185C192.02 185.509 183.242 208.182 165.685 226.203C148.244 244.109 127.199 253.062 102.55 253.062ZM94.1787 220.797C111.968 220.797 126.618 215.158 138.129 203.88C149.756 192.601 155.569 177.37 155.569 158.185C155.569 139.117 149.814 123.886 138.303 112.491C126.792 100.981 112.084 95.2252 94.1787 95.2252C76.8545 95.2252 62.4951 101.097 51.1007 112.84C39.8225 124.467 34.0671 139.582 33.8346 158.185C33.602 175.859 39.1249 190.741 50.4031 202.833C61.6813 214.809 76.2731 220.797 94.1787 220.797Z" fill="currentColor"/>
+<path d="M200.24 253.062V4.88721H235.481L235.644 253.062H200.24Z" fill="currentColor"/>
+<path d="M307.697 253.062C287.698 253.062 272.06 247.016 260.782 234.924C249.503 222.715 243.864 206.437 243.864 186.09V66.2739H279.268V175.8C279.268 190.334 282.524 201.496 289.035 209.286C295.546 216.96 305.371 220.797 318.51 220.797C332.695 220.797 344.031 215.972 352.519 206.321C361.123 196.555 365.425 184.172 365.425 169.173V66.2739H400.654L399.783 253H366.122V204.403L383.563 221.669H366.122C360.309 231.668 352.46 239.4 342.578 244.865C332.811 250.329 321.184 253.062 307.697 253.062Z" fill="currentColor"/>
+<path d="M426.641 54.5618C419.199 54.5618 412.979 52.1783 407.979 47.4112C403.096 42.6442 400.654 36.54 400.654 29.0987C400.654 21.7737 403.096 15.7858 407.979 11.135C412.979 6.36791 419.199 3.98438 426.641 3.98438C434.198 3.98438 440.419 6.36791 445.302 11.135C450.185 15.7858 452.627 21.7737 452.627 29.0987C452.627 36.54 450.185 42.6442 445.302 47.4112C440.419 52.1783 434.198 54.5618 426.641 54.5618Z" fill="#2348D9"/>
+<path d="M409.141 253.062V66.0618H443.979L444.141 253.062H409.141Z" fill="currentColor"/>
+<path d="M478.613 253.062C471.172 253.062 464.952 250.678 459.952 245.911C455.069 241.144 452.627 235.04 452.627 227.599C452.627 220.274 455.069 214.286 459.952 209.635C464.952 204.868 471.172 202.484 478.613 202.484C486.171 202.484 492.391 204.868 497.275 209.635C502.158 214.286 504.6 220.274 504.6 227.599C504.6 235.04 502.158 241.144 497.275 245.911C492.391 250.678 486.171 253.062 478.613 253.062Z" fill="#2348D9"/>
+</svg>
+</a><nav><a href="#principles">Design</a><a href="#primitives">Develop</a><a href="#agents">Agents</a><a href="#about">About</a></nav><div class="tools"><button aria-label="Search Blui" class="search" id="find">@Search <span>Search</span><kbd>⌘ K</kbd></button><button aria-label="Switch theme" class="square plain" id="theme" aria-pressed="false">@Moon</button><button aria-expanded="false" aria-label="Navigation" class="square plain" id="menu">@Menu</button></div></div></header>
+<main><div class="intro"><div class="headline"><span class="hero-kicker">Blui Design System</span><h1>One design language <em>for humans and agents.</em></h1><p>Blui gives designers, developers and AI agents a shared set of tokens and rules for building accessible interfaces.</p><a class="btn primary" href="#primitives">@Shapes Explore Components</a></div></div><section class="wrap index" id="catalog"><div class="index-grid"><a class="index-tile" href="#principles"><div class="tile-art"><span>@Compass</span></div><div class="tile-label"><h3>Principles</h3><p>How we make design decisions.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></a><a class="index-tile" href="#foundations"><div class="tile-art"><span>@Layers</span></div><div class="tile-label"><h3>Foundations</h3><p>Explore color, type, space and motion.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></a><a class="index-tile" href="#semantics"><div class="tile-art"><span>@SlidersHorizontal</span></div><div class="tile-label"><h3>Design tokens</h3><p>Trace a value from palette to interface.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></a><a class="index-tile" href="#primitives"><div class="tile-art"><span>@Shapes</span></div><div class="tile-label"><h3>Components</h3><p>Try button and input states.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></a><a class="index-tile" href="#components"><div class="tile-art"><span>@LayoutGrid</span></div><div class="tile-label"><h3>Elements</h3><p>Explore sections of the sign-up form.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></a><a class="index-tile" href="#agents"><div class="tile-art"><span>@Sparkles</span></div><div class="tile-label"><h3>Agents</h3><p>Read the system in Markdown and JSON.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></a></div></section><section class="wrap blui-scale" aria-labelledby="scale-title"><div class="scale-heading"><div><h2 id="scale-title">Small decisions.<br>Extraordinary scale.</h2><p>A shared vocabulary of foundational values and semantic roles, built to make every interface feel connected.</p></div><div class="scale-total"><strong>911</strong><span>Design tokens &amp; foundational values</span></div></div><div class="scale-grid"><article class="scale-card"><h3>Color</h3><svg class="scale-art" viewBox="0 0 260 120" aria-hidden="true"><rect class="pulse" x="20" y="20" width="32" height="76" rx="9" fill="#dce5ff"/><rect class="pulse" x="57" y="30" width="32" height="76" rx="9" fill="#aabaff"/><rect class="pulse" x="94" y="20" width="32" height="76" rx="9" fill="#7189f5"/><rect class="pulse" x="131" y="30" width="32" height="76" rx="9" fill="#2348d9"/><rect class="pulse" x="168" y="20" width="32" height="76" rx="9" fill="#162c85"/><rect class="pulse" x="205" y="30" width="32" height="76" rx="9" fill="#101c50"/></svg><div class="scale-metrics"><div><strong>126</strong><span>Color primitives</span></div><div><strong>164</strong><span>Color semantics</span></div></div></article><article class="scale-card scale-type"><h3>Typography</h3><svg class="scale-art type-specimen" viewBox="0 0 260 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".65" opacity=".24"><path d="M15 24H245M15 94H245"/><path d="M15 54H245" stroke-dasharray="3 4"/><path d="M15 19v10m230-10v10M15 89v10m230-10v10"/></g><g class="type-main" fill="currentColor" font-weight="300" font-size="90"><text class="type-cap" x="23" y="94">A</text><text class="type-lower" x="83" y="94">a</text></g><path d="M155 30V88" stroke="currentColor" opacity=".22"/><g class="type-hierarchy" fill="currentColor" font-weight="300"><text x="169" y="47" font-size="29">Aa</text><text x="169" y="70" font-size="19" opacity=".8">Aa</text><text x="169" y="87" font-size="12" opacity=".65">Aa</text></g><g fill="currentColor" font-size="7" letter-spacing="1" opacity=".75"><text x="15" y="111">TYPE SCALE</text><text x="245" y="111" text-anchor="end">BASELINE</text></g></svg><div class="scale-metrics"><div><strong>57</strong><span>Typography primitives</span></div><div><strong>258</strong><span>Typography semantics</span></div></div></article><article class="scale-card scale-dimension"><h3>Dimensions & layout</h3><svg class="scale-art" viewBox="0 0 260 120" aria-hidden="true"><rect x="20" y="20" width="30" height="85" rx="4" fill="currentColor" opacity="0.12"/><rect x="59" y="20" width="30" height="85" rx="4" fill="currentColor" opacity="0.22999999999999998"/><rect x="98" y="20" width="30" height="85" rx="4" fill="currentColor" opacity="0.33999999999999997"/><rect x="137" y="20" width="30" height="85" rx="4" fill="currentColor" opacity="0.45"/><rect x="176" y="20" width="30" height="85" rx="4" fill="currentColor" opacity="0.56"/><rect x="215" y="20" width="30" height="85" rx="4" fill="currentColor" opacity="0.67"/></svg><div class="scale-metrics"><div><strong>60</strong><span>Dimension primitives</span></div><div><strong>98</strong><span>Layout semantics</span></div></div></article><article class="scale-card scale-shape"><h3>Surface & shape</h3><svg class="scale-art" viewBox="0 0 260 120" aria-hidden="true"><rect x="22" y="25" width="70" height="70" rx="12" fill="currentColor" opacity=".3"/><rect class="morph" x="100" y="25" width="70" height="70" rx="24" fill="currentColor" opacity=".65"/><circle cx="211" cy="60" r="35" fill="currentColor"/></svg><div class="scale-metrics"><div><strong>18</strong><span>Surface primitives</span></div><div><strong>36</strong><span>Shape primitives</span></div></div></article><article class="scale-card scale-effects"><h3>Surface effects</h3><svg class="scale-art" viewBox="0 0 260 120" aria-hidden="true"><rect x="45" y="52" width="130" height="65" rx="12" fill="currentColor" opacity="0.12" stroke="currentColor"/><rect x="67" y="40" width="130" height="65" rx="12" fill="currentColor" opacity="0.26" stroke="currentColor"/><rect x="89" y="28" width="130" height="65" rx="12" fill="currentColor" opacity="0.4" stroke="currentColor"/><rect x="111" y="16" width="130" height="65" rx="12" fill="currentColor" opacity="0.54" stroke="currentColor"/></svg><div class="scale-metrics"><div><strong>62</strong><span>Surface effects</span></div></div></article><article class="scale-card scale-motion"><h3>Motion</h3><svg class="scale-art" viewBox="0 0 260 120" aria-hidden="true"><path d="M20 100C110 100 100 20 240 20" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="5 5"/><circle class="travel" cx="20" cy="100" r="9" fill="currentColor"/></svg><div class="scale-metrics"><div><strong>12</strong><span>Motion primitives</span></div><div><strong>20</strong><span>Motion semantics</span></div></div></article><article class="scale-card scale-theme"><div><h3>Made for light and dark.</h3><p>Consistent semantic roles adapt to both appearances, without changing the design language.</p></div><div class="scale-theme-pair"><div class="scale-mini light"><span>Light mode</span><i></i><b></b><em>Continue</em></div><div class="scale-mini dark"><span>Dark mode</span><i></i><b></b><em>Continue</em></div></div></article></div></section><div class="wrap doclayout"><aside class="docnav"><a href="#catalog">← Explore Blui</a><div class="docnav-label">Design language</div><a href="#principles">Design principles</a><a href="#color">Color</a><a href="#elevation">Elevation</a><a href="#iconography">Iconography</a><a href="#layout">Layout</a><a href="#motion">Motion</a><a href="#shapes">Shapes</a><a href="#typography">Typography</a><a href="#spacing">Spacing and sizing</a><a href="#semantics">Semantic tokens</a><a href="#primitives">Components</a><a href="#components">Elements</a><a href="#screens">Screens</a><a href="#agents">For agents</a><a href="#about">About</a><a href="#roadmap">Roadmap</a></aside><div class="docbody"><section id="principles"><small class="eyebrow">DESIGN LANGUAGE / PRINCIPLES</small><h2>Foundations for what comes next.</h2><p>Five principles guide how Blui brings human understanding and agent-readable structure together.</p><div class="principle-grid"><article class="principle"><div class="principle-art"><span aria-hidden="true">◎</span></div><div class="principle-copy"><small>01 / PRINCIPLE</small><h3>Human-centered, agent-ready</h3><p>Make intent clear to people and machines.</p><p class="example"><strong>In practice</strong><br/>Use descriptive labels and explicit semantic roles.</p></div></article><article class="principle"><div class="principle-art"><span aria-hidden="true">▦</span></div><div class="principle-copy"><small>02 / PRINCIPLE</small><h3>Consistency by design</h3><p>Build from shared rules rather than isolated decisions.</p><p class="example"><strong>In practice</strong><br/>Map primary actions to the same semantic token across screens.</p></div></article><article class="principle"><div class="principle-art"><span aria-hidden="true">◈</span></div><div class="principle-copy"><small>03 / PRINCIPLE</small><h3>Clarity with purpose</h3><p>Give every element a meaningful role.</p><p class="example"><strong>In practice</strong><br/>Use hierarchy to distinguish the primary action from supporting actions.</p></div></article><article class="principle"><div class="principle-art"><span aria-hidden="true">⊕</span></div><div class="principle-copy"><small>04 / PRINCIPLE</small><h3>Accessible by default</h3><p>Make inclusion part of every design decision.</p><p class="example"><strong>In practice</strong><br/>Support keyboard navigation, visible focus and sufficient contrast.</p></div></article><article class="principle"><div class="principle-art"><span aria-hidden="true">↗</span></div><div class="principle-copy"><small>05 / PRINCIPLE</small><h3>Built to evolve</h3><p>Create foundations that can grow without losing coherence.</p><p class="example"><strong>In practice</strong><br/>Extend semantic aliases before introducing one-off values.</p></div></article></div></section><section id="foundations"><small class="eyebrow">FOUNDATIONS</small><h2 id="subject">Color</h2><p id="lead"></p><div class="lab"><div class="stage" id="fs"></div><div class="panel" id="fp"></div></div>
+<div id="guide"></div></section><section id="semantics"><small class="eyebrow">DESIGN TOKENS</small><h2>Semantic architecture</h2><p>Primitive values define the vocabulary. Semantic aliases describe intent. Component aliases are introduced only when shared roles are insufficient.</p><div class="compare"><div class="tokenhero"><div class="row" style="justify-content:space-between"><small>ROLE MAPPING</small><button id="heroTheme">Switch theme</button></div><h3>From value to meaning.</h3><label>Semantic role<select id="heroRole"><option>Primary action</option><option>Default surface</option><option>Primary foreground</option><option>Selected surface</option></select></label><div aria-live="polite" id="heroChain"></div><div id="heroSample"></div><small>Semantic role mappings</small></div><div class="tokenhero"><h3>Theme mappings</h3><div class="row"><button id="mapLight">Light</button><button id="mapDark">Dark</button></div><div id="mapTable"></div><small>Switch modes to compare values. The role names stay the same.</small></div></div><div id="rules"></div></section>
+<section id="primitives"><h2>Components</h2><p>Change the properties and try the same React controls used in the sign-up form.</p>
+<div class="tabs" id="ct"></div><div class="lab"><div class="stage" id="cs"></div><div class="panel" id="cp"></div></div>
+<div class="under"><h3 id="refName"></h3><p id="usage"></p><pre id="code" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><button id="copyCode">@Copy Copy code</button></div>
+</section>
+<section id="components"><h2>Elements</h2><p>Explore each section of the sign-up form.</p>
+<div class="tabs" id="patterns"></div><div class="lab"><div class="stage" id="patternStage"></div><div class="panel"><h3 id="patternTitle"></h3><p id="patternHelp"></p><strong>Built with</strong><div id="parts"></div><a class="btn primary" href="#screens">Try the sign-up screen</a></div></div></section>
+<section id="screens"><h2>Sign-up screen</h2><p>Try validation, a failed submission and a retry. This demo keeps your entries in this tab and sends no data.</p>
+<div class="row devicebar"><div class="tabs" id="devices"></div><button id="reset">@RefreshCw Reset demo</button></div>
+<div class="stage screen"><div id="workspace"></div></div></section>
+<section id="agents"><div><h2>For agents</h2><p>Build with semantic intent, reusable components and explicit interaction rules.</p></div><h3>How agents use Blui</h3><ol class="steps"><li><b>Discover.</b> Read the system overview and component registry; identify supported components and their implementation status.</li><li><b>Understand.</b> Read the component reference for anatomy, properties, states, tokens, accessibility and dependencies.</li><li><b>Compose.</b> Prefer existing components and patterns. Preserve semantic roles and avoid inventing unsupported properties.</li><li><b>Validate.</b> Check keyboard navigation, focus, reduced motion, both themes and responsive layouts at 1440, 1280, 768 and 360 pixels. Review actual dimensions, wrapping and clipping.</li><li><b>Review.</b> Report missing states and tokens, show actual previews and obtain human approval before release.</li></ol><h3>Reference architecture</h3><details open><summary>llms.txt — discovery entry point</summary><p>Planned public index of system guidance, component references and implementation resources.</p></details><details><summary>manifest.json — component registry</summary><p>Planned machine-readable inventory of identifiers, versions, properties, states, dependencies and source locations.</p></details><details><summary>components.md — component references</summary><p>Specifications for anatomy, usage, behavior, tokens, accessibility and implementation examples.</p></details><details><summary>SKILL.md and openai.yaml — agent workflow</summary><p>Source skill describes Figma review, React implementation, responsive testing and scoped feature-branch work. Configuration and distribution will be connected after review.</p></details><h3>Example: sign up</h3><p>Use the shared fields and choices. Check password requirements, consent, focus order and recovery after a failed submission.</p><p class="notice">Public resource links, registry, CLI and MCP integration are pending. Existing component previews remain available for exploration.</p><a class="btn primary" href="#primitives">Explore components</a></section>
+<section id="about"><div><h2>About Blui</h2><p>Design once. Compose often. Evolve continuously.</p></div><h3>One design language for humans and agents</h3><p>Blui is an experimental design system connecting design, development and AI-assisted workflows through a shared vocabulary. Its purpose is to make digital interfaces consistent, accessible, adaptable and easier to maintain without limiting product-specific decisions.</p><h3>From foundations to products</h3><p>Brand establishes identity. Foundations define color, typography, spacing, shape, elevation, responsive layout, iconography and motion. Primitive tokens store values; semantic tokens express intent; component tokens handle specific needs. Components combine into patterns, and patterns into reusable screen templates.</p><h3>Three audiences, one system</h3><p>Designers work with Figma variables, styles and reusable components. Developers implement the same intent through React, TypeScript and shared CSS tokens. Agents consume structured specifications and examples to compose interfaces within the same rules.</p><h3>Our principles</h3><p>Clarity over complexity. Consistency without rigidity. Reuse before creation. Accessibility by default. Responsive by design. Semantic over decorative. Feedback with intention. Performance, maintainability and refinement in every detail.</p><h3>AI-assisted. Human-governed.</h3><p>AI accelerates execution; people retain responsibility for decisions, quality and approval. Review keyboard interaction, contrast, responsive behavior and design-to-code alignment against applicable WCAG 2.2 AA requirements before release.</p><p class="notice">Blui is evolving. The foundational controls and sign-up form are available for review; broader library distribution and integrations are planned.</p></section>
+<section id="roadmap"><h2>Roadmap</h2><p>From experimental foundations to a governed, reusable design system. Phases describe intended sequence, not committed dates.</p><h3>01 / Current — Foundations and component review</h3><p>Review Button and Text Field, including Text Area and phone prefix selection. Align Figma examples, semantic tokens, usage guides and React playgrounds. Validate keyboard interaction, both themes and responsive layouts.</p><h3>02 / Next — Select and searchable country picker</h3><p>Build a reusable Select and searchable variant. Keep the phone prefix separate from the local number. Test keyboard navigation, empty results, mobile layout and focus restoration.</p><h3>03 / Planned — Choice controls</h3><p>Build Checkbox, Radio Group and Switch for independent choices, exclusive selection and immediate settings. Include disabled states, visible focus and accessible group labels.</p><h3>04 / In review — Sign-up pattern</h3><p>Compose existing controls into a complete form. Validate password requirements, loading, success, error recovery, keyboard order and both themes across mobile and desktop.</p><h3>05 / Planned — Token synchronization</h3><p>Trial a manual Figma export generating CSS changes for GitHub review. Begin with a single color change and verify design-to-code parity before extending automation.</p><h3>06 / Planned — Reviewed batch release</h3><p>Review the component library, publish approved Figma components with appropriate editor access and connect them to React through Code Connect. Confirm documentation, tests and release readiness.</p><h3>07 / Future exploration — Agent tooling and distribution</h3><p>Explore a versioned component registry, CLI, MCP integration, reusable skills and public reference distribution. Validate independent consumption and require human approval for system changes.</p><p class="notice">Each component should include Figma examples, a usage guide, React playground and browser checks before advancing. Publishing and Code Connect are reserved for the batch release.</p></section></div></div></main>
+<footer><div class="wrap row"><small>Blui Design System</small><a href="#home">Back to top</a></div></footer>
+<dialog aria-label="Search Blui" id="dialog"><div class="row"><input aria-label="Search Blui" id="query" placeholder="Search Blui" type="search"/><button aria-label="Close search" class="square plain" id="closeSearch">@X</button></div><div id="results"></div></dialog><div id="toast" role="status"></div>
+<!-- ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --> <script type="module" src="/src/site/site.js"></script>
+</body></html>

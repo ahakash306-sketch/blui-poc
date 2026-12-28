@@ -9,7 +9,10 @@ import { rules } from './passwordRules'
 const workspaces = [{ id: 'personal', name: 'Personal' }, { id: 'team', name: 'Team' }]
 const delivery = ['Email', 'Text message', 'Push notification'].map(label => ({ label, value: label }))
 
-export function Signup() {
+export type SignupSection = 'identity' | 'password' | 'contact' | 'preferences' | 'consent'
+
+export function Signup({ section }: { section?: SignupSection } = {}) {
+  const show = (part: SignupSection) => !section || section === part
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -81,31 +84,43 @@ export function Signup() {
           setSubmitted(false)
           setStatus('idle')
         }} />
-      </> : <form onSubmit={submit} noValidate>
+      </> : <form onSubmit={section ? event => event.preventDefault() : submit} noValidate>
         <fieldset disabled={pending} className="grid min-w-0 grid-cols-1">
-          <h2>Create your account</h2>
-          <div>All fields are required except phone. This is a demo.</div>
-          <TextField name="name" label="Full name" value={name} onChange={setName}
-            autoComplete="name" feedback={feedback('name')} />
-          <TextField name="email" label="Email address" type="email" value={email} onChange={setEmail}
-            autoComplete="email" feedback={feedback('email')} />
-          <TextField name="password" label="Create password" type="password" value={password}
-            onChange={setPassword} autoComplete="new-password" rules={rules} feedback={feedback('password')} />
-          <TextField name="phone" label={method === 'Text message' ? 'Phone number' : 'Phone number (optional)'}
-            type="tel" country={country} onCountryChange={setCountry} autoComplete="tel-national"
-            value={phone} onChange={setPhone} feedback={feedback('phone')} />
-          <Select label="Workspace" options={workspaces} value={workspace} onChange={setWorkspace} disabled={pending} />
-          <RadioGroup label="Delivery method" options={delivery} value={method} onChange={setMethod} />
-          <Switch label="Email alerts" checked={alerts} onChange={setAlerts} />
-          <Checkbox label="I agree to the terms" checked={terms} onChange={setTerms} error={feedback('terms')?.message} />
-          <Button type="submit" size="lg" label={pending ? 'Creating account…' : 'Create account'} isPending={pending} />
+          {!section && <>
+            <h2>Create your account</h2>
+            <div>All fields are required except phone. This is a demo.</div>
+          </>}
+          {show('identity') && <>
+            <TextField name="name" label="Full name" value={name} onChange={setName}
+              autoComplete="name" feedback={feedback('name')} />
+            <TextField name="email" label="Email address" type="email" value={email} onChange={setEmail}
+              autoComplete="email" feedback={feedback('email')} />
+          </>}
+          {show('password') && <>
+            <TextField name="password" label="Create password" type="password" value={password}
+              onChange={setPassword} autoComplete="new-password" rules={rules} feedback={feedback('password')} />
+          </>}
+          {show('contact') && <>
+            <TextField name="phone" label={method === 'Text message' ? 'Phone number' : 'Phone number (optional)'}
+              type="tel" country={country} onCountryChange={setCountry} autoComplete="tel-national"
+              value={phone} onChange={setPhone} feedback={feedback('phone')} />
+          </>}
+          {show('preferences') && <>
+            <Select label="Workspace" options={workspaces} value={workspace} onChange={setWorkspace} disabled={pending} />
+            <RadioGroup label="Delivery method" options={delivery} value={method} onChange={setMethod} />
+            <Switch label="Email alerts" checked={alerts} onChange={setAlerts} />
+          </>}
+          {show('consent') && <>
+            <Checkbox label="I agree to the terms" checked={terms} onChange={setTerms} error={feedback('terms')?.message} />
+          </>}
+          {!section && <Button type="submit" size="lg" label={pending ? 'Creating account…' : 'Create account'} isPending={pending} />}
         </fieldset>
         <div role="status">{pending && 'Creating your demo account…'}</div>
         {status === 'failed' && <p role="alert" className="choice-error">Couldn’t create the account. Your entries are saved. Try again.</p>}
-        <div className="mt-6">
+        {!section && <div className="mt-6">
           <Checkbox label="Simulate a failed submission" checked={simulateFailure}
             onChange={setSimulateFailure} disabled={pending} />
-        </div>
+        </div>}
       </form>}
     </section>
   )
