@@ -46,3 +46,21 @@ test('mobile targets, both themes and reduced motion', async ({ page }) => {
     await page.getByRole('button', { name: mode }).click()
   }
 })
+
+test('group errors clear after selection and switch sizes adapt', async ({ page }) => {
+  await page.goto('/#choices')
+  const interests = page.getByRole('group', { name: 'Interests' })
+  await expect(interests).toHaveAccessibleDescription('Choose at least one interest.')
+  await interests.getByRole('checkbox', { name: /Travel/ }).check()
+  await expect(interests).toHaveAccessibleDescription('Select all that apply.')
+  const schedule = page.getByRole('radiogroup', { name: 'Digest frequency' })
+  await expect(schedule.getByText('Choose a delivery schedule.')).toBeVisible()
+  await schedule.getByRole('radio', { name: 'Weekly' }).check()
+  await expect(schedule.getByText('Choose one schedule.')).toBeVisible()
+  for (const [width, sizes] of [[1280, [16, 20, 24]], [360, [18, 24, 32]]] as const) {
+    await page.setViewportSize({ width, height: 900 })
+    for (const [index, size] of sizes.entries()) {
+      await expect(page.locator('.switch-examples .track').nth(index)).toHaveCSS('height', size + 'px')
+    }
+  }
+})
