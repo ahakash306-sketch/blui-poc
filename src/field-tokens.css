@@ -17,7 +17,7 @@
   --blui-field-helper: #525252;
 }
 
-.dark {
+.dark, :root:has(main.dark) {
   --blui-feedback-success-text: #bbf7d0;
   --blui-feedback-warning-text: #fde68a;
   --blui-field-background: #1c1c1c;

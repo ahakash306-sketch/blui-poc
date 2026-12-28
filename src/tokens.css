@@ -37,7 +37,7 @@
   --blui-focus-ring: #2348d9;
 }
 
-.dark {
+.dark, :root:has(main.dark) {
   --blui-surface-canvas: #101010;
   --blui-surface-disabled: #292929;
   --blui-surface-hover: #292929;

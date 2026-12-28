@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Description, FieldError, Input, Label, TextArea, TextField as HeroField } from '@heroui/react'
 import { getCountries, getCountryCallingCode, type CountryCode } from 'libphonenumber-js'
-import { ChevronDown } from 'lucide-react'
+import { Select } from './Select'
 import { Circle, CircleAlert, CircleCheck, Eye, EyeOff, Info, LoaderCircle, TriangleAlert, X, type LucideIcon } from 'lucide-react'
 import './text-field.css'
 
@@ -9,8 +9,8 @@ const indicators = { helper: Info, error: CircleAlert, warning: TriangleAlert, s
 type Feedback = { kind: keyof typeof indicators; message: string }
 type Rule = { label: string; passes: (value: string) => boolean }
 const regionNames = new Intl.DisplayNames(['en'], { type: 'region' })
-const countries = getCountries().map(code => ({
-  code, name: regionNames.of(code) ?? code, prefix: '+' + getCountryCallingCode(code)
+export const countries = getCountries().map(code => ({
+  id: code, name: regionNames.of(code) ?? code, prefix: '+' + getCountryCallingCode(code)
 })).sort((a, b) => a.name.localeCompare(b.name))
 
 type Props = {
@@ -60,13 +60,10 @@ export function TextField({ label, type = 'text', value, onChange, onBlur, icon:
       isDisabled={disabled} isReadOnly={readOnly} isInvalid={feedback?.kind === 'error'}>
       <div className="field-control" data-filled={value !== ''} data-multiline={!!rows}>
         {prefix && (
-          <div className="country-code">
-            <span aria-hidden>{prefix}</span><ChevronDown size={16} aria-hidden />
-            <select aria-label="Country calling code" name="country" value={country}
-              disabled={disabled || readOnly || !onCountryChange} autoComplete="tel-country-code"
-              onChange={event => onCountryChange?.(event.target.value as CountryCode)}>
-              {countries.map(item => <option key={item.code} value={item.code}>{item.name} {item.prefix}</option>)}
-            </select>
+          <div className="country-divider">
+            <Select label="Country calling code" options={countries} value={country!} compact searchable
+              disabled={disabled || readOnly || !onCountryChange}
+              onChange={id => onCountryChange?.(id as CountryCode)} />
           </div>
         )}
         {Icon && <Icon aria-hidden size={20} />}

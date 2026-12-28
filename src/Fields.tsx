@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, Lock, Mail, Search } from 'lucide-react'
 import type { CountryCode } from 'libphonenumber-js'
-import { TextField } from './TextField'
+import { Select } from './Select'
+import { TextField, countries } from './TextField'
 
 const rules = [
   { label: 'At least 8 characters', passes: (value: string) => Array.from(value).length >= 8 },
@@ -43,6 +44,7 @@ export function Fields() {
         feedback={invalidWebsite ? { kind: 'error', message: 'Enter a full URL, such as https://example.com.' } : undefined} />
       <TextField {...bind('quantity')} label="Quantity" type="number"
         feedback={{ kind: 'helper', message: 'Whole numbers only.' }} />
+      <Select label="Country" options={countries} value={values.country ?? ''} onChange={bind('country').onChange} searchable />
       <TextField {...bind('message')} label="Message" rows={4} />
     </section>
   )

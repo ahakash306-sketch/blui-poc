@@ -74,23 +74,7 @@
 }
 .field-control[data-multiline=true] { padding-block: 1rem; }
 .field-stack textarea { height: auto; resize: vertical; min-height: 3rem; }
-.country-code {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: .25rem;
-  min-height: 44px;
-  padding-right: .75rem;
-  border-right: 1px solid var(--blui-field-border);
-}
-.country-code select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-.country-code:focus-within { outline: 2px solid var(--blui-focus-ring); outline-offset: 2px; }
+.country-divider { border-right: 1px solid var(--blui-field-border); }
 .field-stack input::-webkit-search-cancel-button { appearance: none; }
 .field-action {
   display: grid;
