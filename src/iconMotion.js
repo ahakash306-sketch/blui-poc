@@ -6,7 +6,8 @@ function animateIcon(el){
  const n = el.dataset.icon || el.getAttribute('class')?.match(/lucide-([a-z-]+)/)?.[1]
  const parts = [...el.children]
  const tokens = getComputedStyle(el)
- const duration = parseFloat(tokens.getPropertyValue('--blui-icon-duration'))
+ const time = tokens.getPropertyValue('--blui-icon-duration').trim()
+ const duration = parseFloat(time) * (time.endsWith('ms') ? 1 : 1000)
  const easing = tokens.getPropertyValue('--blui-icon-easing').trim()
  if (!duration || !easing || el.closest('[disabled], [aria-disabled=true], [data-pending]')) return
  if (el.getAnimations({ subtree: true }).some(animation => animation.playState === 'running')) return
