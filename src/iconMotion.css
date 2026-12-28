@@ -1,0 +1,7 @@
+:root {
+  --blui-icon-duration: 400ms;
+  --blui-icon-easing: cubic-bezier(.42, 0, .58, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --blui-icon-duration: 0ms; }
+}

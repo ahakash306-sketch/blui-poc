@@ -105,7 +105,9 @@ test('responsive field geometry and accessibility in both themes', async ({ page
   }
   expect((await new AxeBuilder({ page }).analyze()).violations.map(v => v.id)).toEqual([])
   await page.getByRole('button', { name: 'Dark mode' }).click()
-  expect((await new AxeBuilder({ page }).analyze()).violations.map(v => v.id)).toEqual([])
+  await expect(page.locator('main')).toHaveCSS('background-color', 'rgb(16, 16, 16)')
+  const dark = await new AxeBuilder({ page }).analyze()
+  expect(dark.violations.flatMap(v => v.nodes.map(n => [v.id, n.target, n.failureSummary]))).toEqual([])
 })
 
 test('country picker handles empty results, dismissal and dark mode on mobile', async ({ page }) => {

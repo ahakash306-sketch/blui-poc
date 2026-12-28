@@ -1,3 +1,4 @@
+import '../iconMotion.js'
 import { motionLab } from './motion.js'
 import '@fontsource-variable/figtree/index.css'
 import '@fontsource-variable/google-sans-flex/index.css'
@@ -31,7 +32,7 @@ const notes=[
 ['Choose a viewport to compare columns, gutters and margins. The preview scales each grid to fit.','Breakpoints','Start with four columns below 768 px. Use eight at 768 px, then twelve from 1024 px. Desktop margins widen at 1440 px.','Reflow','On narrow screens, put form actions after the fields. Keep the reading order intact when moving from two columns to one.'],
 ['Use shadows to explain which surface sits above another. Compare all six levels in both modes.','In the page','Flat surfaces share a plane. Subtle and raised shadows separate a card from the page without drawing attention away from its content.','Above the page','Floating works for a menu. Use modal or overlay depth when the underlying task pauses. Keep a visible edge when shadows lose contrast.'],
 ['Choose a size, search by name and select an icon to copy its SVG.','Anatomy','Lucide icons sit on a 24 × 24 grid with a 1.5 unit stroke and rounded ends. Choose 16 px beside a compact label or 24 px for a standalone action.','Interaction','Give an icon-only action a name such as Remove member. Aim for a 44 px touch area even when the glyph is smaller.'],
-['Try a press, toggle or popover. Adjust the duration and easing to see how each interaction feels.','Local feedback','Use 80 ms for a press, 120 ms for hover and 160 ms for a toggle. Give users immediate feedback on the action they just took.','Entering and leaving','Try 200 ms for a popover and 240 ms for a dialog. Exit the dialog in 160 ms. Respect reduced motion by skipping decorative movement.'],
+['Try a press, toggle or popover. Adjust the duration and easing to see how each interaction feels.','Local feedback','Use 80 ms for a press, 120 ms for hover and 160 ms for a toggle. Icons ease in and out over 400 ms, including the return to rest.','Entering and leaving','Try 200 ms for a popover and 240 ms for a dialog. Exit the dialog in 160 ms. Respect reduced motion by skipping decorative movement.'],
 ['Change the outer corner and inset together to keep nested shapes aligned.','Nested corners','Subtract the inset from the outer radius and stop at zero. A 24 px container with 8 px padding holds a 16 px inner corner. Use 9999 for a pill.','Borders and focus','Use 1 px for a standard border and 2 px for strong selection or error states. Leave a 2 px gap around a 2 px keyboard focus ring.'],
 ['Compare control heights across devices and adjust the space between related actions.','Rhythm','Use 4 px steps for most spacing and 2 px for optical adjustments. Try 4 px between a caption and its value, or 8 px between an icon and label.','Touch sizing','A medium control grows from 40 px on desktop to 44 px on tablet and 48 px on mobile. Large controls stay at 48 px.']]
 function explain(a){return '<div class="explain"><div><h3>'+a[1]+'</h3><p>'+a[2]+'</p></div><div><h3>'+a[3]+'</h3><p>'+a[4]+'</p></div></div>'}
@@ -61,63 +62,6 @@ function search(){$('results').innerHTML='';[...f,...c,...sections.map(section=>
 $('find').onclick=()=>{$('query').value='';search();$('dialog').showModal();$('query').focus()};$('query').oninput=search;$('closeSearch').onclick=()=>$('dialog').close();document.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('find').click()}if(e.key==='Enter'&&document.activeElement===$('query'))$('results').firstElementChild?.click()}
 
 document.querySelectorAll('summary').forEach(el=>el.insertAdjacentHTML('beforeend',ic('ChevronDown')))
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-function animateIcon(el){
- if(reduced.matches||!el)return
- const n=el.dataset.icon,parts=[...el.children]
- const go=(p,frames,delay=0,duration=200)=>{if(p){p.getAnimations().forEach(a=>a.cancel());p.animate(frames,{duration,delay:Math.min(delay,80),easing:'cubic-bezier(.2,0,0,1)'})}}
- const move=(p,x,y,d=0)=>go(p,{transform:['translate(0,0)','translate('+x+'px,'+y+'px)','translate(0,0)']},d)
- const pulse=(p,z,d=0)=>go(p,{transform:['scale(1)','scale('+z+')','scale(1)']},d)
- const draw=(p,d=0)=>{if(!p.getTotalLength)return;let len=p.getTotalLength();go(p,{strokeDasharray:[len+' '+len,len+' '+len],strokeDashoffset:[len,0]},d)}
- switch(n){
- case 'Search':move(parts[0],1,1);pulse(parts[1],1.19);break
- case 'Bell':go(parts[1],{transformOrigin:'50% 0%',transform:[0,-18,14,-9,4,0].map(x=>'rotate('+x+'deg)')});move(parts[0],2,0,70);break
- case 'Sun':parts.forEach((p,i)=>i?move(p,(p.getBBox().x-11)*.22,(p.getBBox().y-11)*.22,i*24):pulse(p,.75));break
- case 'Moon':go(parts[0],{transform:['translate(0,0)','translate(2px,-2px) rotate(-22deg)','translate(0,0)']});break
- case 'Layers':move(parts[0],0,-3);move(parts[2],0,3);break
- case 'Type':move(parts[1],0,-2);move(parts[2],0,2);go(parts[0],{transform:['scaleY(1)','scaleY(1.25)','scaleY(1)']});break
- case 'Palette':parts.slice(1).forEach((p,i)=>pulse(p,1.9,i*75));break
- case 'Grid3X3':parts.slice(1).forEach((p,i)=>move(p,i>1?(i===2?-2:2):0,i<2?(i?-2:2):0));break
- case 'Shapes':move(parts[0],0,-2);move(parts[1],3,0,60);move(parts[2],-3,0,60);break
- case 'Download':move(parts[0],0,3);move(parts[2],0,3);break
- case 'Copy':move(parts[0],-3,-3);move(parts[1],2,2);break
- case 'Menu':parts.forEach((p,i)=>move(p,i===1?-3:2,0,i*60));break
- case 'Heart':go(parts[0],{transform:['scale(1)','scale(1.24)','scale(.96)','scale(1.14)','scale(1)']});break
- case 'Plus':case 'X':case 'RefreshCw':case 'Settings':go(el,{transform:['rotate(0deg)','rotate('+(n==='RefreshCw'?360:n==='Settings'?60:90)+'deg)']});break
- case 'Eye':go(parts.at(-1),{transform:['scaleY(1)','scaleY(.08)','scaleY(1)']});break
- case 'MousePointer2':move(parts[0],-3,-3);break
- case 'TextCursorInput':parts.forEach(p=>go(p,{opacity:[1,0,1,0,1]}));break
- case 'Trash2':move(parts[0],0,-2);move(parts[1],0,-2);break
- case 'Mail':move(parts.at(-1),0,-2);break
- case 'Monitor':case 'Tablet':case 'Smartphone':pulse(parts[0],.85);break
-  case 'ChevronDown':move(parts[0],0,3);break
- case 'Compass':go(parts[0],{transform:['rotate(0deg)','rotate(72deg)','rotate(-16deg)','rotate(0deg)']});break
- case 'SlidersHorizontal':parts.forEach((p,i)=>move(p,[3,-3,2][Math.round(p.getBBox().y/8)]||-2,0,i*24));break
- case 'LayoutGrid':parts.forEach((p,i)=>move(p,p.getBBox().x<10?-2:2,p.getBBox().y<10?-2:2,i*55));break
- case 'Sparkles':parts.forEach((p,i)=>go(p,{transform:['scale(1)','scale(.35)','scale(1.18)','scale(1)'],opacity:[1,.3,1,1]},i*85));break
- case 'Calendar':case 'Gift':case 'ShoppingBag':case 'Lock':parts.forEach((p,i)=>{if(p.getBBox().y<6)move(p,0,-3,i*30);else pulse(p,.92)});break
- case 'Wifi':case 'Volume2':case 'Share2':parts.forEach((p,i)=>go(p,{opacity:[1,.1,1]},i*85));break
- case 'Cloud':case 'MessageCircle':case 'MapPin':parts.forEach((p,i)=>move(p,n==='Cloud'?3:0,n==='MapPin'?-4:-2,i*30));break
- case 'Star':go(parts[0],{transform:['scale(1)','scale(.7) rotate(-15deg)','scale(1.16) rotate(10deg)','scale(1)']});break
- case 'Camera':case 'User':case 'Info':case 'CircleAlert':case 'TriangleAlert':parts.forEach((p,i)=>p.tagName==='circle'?pulse(p,.65):move(p,0,-2,i*30));break
- case 'Clock':parts.forEach(p=>{if(p.tagName==='path')go(p,{transformOrigin:'center',transformBox:'view-box',transform:['rotate(0deg)','rotate(360deg)']})});break
- case 'CodeXml':case 'Link':case 'Move':parts.forEach((p,i)=>move(p,i%2?-2:2,0,i*32));break
- case 'Play':move(parts[0],3,0);break
- case 'Send':parts.forEach(p=>move(p,3,-3));break
- case 'Folder':go(parts[0],{transformOrigin:'bottom',transform:['scaleY(1)','scaleY(.68)','scaleY(1)']});break
- case 'Music':case 'Headphones':parts.forEach((p,i)=>move(p,0,i%2?2:-2,i*60));break
- case 'Pencil':case 'Feather':parts.forEach(p=>go(p,{transform:['translate(0)','translate(-3px,1px)','translate(1px,-2px)','translate(0)']}));break
- case 'Bookmark':move(parts[0],0,3);break
- case 'Zap':go(parts[0],{opacity:[1,.1,1,.2,1],fill:['transparent','currentColor','transparent']});break
- case 'CircleCheck':case 'Check':case 'Activity':case 'Globe':case 'Shield':case 'Home':case 'Box':case 'Laptop':parts.forEach((p,i)=>draw(p,i*65));break
-
- default:parts.forEach((p,i)=>draw(p,i*48))
- }}
-function iconEvent(e){let t=e.target.closest('a,button,summary,.project,svg[data-icon]:not(button *,a *,summary *)');if(!t||t.contains(e.relatedTarget)||e.type==='pointerover'&&e.pointerType==='touch'||e.type==='focusin'&&!t.matches(':focus-visible'))return;t.matches('svg')?animateIcon(t):t.querySelectorAll('svg[data-icon]').forEach(animateIcon)}
-reduced.addEventListener('change',()=>{if(reduced.matches)document.getAnimations().forEach(a=>a.cancel())})
-document.addEventListener('pointerover',iconEvent);document.addEventListener('focusin',iconEvent);document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')iconEvent(e)})
-
-
 function route(){
 let id=location.hash.slice(1)
 if(id==='foundations')id='color'

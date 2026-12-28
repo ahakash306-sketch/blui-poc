@@ -78,3 +78,24 @@ test('motion examples respond to timing changes and reduced motion', async ({ pa
   await page.getByRole('button', { name: 'Save changes' }).press('Enter')
   await expect(page.getByText('Changes saved.')).toBeVisible()
 })
+
+test('site and React icons ease in and out and respect reduced motion', async ({ page }) => {
+  await page.goto('/site.html#iconography')
+  const bell = page.getByRole('button', { name: 'Bell', exact: true })
+  await bell.hover()
+  const timing = await bell.locator('svg').evaluate(svg => {
+    const animation = svg.getAnimations().find(a => a.effect?.getTiming().duration === 400)
+    return animation?.effect?.getTiming().easing
+  })
+  expect(timing).toBe('cubic-bezier(0.42, 0, 0.58, 1)')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(bell.locator('svg')).toHaveCSS('--blui-icon-duration', '0ms')
+  await page.goto('/#fields')
+  const reveal = page.getByRole('button', { name: 'Show password' })
+  await expect(reveal.locator('svg')).toHaveCSS('--blui-icon-duration', '0ms')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(reveal.locator('svg')).toHaveCSS('--blui-icon-duration', '400ms')
+  await reveal.hover()
+  expect(await reveal.locator('svg').evaluate(svg => svg.getAnimations({ subtree: true })
+    .some(a => a.effect?.getTiming().duration === 400))).toBe(true)
+})

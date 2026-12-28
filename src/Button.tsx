@@ -2,6 +2,7 @@ import { Button as HeroButton } from '@heroui/react'
 import type { ComponentProps } from 'react'
 import { LoaderCircle, type LucideIcon } from 'lucide-react'
 import './button.css'
+import './iconMotion.js'
 
 type Props = Pick<ComponentProps<typeof HeroButton>, 'type' | 'size' | 'variant' | 'onPress' | 'isDisabled' | 'isPending'> & {
   label: string
