@@ -52,69 +52,75 @@ export function TextField({ label, type = 'text', value, onChange, onBlur, icon:
   const Action = password ? (revealed ? EyeOff : Eye) : X
   const Indicator = feedback && indicators[feedback.kind]
   const results = rules.map(rule => ({ label: rule.label, met: rule.passes(value) }))
-  const Checklist = feedback?.kind === 'error' ? 'div' : Description
   const count = results.filter(rule => rule.met).length
 
+  const checklist = results.length > 0 && (<>
+    <span role="status">{count} of {results.length} requirements met</span>
+    <ul>
+      {results.map(rule => (
+        <li key={rule.label} className={rule.met ? 'success' : undefined}>
+          {rule.met ? <CircleCheck size={16} aria-hidden /> : <Circle size={16} aria-hidden />}
+          <span className="sr-only">{rule.met ? 'Met: ' : 'Still needed: '}</span>
+          {rule.label}
+        </li>
+      ))}
+    </ul>
+  </>)
+
   return (
-    <HeroField className="blui-field" type={numeric || (password && revealed) ? 'text' : type}
-      value={value} onChange={change} onBlur={onBlur} name={name} autoComplete={autoComplete}
-      isDisabled={disabled} isReadOnly={readOnly} isInvalid={feedback?.kind === 'error'}>
-      <div className="field-control" data-filled={value !== ''} data-multiline={!!rows}>
-        {prefix && (
-          <div className="country-divider">
-            <Select label="Country calling code" options={countries} value={country!} compact searchable
-              disabled={disabled || readOnly || !onCountryChange}
-              onChange={id => onCountryChange?.(id as CountryCode)} />
+    <>
+      <HeroField className="blui-field" type={numeric || (password && revealed) ? 'text' : type}
+        value={value} onChange={change} onBlur={onBlur} name={name} autoComplete={autoComplete}
+        isDisabled={disabled} isReadOnly={readOnly} isInvalid={feedback?.kind === 'error'}>
+        <div className="field-control" data-filled={value !== ''} data-multiline={!!rows}>
+          {prefix && (
+            <div className="country-divider">
+              <Select label="Country calling code" options={countries} value={country!} compact searchable
+                disabled={disabled || readOnly || !onCountryChange}
+                onChange={id => onCountryChange?.(id as CountryCode)} />
+            </div>
+          )}
+          {Icon && <Icon aria-hidden size={20} />}
+          <div className="field-stack">
+            <Label>{label}</Label>
+            {rows ? <TextArea rows={rows} /> : (
+              <Input ref={input} inputMode={numeric ? 'numeric' : undefined}
+                pattern={numeric ? '[0-9]*' : undefined} />
+            )}
           </div>
-        )}
-        {Icon && <Icon aria-hidden size={20} />}
-        <div className="field-stack">
-          <Label>{label}</Label>
-          {rows ? <TextArea rows={rows} /> : (
-            <Input ref={input} inputMode={numeric ? 'numeric' : undefined}
-              pattern={numeric ? '[0-9]*' : undefined} />
+          {(password || clearable) && (
+            <button type="button" disabled={disabled} className="field-action"
+              aria-label={password ? (revealed ? 'Hide password' : 'Show password') : 'Clear search'}
+              onClick={() => {
+                if (password) setRevealed(!revealed)
+                else {
+                  onChange('')
+                  input.current?.focus()
+                }
+              }}>
+              <Action size={20} aria-hidden />
+            </button>
           )}
         </div>
-        {(password || clearable) && (
-          <button type="button" disabled={disabled} className="field-action"
-            aria-label={password ? (revealed ? 'Hide password' : 'Show password') : 'Clear search'}
-            onClick={() => {
-              if (password) setRevealed(!revealed)
-              else {
-                onChange('')
-                input.current?.focus()
-              }
-            }}>
-            <Action size={20} aria-hidden />
-          </button>
+        {feedback?.kind === 'error' && (
+          <FieldError className="field-feedback error">
+            <CircleAlert aria-hidden size={16} /><span role="alert">{feedback.message}</span>
+          </FieldError>
         )}
-      </div>
-      {feedback?.kind === 'error' && (
-        <FieldError className="field-feedback error">
-          <CircleAlert aria-hidden size={16} /><span role="alert">{feedback.message}</span>
-        </FieldError>
+        {feedback && feedback.kind !== 'error' && Indicator && (
+          <Description className="field-description">
+            <span className={'field-feedback ' + feedback.kind} role="status">
+              <Indicator size={16} aria-hidden />{feedback.message}
+            </span>
+          </Description>
+        )}
+        {checklist && feedback?.kind !== 'error' && (
+          <Description className="field-description">{checklist}</Description>
+        )}
+      </HeroField>
+      {checklist && feedback?.kind === 'error' && (
+        <div className="field-description">{checklist}</div>
       )}
-      {feedback && feedback.kind !== 'error' && Indicator && (
-        <Description className="field-description">
-          <span className={'field-feedback ' + feedback.kind} role="status">
-            <Indicator size={16} aria-hidden />{feedback.message}
-          </span>
-        </Description>
-      )}
-      {results.length > 0 && (
-        <Checklist className="field-description">
-          <span role="status">{count} of {results.length} requirements met</span>
-          <ul>
-            {results.map(rule => (
-              <li key={rule.label} className={rule.met ? 'success' : undefined}>
-                {rule.met ? <CircleCheck size={16} aria-hidden /> : <Circle size={16} aria-hidden />}
-                <span className="sr-only">{rule.met ? 'Met: ' : 'Still needed: '}</span>
-                {rule.label}
-              </li>
-            ))}
-          </ul>
-        </Checklist>
-      )}
-    </HeroField>
+    </>
   )
 }
