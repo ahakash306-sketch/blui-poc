@@ -112,7 +112,7 @@ test('country picker handles empty results, dismissal and dark mode on mobile', 
   await page.setViewportSize({ width: 320, height: 800 })
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
   await page.goto('/#fields')
-  const country = page.getByRole('button', { name: 'Country', exact: true })
+  const country = page.getByRole('button', { name: /^Country(:|$)/ })
   await country.press('Enter')
   const search = page.getByLabel('Search countries')
   await expect(search).toBeFocused()
