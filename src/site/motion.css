@@ -8,7 +8,7 @@
 }
 .motion-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 .motion-tabs button {
@@ -96,11 +96,28 @@
   border-radius: 12px;
   background: var(--bg);
   box-shadow: 0 2px 8px #00000014, 0 8px 16px #00000029;
-  animation: motion-enter var(--duration) var(--ease);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease),
+    display var(--duration) allow-discrete;
 }
 .dark #schedule { box-shadow: 0 2px 8px #00000029, 0 8px 16px #00000052; }
 #schedule button { border: 0; justify-content: start; font-weight: 400; }
-@keyframes motion-enter { from { opacity: 0; transform: translateY(-8px); } }
+#schedule[hidden] {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition-duration: var(--blui-popover-exit-duration);
+  transition-timing-function: var(--blui-exit-easing);
+}
+@starting-style {
+  #schedule:not([hidden]) { opacity: 0; transform: translateY(-8px); }
+}
+.motion-action .motion-bell {
+  background: var(--ice);
+  color: var(--blue);
+  height: 64px;
+}
+.motion-bell svg { width: 28px; height: 28px; }
 .motion-scene:has(#schedule) { padding-bottom: 120px; }
 
 .motion-hint { font-size: 15px; color: var(--mut); }
@@ -145,6 +162,7 @@
 }
 @media (max-width:520px) {
   .motion-card { padding: 16px; }
+  .motion-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .motion-tabs button { font-size: 14px; }
   .motion-tabs svg { display: none; }
   .motion-lab .stage { min-height: 320px; gap: 12px; }
@@ -152,5 +170,5 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .motion-reduced { display: block; }
-  .motion-save:active { transform: none; }
+  .motion-save:active, #schedule[hidden] { transform: none; }
 }

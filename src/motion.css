@@ -1,0 +1,24 @@
+:root {
+  --blui-press-duration: 120ms;
+  --blui-hover-duration: 120ms;
+  --blui-toggle-duration: 160ms;
+  --blui-popover-duration: 200ms;
+  --blui-popover-exit-duration: 140ms;
+  --blui-page-duration: 300ms;
+  --blui-icon-duration: 400ms;
+  --blui-state-easing: cubic-bezier(.4, 0, .2, 1);
+  --blui-enter-easing: cubic-bezier(0, 0, .2, 1);
+  --blui-exit-easing: cubic-bezier(.4, 0, 1, 1);
+  --blui-icon-easing: cubic-bezier(.42, 0, .58, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --blui-press-duration: 0ms;
+    --blui-hover-duration: 0ms;
+    --blui-toggle-duration: 0ms;
+    --blui-popover-duration: 0ms;
+    --blui-popover-exit-duration: 0ms;
+    --blui-page-duration: 0ms;
+    --blui-icon-duration: 0ms;
+  }
+}

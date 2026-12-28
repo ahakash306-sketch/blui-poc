@@ -1,17 +1,20 @@
 import './motion.css'
+import { animateIcon } from '../iconMotion.js'
 
 const presets = [
-  { title: 'Press', icon: 'MousePointer2', duration: 80, easing: 'Standard', hint: 'Press the button to save your changes.' },
+  { title: 'Press', icon: 'MousePointer2', duration: 120, easing: 'Enter', hint: 'Press the button to save your changes.' },
   { title: 'Toggle', icon: 'SlidersHorizontal', duration: 160, easing: 'Standard', hint: 'Turn email alerts on and off.' },
-  { title: 'Popover', icon: 'Layers', duration: 200, easing: 'Enter', hint: 'Open the menu and choose a delivery schedule.' }
+  { title: 'Popover', icon: 'Layers', duration: 200, easing: 'Enter', hint: 'Open the menu and choose a delivery schedule.' },
+  { title: 'Icon', icon: 'Bell', duration: 400, easing: 'Ease in-out', hint: 'Press the bell to replay its movement.' }
 ]
 const curves = {
-  Standard: [.2, 0, 0, 1],
+  Standard: [.4, 0, .2, 1],
+  'Ease in-out': [.42, 0, .58, 1],
   Enter: [0, 0, .2, 1],
   Exit: [.4, 0, 1, 1],
   Linear: [0, 0, 1, 1]
 }
-const durations = [0, 80, 120, 160, 200, 240, 300, 400]
+const durations = [0, 80, 120, 140, 160, 200, 240, 300, 400]
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 
 export function motionLab(stage, panel, icon) {
@@ -25,7 +28,7 @@ export function motionLab(stage, panel, icon) {
   panel.innerHTML = `
     <div class="motion-heading"><h3>Timing</h3><button type="button" class="motion-reset">${icon('RefreshCw')} Reset</button></div>
     <label class="motion-duration">Duration <output></output>
-      <input type="range" min="0" max="7" step="1" aria-label="Duration">
+      <input type="range" min="0" max="8" step="1" aria-label="Duration">
     </label>
     <label>Easing<select>${Object.keys(curves).map(name => '<option>' + name + '</option>').join('')}</select></label>
     <div class="motion-plot">
@@ -53,12 +56,14 @@ export function motionLab(stage, panel, icon) {
     const curve = 'cubic-bezier(' + curves[easing.value].join(', ') + ')'
     const path = `M2 108 C${2 + 236*x1} ${108 - 106*y1} ${2 + 236*x2} ${108 - 106*y2} 238 2`
     duration.setAttribute('aria-valuetext', ms + ' milliseconds')
-    duration.style.setProperty('--fill', 100 * Number(duration.value) / 7 + '%')
+    duration.style.setProperty('--fill', 100 * Number(duration.value) / (durations.length - 1) + '%')
     panel.querySelector('output').textContent = ms + ' ms'
     panel.querySelector('.motion-end').textContent = ms + ' ms'
     panel.querySelector('.motion-curve').setAttribute('d', path)
     panel.querySelector('.motion-fill').setAttribute('d', path + ' V108H2Z')
     panel.querySelector('code').textContent = ms ? curve : 'Instant'
+    panel.querySelector('.motion-caption span').textContent = current === 3 ? 'One leg' : '0 ms'
+    if (current === 3) panel.querySelector('.motion-end').textContent = ms / 2 + ' ms'
     panel.querySelector('.motion-plot svg').style.visibility = ms ? 'visible' : 'hidden'
     lab.style.setProperty('--duration', ms + 'ms')
     lab.style.setProperty('--ease', curve)
@@ -81,7 +86,17 @@ export function motionLab(stage, panel, icon) {
       <div class="motion-action"></div>
     </div>`
     const body = scene.querySelector('.motion-action')
-    if (index === 0) {
+    if (index === 3) {
+      body.innerHTML = '<button class="motion-bell" aria-label="Play bell animation">' + icon('Bell') + '</button>'
+      const bell = body.querySelector('svg')
+      bell.style.setProperty('--blui-icon-duration', 'var(--duration)')
+      bell.style.setProperty('--blui-icon-easing', 'var(--ease)')
+      body.firstElementChild.onclick = () => {
+        animateIcon(bell)
+        hint.textContent = reduced.matches || !Number(duration.value)
+          ? 'The bell stays still.' : 'The bell moves out and back in ' + durations[Number(duration.value)] + ' ms.'
+      }
+    } else if (index === 0) {
       body.innerHTML = `<button class="motion-save">${icon('Check')} Save changes</button>`
       body.firstElementChild.onclick = () => {
         hint.textContent = 'Changes saved.'
@@ -107,11 +122,13 @@ export function motionLab(stage, panel, icon) {
       const trigger = body.firstElementChild
       const menu = body.lastElementChild
       function open(visible) {
+        if (visible === (trigger.getAttribute('aria-expanded') === 'true')) return
         trigger.setAttribute('aria-expanded', String(visible))
+        menu.inert = !visible
         menu.hidden = !visible
         if (visible) menu.querySelector('button').focus({ preventScroll: true })
       }
-      trigger.onclick = () => open(menu.hidden)
+      trigger.onclick = () => open(trigger.getAttribute('aria-expanded') !== 'true')
       menu.onclick = event => {
         const option = event.target.closest('button')
         if (!option) return

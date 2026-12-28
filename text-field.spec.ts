@@ -52,7 +52,7 @@ test('multiline message retains line breaks and the floating label', async ({ pa
   await message.fill('First line\nSecond line')
   await message.press('Tab')
   await expect(message).toHaveValue('First line\nSecond line')
-  await expect(page.getByText('Message', { exact: true })).toHaveCSS('font-size', '12px')
+  await expect(page.getByText('Message', { exact: true })).toHaveCSS('transform', 'matrix(0.75, 0, 0, 0.75, 0, -8)')
 })
 
 test('floating label, validation and field feedback', async ({ page }) => {
@@ -62,12 +62,12 @@ test('floating label, validation and field feedback', async ({ page }) => {
   const label = page.getByText('Email address', { exact: true })
   await expect(label).toHaveCSS('font-size', '16px')
   await email.focus()
-  await expect(label).toHaveCSS('font-size', '12px')
+  await expect(label).toHaveCSS('transform', 'matrix(0.75, 0, 0, 0.75, 0, -8)')
   await email.fill('alex@')
   await page.keyboard.press('Tab')
   await expect(email).toHaveAttribute('aria-invalid', 'true')
   await expect(email).toHaveAccessibleDescription('Enter a valid email address.')
-  await expect(label).toHaveCSS('font-size', '12px')
+  await expect(label).toHaveCSS('transform', 'matrix(0.75, 0, 0, 0.75, 0, -8)')
   await email.fill('alex@example.com')
   await expect(email).toHaveAccessibleDescription('Use your work email.')
   await expect(page.getByRole('alert')).toHaveCount(0)

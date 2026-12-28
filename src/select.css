@@ -38,4 +38,12 @@
 .select-list [role=option]:is([data-hovered],[data-focused]) { background: var(--blui-field-background-hover); color: var(--blui-field-text); }
 .select-list [role=status] { display: block; padding: 12px; }
 :root:has(main.dark) .select-menu { color-scheme: dark; }
+.select-menu[data-entering="true"] {
+  animation-duration: var(--blui-popover-duration);
+  animation-timing-function: var(--blui-enter-easing);
+}
+.select-menu[data-exiting="true"] {
+  animation-duration: var(--blui-popover-exit-duration);
+  animation-timing-function: var(--blui-exit-easing);
+}
 @media (prefers-reduced-motion: reduce) { .select-menu { animation: none; transition: none; } }

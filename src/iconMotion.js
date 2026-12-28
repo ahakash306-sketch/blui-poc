@@ -1,7 +1,7 @@
 import './iconMotion.css'
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-function animateIcon(el) {
+export function animateIcon(el) {
  if (reduced.matches) return
  const n = el.dataset.icon || el.getAttribute('class')?.match(/lucide-([a-z-]+)/)?.[1]
  const parts = [...el.children]

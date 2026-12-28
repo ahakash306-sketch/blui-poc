@@ -9,10 +9,10 @@
 
 *{box-sizing:border-box}html{--bg:white;--ink:#101010;--mut:#596071;--line:#e4e6ed;--soft:#f6f7fa;--blue:#2348d9;--ice:#eaf0ff;--dot:#cdd6f1;scroll-behavior:smooth;scroll-padding-top:88px}
 html.dark{color-scheme:dark;--bg:#101010;--ink:#f5f5f5;--mut:#b1b6c5;--line:#303239;--soft:#191b21;--blue:#99b2ff;--ice:#192b6b;--dot:#394366}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree Variable",Arial,sans-serif;transition:background .24s,color .24s}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree Variable",Arial,sans-serif;transition:background-color var(--blui-hover-duration),color var(--blui-hover-duration)}
 .wrap{width:min(1184px,90%);margin:auto}header{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}
 .row,nav,.tools,button,a,.tabs{display:flex;align-items:center;gap:10px}header .wrap{height:76px;gap:44px}
-.logo svg{width:68px;height:auto}nav{gap:30px}a,button{font:600 14px "Figtree Variable",Arial,sans-serif;text-decoration:none;color:inherit;cursor:pointer;justify-content:center}button,.btn,select,input{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 15px;height:40px;color:inherit}button,a,.ic{transition:all .18s}button:hover,.btn:hover{background:var(--soft);border-color:var(--dot)}button:active,.btn:active{transform:scale(.96)}nav a:hover,footer a:hover{color:var(--blue)}
+.logo svg{width:68px;height:auto}nav{gap:30px}a,button{font:600 14px "Figtree Variable",Arial,sans-serif;text-decoration:none;color:inherit;cursor:pointer;justify-content:center}button,.btn,select,input{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 15px;height:40px;color:inherit}button,a{transition:color var(--blui-hover-duration) var(--blui-enter-easing),background-color var(--blui-hover-duration) var(--blui-enter-easing),border-color var(--blui-hover-duration) var(--blui-enter-easing),transform var(--blui-press-duration) var(--blui-enter-easing)}button:hover,.btn:hover{background:var(--soft);border-color:var(--dot)}button:active,.btn:active{transform:scale(.96)}nav a:hover,footer a:hover{color:var(--blue)}
 .tools{margin-left:auto}
 .ic{width:19px;height:19px;flex:none}
 .square{width:40px;padding:0}
@@ -63,7 +63,7 @@ header .wrap{gap:28px}nav{gap:22px}
 .under .row,.devicebar{justify-content:space-between}
 .under p{max-width:75ch}pre{font:14px/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:20px;border-radius:12px}#parts{margin:10px 0 26px}#parts div{display:flex;gap:10px;align-items:center;padding:9px 0;color:var(--mut);border-bottom:1px solid var(--line);font-size:15px}
 .screen{border:1px solid var(--line);border-radius:20px}
-#workspace{container-type:inline-size;width:min(100%,820px);border:1px solid var(--line);border-radius:16px;background:var(--bg);text-align:left;box-shadow:0 4px 14px #1010100a;transition:width .3s}
+#workspace{container-type:inline-size;width:min(100%,820px);border:1px solid var(--line);border-radius:16px;background:var(--bg);text-align:left;box-shadow:0 4px 14px #1010100a}
 summary{overflow-wrap:anywhere}
 .lab>*{min-width:0}
 .screen .inner p{margin-bottom:22px}
@@ -96,7 +96,7 @@ summary{overflow-wrap:anywhere}
 .compare .tokenhero{border-radius:18px}
 .compare h3{margin-top:12px}
 .maprow{overflow-wrap:anywhere}
-summary{display:flex;justify-content:space-between;align-items:center;gap:12px}summary::-webkit-details-marker{display:none}summary svg{transition:transform .2s}details[open]>summary svg{transform:rotate(180deg)}svg[data-icon]{overflow:visible}svg[data-icon]>*{transform-box:fill-box;transform-origin:center}
+summary{display:flex;justify-content:space-between;align-items:center;gap:12px}summary::-webkit-details-marker{display:none}summary svg{transition:transform var(--blui-toggle-duration) var(--blui-state-easing)}details[open]>summary svg{transform:rotate(180deg)}svg[data-icon]{overflow:visible}svg[data-icon]>*{transform-box:fill-box;transform-origin:center}
 @media(max-width:800px){.compare{grid-template-columns:1fr}
 .headline{max-width:580px}
 .maprow{font-size:14px}}
