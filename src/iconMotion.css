@@ -2,6 +2,14 @@
   --blui-icon-duration: 400ms;
   --blui-icon-easing: cubic-bezier(.42, 0, .58, 1);
 }
+svg[data-icon], svg.lucide {
+  transform-origin: center;
+  transform-box: view-box;
+}
+svg[data-icon] > *, svg.lucide > * {
+  transform-origin: center;
+  transform-box: fill-box;
+}
 @media (prefers-reduced-motion: reduce) {
   :root { --blui-icon-duration: 0ms; }
 }

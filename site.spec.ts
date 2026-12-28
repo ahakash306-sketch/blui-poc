@@ -85,9 +85,19 @@ test('site and React icons ease in and out and respect reduced motion', async ({
   await bell.hover()
   const timing = await bell.locator('svg').evaluate(svg => {
     const animation = svg.getAnimations().find(a => a.effect?.getTiming().duration === 400)
-    return animation?.effect?.getTiming().easing
+    return (animation?.effect as KeyframeEffect | undefined)?.getKeyframes()
+      .slice(0, 2).map(frame => frame.easing)
   })
-  expect(timing).toBe('cubic-bezier(0.42, 0, 0.58, 1)')
+  expect(timing).toEqual(Array(2).fill('cubic-bezier(0.42, 0, 0.58, 1)'))
+  const positions = await bell.locator('svg').evaluate(svg => {
+    const animation = svg.getAnimations().find(a => a.effect?.getTiming().duration === 400)!
+    animation.pause()
+    return [0, 100, 200, 300, 400].map(time => {
+      animation.currentTime = time
+      return new DOMMatrix(getComputedStyle(svg).transform).m42
+    })
+  })
+  expect(positions).toEqual([0, -1, -2, -1, 0])
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(bell.locator('svg')).toHaveCSS('--blui-icon-duration', /^(0ms|0s)$/)
   await page.goto('/#fields')
