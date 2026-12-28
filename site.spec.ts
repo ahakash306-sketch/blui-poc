@@ -116,16 +116,19 @@ test('site and React icons ease in and out and respect reduced motion', async ({
 test('each gallery icon animates on hover and can return early', async ({ page }) => {
   await page.goto('/site.html#iconography')
   const icons = page.locator('.glyphs button')
-  const results = await icons.evaluateAll(tiles => tiles.map(tile => {
+  const results = await icons.evaluateAll(tiles => Promise.all(tiles.map(async tile => {
     const svg = tile.querySelector('svg')!
     tile.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }))
     const animations = svg.getAnimations({ subtree: true })
     const started = animations.some(animation => animation.effect?.getTiming().duration === 400)
+    await Promise.all(animations.map(animation => animation.ready))
+    animations.forEach(animation => { animation.currentTime = 100 })
     tile.dispatchEvent(new PointerEvent('pointerout', { bubbles: true, pointerType: 'mouse' }))
+    await Promise.all(animations.map(animation => animation.ready))
     const reversed = animations.some(animation => animation.playbackRate < 0)
     animations.forEach(animation => animation.cancel())
     return { name: tile.getAttribute('aria-label'), started, reversed }
-  }))
+  })))
   expect(results.length).toBeGreaterThan(0)
   expect(results.filter(result => !result.started || !result.reversed)).toEqual([])
 })
