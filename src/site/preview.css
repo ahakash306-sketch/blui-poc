@@ -32,3 +32,13 @@ main.preview {
   font-size: 14px;
   color: var(--blui-field-helper);
 }
+
+.preview .extra-demo {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 480px);
+  min-width: 0;
+}
+.preview .extra-demo .blui-accordion { max-width: 400px; }
+.preview .extra-demo > [role=status]:not(:empty) { margin-top: 16px; }
+.preview .extra-demo:has(.blui-accordion) { padding-block: 8px; }

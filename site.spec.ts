@@ -113,7 +113,7 @@ test('site and React icons ease in and out and respect reduced motion', async ({
     .some(a => a.effect?.getTiming().duration === 400))).toBe(true)
 })
 
-test('each gallery icon animates on hover and can return early', async ({ page }) => {
+test('gallery icons animate on hover and return early except the static cross', async ({ page }) => {
   await page.goto('/site.html#iconography')
   const icons = page.locator('.glyphs button')
   const results = await icons.evaluateAll(tiles => Promise.all(tiles.map(async tile => {
@@ -130,5 +130,46 @@ test('each gallery icon animates on hover and can return early', async ({ page }
     return { name: tile.getAttribute('aria-label'), started, reversed }
   })))
   expect(results.length).toBeGreaterThan(0)
-  expect(results.filter(result => !result.started || !result.reversed)).toEqual([])
+  expect(results.filter(result => !result.started || !result.reversed)).toEqual([
+    { name: 'X', started: false, reversed: false }
+  ])
+})
+
+test('Components includes interactive accordions, alerts, dialogs and avatars', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 900 })
+  await page.goto('/site.html')
+  await page.getByRole('link', { name: 'Explore Components' }).press('Enter')
+  const preview = page.frameLocator('#cs iframe')
+  const tab = (name: string) => page.getByRole('button', { name, exact: true })
+  const setting = (name: string) => page.locator('#cp').getByRole('combobox', { name, exact: true })
+  await tab('Accordion').press('Enter')
+  await setting('Open sections').selectOption('Multiple')
+  await preview.getByRole('button', { name: 'How do I place an order?' }).press('Space')
+  await expect(preview.getByRole('button', { name: 'Can I change my order?' })).toHaveAttribute('aria-expanded', 'true')
+  await tab('Alert').press('Enter')
+  await setting('Tone').selectOption('warning')
+  await expect(preview.getByText('Storage almost full')).toBeVisible()
+  await setting('Action').selectOption('Dismiss')
+  const dismiss = preview.getByRole('button', { name: 'Dismiss Storage almost full' })
+  await dismiss.hover()
+  expect(await dismiss.locator('svg').evaluate(svg => svg.getAnimations({ subtree: true }).length)).toBe(0)
+  await dismiss.press('Enter')
+  await expect(preview.getByRole('button', { name: 'Restore alert' })).toBeVisible()
+  await tab('Alert Dialog').press('Enter')
+  const trigger = preview.getByRole('button', { name: 'Open confirmation' })
+  await trigger.press('Enter')
+  const dialog = preview.getByRole('alertdialog', { name: 'Delete this draft?' })
+  await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused()
+  await expect(dialog.locator('footer, .modal__footer').first()).toHaveCSS('flex-direction', 'column-reverse')
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await tab('Avatar').press('Enter')
+  await expect(preview.locator('.blui-avatar img')).toBeVisible()
+  await setting('Size').selectOption('2xl')
+  const avatar = preview.getByRole('img', { name: 'Anika Mehta' })
+  await expect(avatar).toHaveCSS('width', '96px')
+  await setting('Content').selectOption('Missing photo')
+  await expect(avatar).toHaveText('AM')
+  await expect(page.locator('#code')).toContainText('size="2xl"')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
 })

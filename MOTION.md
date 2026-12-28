@@ -14,7 +14,7 @@ Start with the state change. A press confirms input, a moving switch shows its n
 | Page and drawer | 300 ms | Standard | Preserve context during the change. |
 | Icon | 400 ms | Ease in-out | Ease each 200 ms leg separately, with a stop at the midpoint. |
 
-These are blui defaults. [Ripplix’s guide](https://www.ripplix.com/blog/ui-animation-principles) informed the timing ranges and the emphasis on clear feedback. The longer icon cycle is for the complete round trip. Shorten it when repeated actions compete for attention.
+These are blui defaults. [Ripplix’s guide](https://www.ripplix.com/blog/ui-animation-principles) informed the timing ranges and the emphasis on clear feedback. Keep the X icon stationary in every context. The longer icon cycle is for the complete round trip. Shorten it when repeated actions compete for attention.
 
 ## Implementation and review
 

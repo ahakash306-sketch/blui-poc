@@ -5,6 +5,7 @@ export function animateIcon(el) {
  if (reduced.matches) return
  const name = el.dataset.icon || el.getAttribute('class')?.match(/lucide-([a-z0-9-]+)/)?.[1]
  const n = name?.replaceAll('-', '').toLowerCase()
+ if (n === 'x' || n === 'circlex' || n === 'squarex') return
  const parts = [...el.children]
  const tokens = getComputedStyle(el)
  const time = tokens.getPropertyValue('--blui-icon-duration').trim()
@@ -72,7 +73,7 @@ export function animateIcon(el) {
          { duration: duration - index * 30, delay: index * 30 })
      })
      break
-   case 'plus': case 'x': turn(el, 45); break
+   case 'plus': turn(el, 45); break
    case 'eye': play(parts.at(-1), 'scaleY(.35)'); break
    case 'eyeoff': case 'link': case 'shield': case 'feather': trace(parts[0]); break
    case 'download':

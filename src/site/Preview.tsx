@@ -7,6 +7,7 @@ import { TextField, countries } from '../TextField'
 import { Checkbox, CheckboxGroup, RadioGroup, Switch } from '../Choices'
 import { Select } from '../Select'
 import { Signup, type SignupSection } from '../Signup'
+import { MorePreviews, type MoreConfig } from './MorePreviews'
 import { rules } from '../passwordRules'
 import '../playground.css'
 import './preview.css'
@@ -84,11 +85,14 @@ function Control(props: Config) {
 
 const root = createRoot(document.getElementById('root')!)
 window.addEventListener('blui-preview', event => {
-  const config = (event as CustomEvent<Config>).detail
+  const config = (event as CustomEvent<Config & MoreConfig>).detail
   const theme = config.dark ? 'dark' : 'light'
   const key = [config.tab, config.kind, config.country, config.mode, config.checked].join(':')
   root.render(<main data-theme={theme} className={'preview ' + theme}>
     {config.screen || config.section ? <Signup section={config.section} /> :
+      config.tab >= 4 ? <div className="extra-demo">
+        <MorePreviews key={[config.tab, config.expansion, config.initial, config.tone, config.action].join(':')} {...config} />
+      </div> :
       <div className="demo"><Control key={key} {...config} /></div>}
   </main>)
 })

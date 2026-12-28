@@ -65,7 +65,13 @@ export function resetDemo(ui) {
 export function controls(ui, index) {
   tab = index
   const { $, tabs, sel } = ui
-  tabs('ct', ui.names, ['MousePointer2', 'TextCursorInput', 'ChevronDown', 'Check'], tab, i => controls(ui, i))
+  tabs('ct', ui.names, ['MousePointer2', 'TextCursorInput', 'ChevronDown', 'Check', 'Layers', 'Info', 'TriangleAlert', 'User'], tab, i => controls(ui, i))
+  if (tab >= 4) {
+    $('cp').innerHTML = extraSettings(sel)
+    $('cp').oninput = () => component(ui)
+    component(ui)
+    return
+  }
   const fields = [
     sel('variant', 'Variant', ['primary', 'secondary', 'tertiary', 'outline', 'ghost', 'danger', 'danger-soft']) +
       sel('size', 'Size', ['sm', 'md', 'lg'], 1) + sel('slot', 'Content', ['Label', 'Leading icon', 'Icon only']),
@@ -102,6 +108,19 @@ export function refreshTheme(ui) {
 export function component(ui) {
   const { $, dark } = ui
   const value = id => $(id)?.value
+  if (tab >= 4) {
+    const config = { tab, dark: dark(), ...Object.fromEntries(
+      Array.from($('cp').querySelectorAll('select,input'), input => [input.id, input.value])
+    ) }
+    if (tab === 7) {
+      $('person').parentElement.hidden = config.content === 'Icon'
+      $('tone').parentElement.hidden = $('surface').parentElement.hidden = config.content === 'Photo'
+    }
+    show($('cs'), config, ui.names[tab] + ' preview')
+    const { name, usage, code } = extraExample(config)
+    reference(ui, name, usage, code)
+    return
+  }
   const kind = value('kind')
   const group = kind?.endsWith('Group')
   const visible = (id, show) => {
@@ -133,14 +152,19 @@ export function component(ui) {
   }
   show($('cs'), config, ui.names[tab] + ' preview')
   const name = tab === 3 ? kind : ['Button', 'TextField', 'Select'][tab]
-  $('refName').textContent = name
-  $('usage').textContent = [
+  const usage = [
     'Use one primary action per task. Give icon-only buttons a descriptive label.',
     'Keep the label visible and show feedback below the field.',
     'Use search for long lists. The country picker accepts a name or calling code.',
     'Use checkboxes for independent choices, radio buttons for one choice and switches for immediate settings.'
   ][tab]
-  const code = example(name, config)
+  reference(ui, name, usage, example(name, config))
+}
+
+function reference(ui, name, usage, code) {
+  const { $ } = ui
+  $('refName').textContent = name
+  $('usage').textContent = usage
   $('code').textContent = code
   $('copyCode').onclick = () => ui.copy(code)
 }
@@ -186,4 +210,70 @@ function example(name, config) {
     props.push(group || name === 'TextField' || name === 'Select' ? 'value={value}' : 'checked={value}', 'onChange={setValue}')
   }
   return '<' + name + '\n  ' + props.join('\n  ') + '\n/>'
+}
+
+function extraSettings(sel) {
+  const yesNo = ['Yes', 'No']
+  if (tab === 4) {
+    return sel('expansion', 'Open sections', ['Single', 'Multiple']) +
+      sel('leading', 'Leading icons', yesNo) + sel('initial', 'Initially expanded', ['Second', 'First', 'None']) +
+      sel('state', 'State', ['Default', 'Disabled'])
+  }
+  if (tab === 5) {
+    return sel('tone', 'Tone', ['default', 'info', 'success', 'warning', 'error'], 1) +
+      sel('action', 'Action', ['Button', 'Dismiss', 'None']) +
+      sel('urgency', 'Announcement', ['Polite', 'Urgent'])
+  }
+  if (tab === 6) {
+    return sel('alignment', 'Header alignment', ['left', 'center']) +
+      sel('footer', 'Footer layout', ['horizontal', 'vertical', 'actions']) +
+      sel('close', 'Close button', yesNo)
+  }
+  return sel('avatarSize', 'Size', ['xs', 'sm', 'md', 'lg', 'xl', '2xl'], 2) +
+    sel('content', 'Content', ['Photo', 'Initials', 'Icon', 'Missing photo']) +
+    sel('tone', 'Tone', ['accent', 'default', 'success', 'warning', 'danger']) +
+    sel('surface', 'Surface', ['soft', 'plain']) +
+    '<label>Name<input id="person" value="Anika Mehta" maxlength="80"></label>'
+}
+
+function extraExample(config) {
+  const { expansion, leading, initial, state, tone, action, urgency, alignment, footer, close,
+    avatarSize, content, surface, person } = config
+  if (tab === 4) {
+    const items = state === 'Disabled' || leading === 'No'
+      ? 'questions.map(item => ({ ...item, disabled: ' + (state === 'Disabled') + (leading === 'No' ? ', icon: undefined' : '') + ' }))'
+      : 'questions'
+    const open = initial === 'None' ? [] : [initial === 'First' ? 'order' : 'change']
+    return {
+      name: 'Accordion',
+      usage: 'Use one heading per question. Enter and Space toggle the answer. Allow multiple sections when people need to compare answers.',
+      code: '<Accordion items={' + items + '} defaultOpen={' + JSON.stringify(open) + '}' +
+        (expansion === 'Multiple' ? ' multiple' : '') + ' />'
+    }
+  }
+  if (tab === 5) {
+    const callback = action === 'Button' ? ' action={{ label: notice.label, onPress: handleAction }}'
+      : action === 'Dismiss' ? ' onDismiss={dismiss}' : ''
+    return {
+      name: 'Alert',
+      usage: 'Use inline feedback for a status update. Reserve urgent announcements for changes that need immediate attention.',
+      code: '<Alert tone="' + tone + '" title={notice.title} description={notice.description}' +
+        (urgency === 'Urgent' ? ' urgent' : '') + callback + ' />'
+    }
+  }
+  if (tab === 6) {
+    return {
+      name: 'AlertDialog',
+      usage: 'Use a dialog for a decision that needs confirmation. Cancel receives focus first. Escape closes the dialog. Mobile actions stack.',
+      code: '<AlertDialog trigger="Open confirmation" title="Delete this draft?"\n  description="This removes the draft and its attachments. You can’t undo this action."\n  confirm="Delete draft" onConfirm={deleteDraft}\n  alignment="' + alignment +
+        '" footer="' + footer + '" showClose={' + (close === 'Yes') + '} />'
+    }
+  }
+  const src = content === 'Photo' ? ' src={portrait}' : content === 'Missing photo' ? ' src={missingImage}' : ''
+  return {
+    name: 'Avatar',
+    usage: 'Use a photo or initials to identify someone. An unavailable photo falls back to initials, then to the person icon.',
+    code: '<Avatar name={' + JSON.stringify(content === 'Icon' ? '' : person) + '} size="' + avatarSize +
+      '" tone="' + tone + '" surface="' + surface + '"' + src + ' />'
+  }
 }

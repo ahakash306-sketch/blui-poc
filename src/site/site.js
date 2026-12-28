@@ -21,7 +21,7 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',nav.classList.toggl
 nav.onclick=()=>{nav.classList.remove('open');$('menu').setAttribute('aria-expanded',false)}
 const heightsPx={small:[32,32,40,44],medium:[40,40,44,48],large:[48,48,48,48]}
 let fi=0
-const ids=['color', 'typography', 'layout', 'elevation', 'iconography', 'motion', 'shapes', 'spacing'],f=['Color', 'Typography', 'Layout', 'Elevation', 'Iconography', 'Motion', 'Shapes', 'Spacing and sizing'],c=['Button','Text Field','Select','Choices'],devices=['Desktop','Laptop','Tablet','Mobile']
+const ids=['color', 'typography', 'layout', 'elevation', 'iconography', 'motion', 'shapes', 'spacing'],f=['Color', 'Typography', 'Layout', 'Elevation', 'Iconography', 'Motion', 'Shapes', 'Spacing and sizing'],c=['Button','Text Field','Select','Choices','Accordion','Alert','Alert Dialog','Avatar'],devices=['Desktop','Laptop','Tablet','Mobile']
 function tabs(id,names,ico,i,fn){$(id).innerHTML=names.map((n,j)=>'<button aria-pressed="'+(i===j)+'">'+ic(ico[j])+n+'</button>').join('');[...$(id).children].forEach((b,j)=>b.onclick=()=>{fn(j);$(id).children[j].focus({preventScroll:true})})}
 function sel(id,title,list,i=0){return '<label>'+title+'<select id="'+id+'">'+list.map((s,j)=>'<option '+(i===j?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'}
 const ix=id=>$(id).selectedIndex,v=id=>$(id).value

@@ -9,7 +9,7 @@ import { Switch } from './Choices'
 import portrait from './avatar-sample.jpg'
 import './examples.css'
 
-const questions = [
+export const questions = [
   { id: 'order', title: 'How do I place an order?', icon: ShoppingCart, content: 'Choose your items, review the cart and select Checkout.' },
   { id: 'change', title: 'Can I change my order?', icon: Receipt, content: 'Open Orders and choose Edit before the order ships.' },
   { id: 'payment', title: 'Which payments do you accept?', icon: CreditCard, content: 'You can pay by card or bank transfer.' },
@@ -27,7 +27,7 @@ export function Accordions() {
   </section>
 }
 
-const notices: { tone: Tone; title: string; description: string; label: string }[] = [
+export const notices: { tone: Tone; title: string; description: string; label: string }[] = [
   { tone: 'info', title: 'New sign-in', description: 'Review the devices linked to your account.', label: 'Review' },
   { tone: 'success', title: 'Changes saved', description: 'Your profile is up to date.', label: 'View' },
   { tone: 'warning', title: 'Storage almost full', description: 'Free up space to keep syncing files.', label: 'Manage' },

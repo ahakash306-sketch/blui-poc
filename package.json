@@ -5,7 +5,8 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "vite build",
-    "test": "playwright test"
+    "test": "playwright test",
+    "export:site": "node scripts/export-site.mjs"
   },
   "repository": {
     "type": "git",
