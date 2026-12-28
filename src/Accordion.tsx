@@ -23,7 +23,7 @@ export function Accordion({ items, multiple = false, defaultOpen = [] }: Props) 
       defaultExpandedKeys={multiple ? defaultOpen : defaultOpen.slice(0, 1)}>
       {items.map(({ id, title, content, icon: Icon, disabled }) => (
         <HeroAccordion.Item key={id} id={id} isDisabled={disabled} data-icon-present={!!Icon}>
-          <HeroAccordion.Heading>
+          <HeroAccordion.Heading level={2}>
             <HeroAccordion.Trigger>
               {Icon && <Icon aria-hidden size={20} />}
               <span>{title}</span>
