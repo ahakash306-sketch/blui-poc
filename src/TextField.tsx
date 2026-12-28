@@ -52,6 +52,7 @@ export function TextField({ label, type = 'text', value, onChange, onBlur, icon:
   const Action = password ? (revealed ? EyeOff : Eye) : X
   const Indicator = feedback && indicators[feedback.kind]
   const results = rules.map(rule => ({ label: rule.label, met: rule.passes(value) }))
+  const Checklist = feedback?.kind === 'error' ? 'div' : Description
   const count = results.filter(rule => rule.met).length
 
   return (
@@ -93,28 +94,26 @@ export function TextField({ label, type = 'text', value, onChange, onBlur, icon:
           <CircleAlert aria-hidden size={16} /><span role="alert">{feedback.message}</span>
         </FieldError>
       )}
-      {(results.length > 0 || (feedback && feedback.kind !== 'error')) && (
+      {feedback && feedback.kind !== 'error' && Indicator && (
         <Description className="field-description">
-          {feedback && feedback.kind !== 'error' && Indicator && (
-            <span className={'field-feedback ' + feedback.kind} role="status">
-              <Indicator size={16} aria-hidden />{feedback.message}
-            </span>
-          )}
-          {results.length > 0 && (
-            <>
-              <span role="status">{count} of {results.length} requirements met</span>
-              <ul>
-                {results.map(rule => (
-                  <li key={rule.label} className={rule.met ? 'success' : undefined}>
-                    {rule.met ? <CircleCheck size={16} aria-hidden /> : <Circle size={16} aria-hidden />}
-                    <span className="sr-only">{rule.met ? 'Met: ' : 'Still needed: '}</span>
-                    {rule.label}
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
+          <span className={'field-feedback ' + feedback.kind} role="status">
+            <Indicator size={16} aria-hidden />{feedback.message}
+          </span>
         </Description>
+      )}
+      {results.length > 0 && (
+        <Checklist className="field-description">
+          <span role="status">{count} of {results.length} requirements met</span>
+          <ul>
+            {results.map(rule => (
+              <li key={rule.label} className={rule.met ? 'success' : undefined}>
+                {rule.met ? <CircleCheck size={16} aria-hidden /> : <Circle size={16} aria-hidden />}
+                <span className="sr-only">{rule.met ? 'Met: ' : 'Still needed: '}</span>
+                {rule.label}
+              </li>
+            ))}
+          </ul>
+        </Checklist>
       )}
     </HeroField>
   )

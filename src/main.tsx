@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Moon, Sun, Plus, Trash2 } from 'lucide-react'
 import { Button } from './Button'
 import { Fields } from './Fields'
+import { Signup } from './Signup'
 import { Choices } from './Choices'
 import './playground.css'
 
@@ -12,6 +13,7 @@ const sizes = ['sm', 'md', 'lg'] as const
 function Playground() {
   const [page, setPage] = useState(location.hash.slice(1))
   const fields = page === 'fields'
+  const signup = page === 'signup'
   const choices = page === 'choices'
   const [dark, setDark] = useState(matchMedia('(prefers-color-scheme: dark)').matches)
   const [content, setContent] = useState('Text')
@@ -22,16 +24,17 @@ function Playground() {
     <main className={dark ? 'dark' : 'light'} data-theme={dark ? 'dark' : 'light'}>
       <div className="sheet">
         <header>
-          <h1>blui. <span>{choices ? 'Choice controls' : fields ? 'Text fields' : 'Buttons'}</span></h1>
+          <h1>blui. <span>{signup ? 'Sign up' : choices ? 'Choice controls' : fields ? 'Text fields' : 'Buttons'}</span></h1>
           <Button variant="outline" icon={dark ? Sun : Moon} label={dark ? 'Light mode' : 'Dark mode'}
             onPress={() => setDark(!dark)} />
         </header>
         <nav className="mt-6 flex flex-wrap gap-4" aria-label="Components">
-          <Button label="Buttons" variant={fields || choices ? 'ghost' : 'secondary'} onPress={() => setPage('')} />
+          <Button label="Buttons" variant={fields || choices || signup ? 'ghost' : 'secondary'} onPress={() => setPage('')} />
           <Button label="Text fields" variant={fields ? 'secondary' : 'ghost'} onPress={() => setPage('fields')} />
           <Button label="Choices" variant={choices ? 'secondary' : 'ghost'} onPress={() => setPage('choices')} />
+          <Button label="Sign up" variant={signup ? 'secondary' : 'ghost'} onPress={() => setPage('signup')} />
         </nav>
-        {choices ? <Choices /> : fields ? <Fields /> : <>
+        {signup ? <Signup /> : choices ? <Choices /> : fields ? <Fields /> : <>
         <div className="controls">
           <label>Content
             <select value={content} onChange={event => setContent(event.target.value)}>

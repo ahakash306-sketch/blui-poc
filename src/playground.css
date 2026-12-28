@@ -38,3 +38,9 @@ p, footer { margin-block: 1rem; font-size: .875rem; }
   .grid-row button { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
   h1 span { display: block; }
 }
+
+.signup h2 {
+  font: 600 1.5rem/1.3 "Google Sans Flex Variable", sans-serif;
+}
+.signup fieldset > * { min-width: 0; }
+.signup [role="status"]:not(:empty) { margin-top: 1rem; }
