@@ -42,7 +42,7 @@ test('mobile targets, both themes and reduced motion', async ({ page }) => {
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   for (const mode of ['Dark mode', 'Light mode']) {
-    expect((await new AxeBuilder({ page }).analyze()).violations.map(v => v.id)).toEqual([])
+    expect((await new AxeBuilder({ page }).analyze()).violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([])
     await page.getByRole('button', { name: mode }).click()
   }
 })
@@ -51,13 +51,13 @@ test('group errors clear after selection and switch sizes adapt', async ({ page 
   await page.goto('/#choices')
   const interests = page.getByRole('group', { name: 'Interests' })
   await expect(interests).toHaveAccessibleDescription('Choose at least one interest.')
-  await interests.getByRole('checkbox', { name: /Travel/ }).check()
+  await interests.getByText('Travel', { exact: true }).click()
   await expect(interests).toHaveAccessibleDescription('Select all that apply.')
   const schedule = page.getByRole('radiogroup', { name: 'Digest frequency' })
   await expect(schedule.getByText('Choose a delivery schedule.')).toBeVisible()
-  await schedule.getByRole('radio', { name: 'Weekly' }).check()
+  await schedule.getByText('Weekly', { exact: true }).click()
   await expect(schedule.getByText('Choose one schedule.')).toBeVisible()
-  for (const [width, sizes] of [[1280, [16, 20, 24]], [360, [18, 24, 32]]] as const) {
+  for (const [width, sizes] of [[1280, [18, 22, 26]], [360, [20, 24, 28]]] as const) {
     await page.setViewportSize({ width, height: 900 })
     for (const [index, size] of sizes.entries()) {
       await expect(page.locator('.switch-examples .track').nth(index)).toHaveCSS('height', size + 'px')

@@ -41,8 +41,7 @@
 }
 .choice .dot { border-radius: 50%; }
 .choice .track {
-  width: 44px;
-  height: 24px;
+
   border-radius: 99px;
   border: none;
   background: var(--blui-selection-track-off);
@@ -50,8 +49,6 @@
   justify-items: start;
 }
 .choice .thumb {
-  width: 20px;
-  height: 20px;
   background: var(--blui-selection-thumb-off);
   border-radius: 50%;
   transform: translateX(0);
@@ -69,7 +66,7 @@
   border-radius: 50%;
   background: currentColor;
 }
-.choice[data-selected] .thumb { transform: translateX(20px); background: var(--blui-selection-mark); }
+.choice[data-selected] .thumb { background: var(--blui-selection-mark); }
 .choice[data-hovered] .mark { border-color: var(--blui-field-border-hover); }
 .choice:is([data-selected],[data-indeterminate])[data-hovered] :is(.mark,.track) { background: var(--blui-action-primary-hover); }
 .choice:is([data-selected],[data-indeterminate])[data-pressed] :is(.mark,.track) { background: var(--blui-action-primary-pressed); }
@@ -110,14 +107,28 @@
 .choice:has(.choice-description) .mark { margin-top: 2px; }
 .switch-examples .choice { justify-content: space-between; }
 .switch-examples .track { order: 1; }
-.choice .track { width: calc(2 * var(--track-height)); height: var(--track-height); }
-.choice { --track-height: 20px; }
-.choice[data-size=sm] { --track-height: 16px; }
-.choice[data-size=lg] { --track-height: 24px; }
-.choice .thumb { width: calc(var(--track-height) - 4px); height: calc(var(--track-height) - 4px); }
-.choice[data-selected] .thumb { transform: translateX(var(--track-height)); }
-@media (max-width: 47.99rem) {
-  .choice { --track-height: 24px; }
-  .choice[data-size=sm] { --track-height: 18px; }
-  .choice[data-size=lg] { --track-height: 32px; }
+.choice {
+  --track-width: 32px;
+  --track-height: 22px;
 }
+.choice[data-size=sm] { --track-width: 28px; --track-height: 18px; }
+.choice[data-size=lg] { --track-width: 40px; --track-height: 26px; }
+@media (max-width: 47.99rem) {
+  .choice { --track-width: 36px; --track-height: 24px; }
+  .choice[data-size=sm] { --track-width: 30px; --track-height: 20px; }
+  .choice[data-size=lg] { --track-width: 44px; --track-height: 28px; }
+}
+.choice .track { width: var(--track-width); height: var(--track-height); }
+.choice .thumb {
+  width: calc(var(--track-height) - 4px);
+  height: calc(var(--track-height) - 4px);
+  margin: 0;
+  inset: auto;
+}
+.choice[data-selected] .track .thumb {
+  inset: auto;
+  transform: translateX(calc(var(--track-width) - var(--track-height)));
+}
+.choice-group[data-invalid] > .label { color: var(--blui-feedback-error-text); }
+.choice-group { align-self: start; }
+.switch-examples .choice { width: 100%; }
