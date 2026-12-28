@@ -65,7 +65,7 @@ export function Signup() {
 
   const pending = status === 'pending'
   return (
-    <section className="signup mx-auto mt-8 max-w-[440px]">
+    <section className="signup mx-auto max-w-[440px]">
       {status === 'done' ? <>
         <h2 ref={result} tabIndex={-1}>Account created in the demo</h2>
         <p>No account was created online.</p>
@@ -82,7 +82,7 @@ export function Signup() {
           setStatus('idle')
         }} />
       </> : <form onSubmit={submit} noValidate>
-        <fieldset disabled={pending} className="grid min-w-0 grid-cols-1 gap-4">
+        <fieldset disabled={pending} className="grid min-w-0 grid-cols-1">
           <h2>Create your account</h2>
           <div>All fields are required except phone. This is a demo.</div>
           <TextField name="name" label="Full name" value={name} onChange={setName}

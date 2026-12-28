@@ -7,6 +7,19 @@ description: Build or revise a blui design-system component in Figma, document i
 
 Read NEXT.md for the next item when no component is named. Check the current checkout and preserve existing work. For Select, start with the country picker in the phone field. Keep the local number when the prefix changes.
 
+## Visual consistency checks
+
+Before designing and before pushing, review the six foundation pages in the Blui file. Compare the new component and affected existing components with the resolved values in Figma and the computed styles in React. Use the same content, state, viewport and theme. Record any exceptions and their source in the review.
+
+- **Brand Reference Document (BRD)** — check the lowercase blui. wordmark, approved artwork, semantic brand colors and tone.
+- **Typography** — check named styles, hierarchy, Google Sans Flex headings, Figtree control text, weight, size, line height and tracking.
+- **Spacing & sizing** — bind semantic gaps, padding and control dimensions. Verify 44 px minimum targets, wrapping and focus clearance. Check form gaps of 24/24/20/16 px in desktop/laptop/tablet/mobile order.
+- **Shape & elevation** — check responsive corners, nested radii, flat controls and both shadow layers for floating menus in light and dark.
+- **Iconography** — match Lucide masters, 24 px grid, 1.5 px rounded strokes, semantic icon sizes and 8 px control gaps.
+- **Motion & animation** — check duration, easing, hover, press, toggle and popover behavior. Verify reduced motion preserves feedback without animation.
+
+Compare desktop (1440), laptop (1280), tablet (768) and mobile (360) in both themes. Inspect actual instances and the playground. Derive shared CSS values from the Figma variables, avoid hard-coded substitutes and add browser assertions for regressions. Review the GitHub diff and check the run for the pushed commit. Report what was verified and any outstanding visual differences.
+
 ## Design and review
 
 - Use the official Figma connector and applicable Figma skills. Start a file session for the existing Blui library (file key nfEqaKrjLB3syeCK0CJQE6). Inspect the Buttons and Text Fields pages, local variables, text styles and icon masters. Reuse existing components. Keep edits within the requested scope.

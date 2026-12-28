@@ -32,3 +32,24 @@ for (const width of [360, 1440]) {
     await expect(email).toHaveValue('')
   })
 }
+
+test('form and shared controls follow blui responsive foundations', async ({ page }) => {
+  await page.goto('/#signup')
+  for (const [width, gap, heading, line, radius, choice] of [
+    [1440, 24, 28, 36, 8, 44],
+    [1280, 24, 26, 34, 8, 44],
+    [768, 20, 24, 32, 10, 44],
+    [360, 16, 22, 28, 12, 48]
+  ]) {
+    await page.setViewportSize({ width, height: 900 })
+    await expect(page.locator('fieldset')).toHaveCSS('row-gap', gap + 'px')
+    await expect(page.locator('h2')).toHaveCSS('font-size', heading + 'px')
+    await expect(page.locator('h2')).toHaveCSS('line-height', line + 'px')
+    await expect(page.locator('.blui-select')).toHaveCSS('border-radius', radius + 'px')
+    await expect(page.locator('.choice').first()).toHaveCSS('min-height', choice + 'px')
+    await expect(page.locator('.blui-select svg')).toHaveCSS('stroke-width', '1.5px')
+    await expect(page.locator('.track .thumb')).toHaveCSS('transition-duration', '0.16s')
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('.track .thumb')).toHaveCSS('transition-duration', '0s')
+})

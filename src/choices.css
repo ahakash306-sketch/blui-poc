@@ -13,20 +13,20 @@
 .choice-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
+  gap: var(--blui-group-gap);
+  margin-top: var(--blui-section-gap);
 }
 .choice-grid h2, .choice-group > .label { font: 600 1rem/1.5rem "Figtree Variable", sans-serif; margin-bottom: 12px; }
 .choice-group { gap: 0; }
 .choice {
-  min-height: 44px;
+  min-height: var(--blui-choice-height);
   padding-inline: 4px;
   min-width: 0;
   max-width: 100%;
   overflow: visible;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--blui-icon-gap);
   cursor: pointer;
   color: var(--blui-text-primary);
 }
@@ -56,7 +56,7 @@
   background: var(--blui-selection-thumb-off);
   border-radius: 50%;
   transform: translateX(0);
-  transition: transform 160ms;
+  transition: transform var(--blui-toggle-duration) var(--blui-state-easing);
   box-shadow: none;
 }
 .choice:is([data-selected],[data-indeterminate]) :is(.mark,.track) {
@@ -91,8 +91,8 @@
 .choice-examples {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
+  gap: var(--blui-group-gap);
+  margin-top: var(--blui-section-gap);
   padding-top: 2rem;
   border-top: 1px solid var(--blui-border-disabled);
 }

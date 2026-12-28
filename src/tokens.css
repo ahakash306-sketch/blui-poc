@@ -1,4 +1,18 @@
 :root {
+  --blui-form-gap: 16px;
+  --blui-group-gap: 16px;
+  --blui-section-gap: 32px;
+  --blui-icon-gap: 8px;
+  --blui-control-radius: 12px;
+  --blui-choice-height: 48px;
+  --blui-heading-size: 22px;
+  --blui-heading-line: 28px;
+  --blui-toggle-duration: 160ms;
+  --blui-hover-duration: 120ms;
+  --blui-press-duration: 80ms;
+  --blui-state-easing: cubic-bezier(.2, 0, 0, 1);
+  --blui-floating-ambient: #00000014;
+  --blui-floating-key: #00000029;
   --blui-surface-canvas: #f5f5f5;
   --blui-surface-disabled: #e5e5e5;
   --blui-surface-hover: #f5f5f5;
@@ -38,6 +52,8 @@
 }
 
 .dark, :root:has(main.dark) {
+  --blui-floating-ambient: #00000029;
+  --blui-floating-key: #00000052;
   --blui-surface-canvas: #101010;
   --blui-surface-disabled: #292929;
   --blui-surface-hover: #292929;
@@ -74,4 +90,33 @@
   --blui-feedback-error-text: #fecaca;
   --blui-feedback-error-border: #f87171;
   --blui-focus-ring: #99b2ff;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --blui-form-gap: 20px;
+    --blui-group-gap: 24px;
+    --blui-section-gap: 40px;
+    --blui-control-radius: 10px;
+    --blui-choice-height: 44px;
+    --blui-heading-size: 24px;
+    --blui-heading-line: 32px;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --blui-form-gap: 24px;
+    --blui-section-gap: 56px;
+    --blui-control-radius: 8px;
+    --blui-heading-size: 26px;
+    --blui-heading-line: 34px;
+  }
+}
+@media (min-width: 90rem) {
+  :root {
+    --blui-group-gap: 32px;
+    --blui-section-gap: 64px;
+    --blui-heading-size: 28px;
+    --blui-heading-line: 36px;
+  }
 }

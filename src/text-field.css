@@ -3,8 +3,8 @@
 .field-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
+  gap: var(--blui-form-gap);
+  margin-top: var(--blui-section-gap);
   align-items: start;
 }
 .blui-field {
@@ -16,15 +16,13 @@
 .field-control {
   display: flex;
   align-items: center;
-  gap: .5rem;
+  gap: var(--blui-icon-gap);
   min-height: 3.5rem;
   padding: .375rem 1rem;
-  border-radius: .75rem;
+  border-radius: var(--blui-control-radius);
   background: var(--blui-field-background);
   box-shadow: inset 0 0 0 1px var(--blui-field-border);
 }
-@media (min-width: 48rem) { .field-control { border-radius: .625rem; } }
-@media (min-width: 64rem) { .field-control { border-radius: .5rem; } }
 .field-control:hover {
   background: var(--blui-field-background-hover);
   box-shadow: inset 0 0 0 1px var(--blui-field-border-hover);
@@ -49,7 +47,9 @@
   left: 0;
   font: 400 1rem/1.5rem "Figtree Variable", sans-serif;
   color: var(--blui-field-label);
-  transition: top 160ms, font-size 160ms, line-height 160ms;
+  transition-property: top, font-size, line-height;
+  transition-duration: var(--blui-toggle-duration);
+  transition-timing-function: var(--blui-state-easing);
 }
 .field-control:is(:focus-within, [data-filled=true]) .label,
 .field-control:has(input:autofill) .label {
@@ -93,7 +93,7 @@
   overflow-wrap: anywhere;
 }
 .field-description, .field-feedback.error { padding-inline: .25rem; }
-.field-feedback, .field-description li { display: flex; gap: .5rem; align-items: center; }
+.field-feedback, .field-description li { display: flex; gap: var(--blui-icon-gap); align-items: center; }
 .field-description li { margin-top: .25rem; }
 .field-feedback.error { color: var(--blui-feedback-error-text); }
 .field-feedback.warning { color: var(--blui-feedback-warning-text); }

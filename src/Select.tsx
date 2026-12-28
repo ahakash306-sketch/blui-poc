@@ -64,7 +64,7 @@ export function Select({ label, options, value, onChange, searchable, compact, d
             {filtered.map(item => (
               <ListBox.Item key={item.id} id={item.id} textValue={item.name + ' ' + (item.prefix ?? '')}>
                 <span>{item.name}</span><span>{item.prefix}</span>
-                {item.id === value && <Check size={18} aria-hidden />}
+                {item.id === value && <Check size={16} aria-hidden />}
               </ListBox.Item>
             ))}
           </ListBox>
