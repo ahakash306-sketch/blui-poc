@@ -20,6 +20,10 @@
 .choice-group { gap: 0; }
 .choice {
   min-height: 44px;
+  padding-inline: 4px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -94,7 +98,10 @@
 }
 .choice-examples h2 { font: 600 1rem/1.5rem "Figtree Variable", sans-serif; margin-bottom: 12px; }
 .choice-row { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.choice-copy { display: grid; gap: 2px; }
+.choice-copy { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.choice-copy .label { white-space: normal; overflow-wrap: anywhere; }
+.choice-grid > *, .choice-examples > * { min-width: 0; overflow: visible; }
+.choice-grid, .choice-examples { overflow-wrap: anywhere; }
 .choice-description, .choice-error {
   font: 400 .875rem/1.25rem "Figtree Variable", sans-serif;
   color: var(--blui-field-helper);

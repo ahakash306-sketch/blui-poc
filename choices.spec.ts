@@ -27,6 +27,14 @@ test('radio navigation skips disabled options and switch toggles with Space', as
   await page.keyboard.press('Tab')
   const alerts = page.getByRole('switch', { name: 'Email alerts' })
   await expect(alerts).toBeFocused()
+  const track = page.locator('.track').first()
+  await expect(track).toHaveCSS('outline-width', '2px')
+  const bounds = await track.evaluate(node => {
+    const mark = node.getBoundingClientRect()
+    const row = node.closest('.choice')!.getBoundingClientRect()
+    return [mark.left - row.left, row.right - mark.right]
+  })
+  expect(Math.min(...bounds)).toBeGreaterThanOrEqual(4)
   await alerts.press('Space')
   await expect(alerts).toBeChecked()
   await expect(page.getByRole('switch', { name: 'SMS alerts' })).toBeDisabled()
