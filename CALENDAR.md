@@ -11,9 +11,9 @@ Import Calendar from src/Calendar.tsx. The playground is at `/#calendar`.
   unavailable={['2025-01-18']} time={time} onTimeChange={setTime} />
 ```
 
-- Supply a Gregorian CalendarDate and a selection callback. The month starts on Sunday. The month and year controls browse 1900–2099. Today selects the local date unless unavailable.
+- Supply a Gregorian CalendarDate and a selection callback. The month starts on Sunday. The month and year controls browse 1900–2099. Use the adjacent arrows to browse months. Today below the grid selects the local date unless unavailable.
 - Pass ISO date strings for event markers and unavailable dates. The selected day uses the primary action colors. A strike marks an unavailable day. The grid handles keyboard focus separately from selection.
-- Omit time for a date-only calendar. Pass a local time string and onTimeChange for editing. The browser controls the time format. A time without a callback is read-only.
+- Omit time for a date-only calendar. Pass a local time string and onTimeChange for editing. The time picker uses four columns. Apply commits the 24-hour value with seconds. Cancel and Escape discard changes. A time without a callback is read-only.
 - Use arrow keys to move, Enter or Space to select, and the month heading to jump. Show dates returns focus to the heading. Escape cancels the jump.
 - The Figma prototype previews January and February 2025 and the month/year view. The day grid, time and Today are examples. Use React for live date selection.
 

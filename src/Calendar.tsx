@@ -1,7 +1,8 @@
-import { Calendar as Grid } from '@heroui/react'
+import { Calendar as Grid, ListBox } from '@heroui/react'
 import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
-import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
-import { useRef, useState, type ReactNode } from 'react'
+import { ChevronDown, ChevronLeft, ChevronRight, Clock } from 'lucide-react'
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Button } from './Button'
 import './calendar.css'
 
 type Props = {
@@ -29,6 +30,74 @@ function PickerSelect({ label, value, onChange, children }: {
       <ChevronDown size={16} aria-hidden />
     </span>
   </label>
+}
+
+const pad = (number: number) => String(number).padStart(2, '0')
+const timeColumns = [
+  { label: 'Hour', options: Array.from({ length: 12 }, (_, i) => pad(i + 1)) },
+  { label: 'Minute', options: Array.from({ length: 60 }, (_, i) => pad(i)) },
+  { label: 'Second', options: Array.from({ length: 60 }, (_, i) => pad(i)) },
+  { label: 'Period', options: ['AM', 'PM'] }
+]
+
+function TimePicker({ time, onChange }: { time: string; onChange?: (value: string) => void }) {
+  const [open, setOpen] = useState(false)
+  const panel = useId()
+  const trigger = useRef<HTMLButtonElement>(null)
+  const columns = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (!open) return
+    columns.current?.querySelectorAll<HTMLElement>('[role=listbox]').forEach(list => {
+      const selected = list.querySelector<HTMLElement>('[aria-selected=true]')
+      if (selected) list.scrollTop = selected.offsetTop
+    })
+  }, [open])
+  const close = () => {
+    setOpen(false)
+    trigger.current?.focus()
+  }
+  const [hour, minute, second = '00'] = time.split(':')
+  const parts = [pad(Number(hour) % 12 || 12), minute, second, Number(hour) >= 12 ? 'PM' : 'AM']
+  const display = parts.slice(0, 3).join(':') + ' ' + parts[3]
+  const [draft, setDraft] = useState(parts)
+  const apply = () => {
+    const hours = Number(draft[0]) % 12 + (draft[3] === 'PM' ? 12 : 0)
+    onChange?.([pad(hours), draft[1], draft[2]].join(':'))
+    close()
+  }
+
+  if (!onChange) return <span>{display}</span>
+  return <>
+    <button ref={trigger} className="time-trigger" type="button" aria-label={'Time, ' + display}
+      aria-expanded={open} aria-controls={open ? panel : undefined} onClick={() => {
+        if (open) return close()
+        setDraft(parts)
+        setOpen(true)
+      }}>
+      {display}<Clock size={16} aria-hidden />
+    </button>
+    {open && <div id={panel} className="time-panel" role="group" aria-label="Choose time"
+      onKeyDown={event => { if (event.key === 'Escape') close() }}>
+      <div ref={columns} className="time-columns">
+        {timeColumns.map(({ label, options }, index) => <div key={label}>
+          <span>{label}</span>
+          <ListBox aria-label={label} autoFocus={index === 0} selectionMode="single"
+            disallowEmptySelection selectedKeys={[draft[index]]} onSelectionChange={keys => {
+              if (keys !== 'all' && keys.size) {
+                const next = String([...keys][0])
+                setDraft(previous => previous.map((value, i) => i === index ? next : value))
+              }
+            }}>
+            {options.map(option => <ListBox.Item key={option} id={option}>{option}</ListBox.Item>)}
+          </ListBox>
+        </div>)}
+      </div>
+      <div className="time-actions">
+        <Button label="Cancel" variant="ghost" onPress={close} />
+        <Button label="Apply" onPress={apply} />
+      </div>
+    </div>}
+  </>
 }
 
 export function Calendar({ value, onChange, events = [], unavailable = [], time, onTimeChange }: Props) {
@@ -61,8 +130,6 @@ export function Calendar({ value, onChange, events = [], unavailable = [], time,
         </button>
         {!picker && <>
           <Grid.NavButton slot="previous"><ChevronLeft size={20} aria-hidden /></Grid.NavButton>
-          <button type="button" disabled={unavailable.includes(now.toString())}
-            onClick={() => { setFocused(now); onChange(now) }}>Today</button>
           <Grid.NavButton slot="next"><ChevronRight size={20} aria-hidden /></Grid.NavButton>
         </>}
       </Grid.Header>
@@ -82,8 +149,11 @@ export function Calendar({ value, onChange, events = [], unavailable = [], time,
         </Grid.Cell>}</Grid.GridBody>
       </Grid.Grid>}
     </Grid>
-    {time !== undefined && <label className="calendar-time">Time
-      <input type="time" step="1" value={time} readOnly={!onTimeChange} onChange={e => onTimeChange?.(e.target.value)} />
-    </label>}
+    {(!picker || time !== undefined) && <div className="calendar-time">
+      {picker ? <span>Time</span> : <button type="button" className="today-action"
+        disabled={unavailable.includes(now.toString())}
+        onClick={() => { setFocused(now); onChange(now) }}>Today</button>}
+      {time !== undefined && <TimePicker time={time} onChange={onTimeChange} />}
+    </div>}
   </div>
 }

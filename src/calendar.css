@@ -20,14 +20,14 @@
 }
 .blui-calendar .calendar { width: 100%; max-width: none; }
 .blui-calendar .calendar__header { padding: 0 0 var(--blui-icon-gap); gap: var(--blui-icon-gap); }
-.blui-calendar button, .blui-calendar select, .calendar-time input {
+.blui-calendar button:not(.blui-button), .blui-calendar select {
   display: flex; align-items: center; justify-content: center; gap: var(--blui-icon-gap);
   min-height: 44px; min-width: 44px; color: inherit;
   background: transparent; border-radius: var(--blui-control-radius);
   font: 600 14px/20px "Figtree Variable", sans-serif;
   transition: background-color var(--blui-hover-duration) var(--blui-state-easing);
 }
-.blui-calendar button[aria-expanded] { flex: 1; justify-content: start; font-size: 16px; min-width: 0; }
+.blui-calendar .calendar__header button[aria-expanded] { flex: 1; justify-content: start; font-size: 16px; min-width: 0; }
 .blui-calendar .calendar__grid { width: min(308px, calc(100% + 20px)); position: relative; left: 50%; transform: translateX(-50%); grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .blui-calendar .calendar__grid-body > tr:first-child > td { margin-top: 0; }
 .blui-calendar .calendar__header-cell { height: 36px; padding: 0; display: grid; place-items: center; color: var(--blui-field-label); font: 400 14px/20px "Figtree Variable", sans-serif; }
@@ -66,8 +66,10 @@
   margin-right: 12px;
   pointer-events: none;
 }
-.calendar-time input { padding-inline: 12px; background: var(--blui-surface-hover); }
-.calendar-time { margin-top: var(--blui-icon-gap); }
+.calendar-time .time-trigger { width: 144px; padding-inline: 12px; background: var(--blui-surface-hover); }
+.calendar-time .today-action { color: var(--blui-action-tertiary-text); padding-inline: 12px; }
+.calendar-time .today-action:disabled { color: var(--blui-field-helper); }
+.calendar-time { display: flex; flex-wrap: wrap; align-items: center; margin-top: var(--blui-icon-gap); }
 .blui-calendar :is(button,select,input,.calendar__cell):focus-visible,
 .blui-calendar .calendar__cell[data-focus-visible] {
   outline: 2px solid var(--blui-focus-ring); outline-offset: 2px;
@@ -86,3 +88,44 @@
   .blui-calendar .calendar__header { gap: 0; }
   .blui-calendar .calendar__header button[aria-expanded] { font-size: 14px; }
 }
+
+.time-panel {
+  width: 100%;
+  background: var(--blui-field-background);
+  border: 1px solid var(--blui-divider);
+  border-radius: var(--blui-card-radius);
+  padding: 8px;
+}
+.time-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+  font-size: 14px;
+}
+.time-columns [role=listbox] {
+  position: relative;
+  height: min(220px, 35dvh);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 2px;
+}
+.time-columns [role=option] {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  justify-content: center;
+  color: var(--blui-text-primary);
+  border-radius: var(--blui-control-radius);
+}
+.time-columns [role=option][data-hovered] { background: var(--blui-surface-hover); }
+.time-columns [role=option][data-selected] {
+  background: var(--blui-action-secondary-default);
+  color: var(--blui-action-secondary-text);
+}
+.time-columns [role=option][data-focus-visible] { outline: 2px solid var(--blui-focus-ring); outline-offset: -2px; }
+.time-actions { display: flex; gap: var(--blui-icon-gap); justify-content: end; margin-top: 12px; }
+.time-actions button { min-height: 44px; }
+
+.time-columns [role=option] > * { text-align: center; }
