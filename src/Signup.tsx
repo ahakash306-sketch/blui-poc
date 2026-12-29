@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { isValidPhoneNumber, type CountryCode } from 'libphonenumber-js'
+import { Stack } from './Layout'
 import { Button } from './Button'
 import { Checkbox, RadioGroup, Switch } from './Choices'
 import { TextField } from './TextField'
@@ -85,7 +86,7 @@ export function Signup({ section }: { section?: SignupSection } = {}) {
           setStatus('idle')
         }} />
       </> : <form onSubmit={section ? event => event.preventDefault() : submit} noValidate>
-        <fieldset disabled={pending} className="grid min-w-0 grid-cols-1">
+        <Stack as="fieldset" gap="form" disabled={pending}>
           {!section && <>
             <h2>Create your account</h2>
             <div>All fields are required except phone. This is a demo.</div>
@@ -114,7 +115,7 @@ export function Signup({ section }: { section?: SignupSection } = {}) {
             <Checkbox label="I agree to the terms" checked={terms} onChange={setTerms} error={feedback('terms')?.message} />
           </>}
           {!section && <Button type="submit" size="lg" label={pending ? 'Creating account…' : 'Create account'} isPending={pending} />}
-        </fieldset>
+        </Stack>
         <div role="status">{pending && 'Creating your demo account…'}</div>
         {status === 'failed' && <p role="alert" className="choice-error">Couldn’t create the account. Your entries are saved. Try again.</p>}
         {!section && <div className="mt-6">

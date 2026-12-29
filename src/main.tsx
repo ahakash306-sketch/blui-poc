@@ -5,6 +5,8 @@ import { Button } from './Button'
 import { Fields } from './Fields'
 import { Signup } from './Signup'
 import { Accordions, Alerts, Avatars } from './Examples'
+import { Container } from './Layout'
+import { Layouts } from './Layouts'
 import { Calendars } from './Calendars'
 import { Choices } from './Choices'
 import './playground.css'
@@ -17,7 +19,7 @@ function Playground() {
   const fields = page === 'fields'
   const signup = page === 'signup'
   const choices = page === 'choices'
-  const examples: Partial<Record<string, typeof Accordions>> = { accordion: Accordions, alerts: Alerts, avatars: Avatars, calendar: Calendars }
+  const examples: Partial<Record<string, typeof Accordions>> = { accordion: Accordions, alerts: Alerts, avatars: Avatars, calendar: Calendars, layout: Layouts }
   const Example = examples[page]
   const title = Example ? page[0].toUpperCase() + page.slice(1) :
     signup ? 'Sign up' : choices ? 'Choice controls' : fields ? 'Text fields' : 'Buttons'
@@ -28,56 +30,58 @@ function Playground() {
 
   return (
     <main className={dark ? 'dark' : 'light'} data-theme={dark ? 'dark' : 'light'}>
-      <div className="sheet">
-        <header>
-          <h1>blui. <span>{title}</span></h1>
-          <Button variant="outline" icon={dark ? Sun : Moon} label={dark ? 'Light mode' : 'Dark mode'}
-            onPress={() => setDark(!dark)} />
-        </header>
-        <nav className="mt-6 flex flex-wrap gap-4" aria-label="Components">
-          <Button label="Buttons" variant={fields || choices || signup || Example ? 'ghost' : 'secondary'} onPress={() => setPage('')} />
-          <Button label="Text fields" variant={fields ? 'secondary' : 'ghost'} onPress={() => setPage('fields')} />
-          <Button label="Choices" variant={choices ? 'secondary' : 'ghost'} onPress={() => setPage('choices')} />
-          <Button label="Sign up" variant={signup ? 'secondary' : 'ghost'} onPress={() => setPage('signup')} />
-          {Object.keys(examples).map(key => <Button key={key} label={key[0].toUpperCase() + key.slice(1)}
-            variant={page === key ? 'secondary' : 'ghost'} onPress={() => setPage(key)} />)}
-        </nav>
-        {Example ? <Example /> : signup ? <Signup /> : choices ? <Choices /> : fields ? <Fields /> : <>
-        <div className="controls">
-          <label>Content
-            <select value={content} onChange={event => setContent(event.target.value)}>
-              <option>Text</option><option>Icon + text</option><option>Icon only</option>
-            </select>
-          </label>
-          <label>State
-            <select value={state} onChange={event => setState(event.target.value)}>
-              <option>Ready</option><option>Disabled</option><option>Loading</option>
-            </select>
-          </label>
+      <Container>
+        <div className={page === 'layout' ? undefined : 'sheet'}>
+          <header>
+            <h1>blui. <span>{title}</span></h1>
+            <Button variant="outline" icon={dark ? Sun : Moon} label={dark ? 'Light mode' : 'Dark mode'}
+              onPress={() => setDark(!dark)} />
+          </header>
+          <nav className="mt-6 flex flex-wrap gap-4" aria-label="Components">
+            <Button label="Buttons" variant={fields || choices || signup || Example ? 'ghost' : 'secondary'} onPress={() => setPage('')} />
+            <Button label="Text fields" variant={fields ? 'secondary' : 'ghost'} onPress={() => setPage('fields')} />
+            <Button label="Choices" variant={choices ? 'secondary' : 'ghost'} onPress={() => setPage('choices')} />
+            <Button label="Sign up" variant={signup ? 'secondary' : 'ghost'} onPress={() => setPage('signup')} />
+            {Object.keys(examples).map(key => <Button key={key} label={key[0].toUpperCase() + key.slice(1)}
+              variant={page === key ? 'secondary' : 'ghost'} onPress={() => setPage(key)} />)}
+          </nav>
+          {Example ? <Example /> : signup ? <Signup /> : choices ? <Choices /> : fields ? <Fields /> : <>
+          <div className="controls">
+            <label>Content
+              <select value={content} onChange={event => setContent(event.target.value)}>
+                <option>Text</option><option>Icon + text</option><option>Icon only</option>
+              </select>
+            </label>
+            <label>State
+              <select value={state} onChange={event => setState(event.target.value)}>
+                <option>Ready</option><option>Disabled</option><option>Loading</option>
+              </select>
+            </label>
+          </div>
+          <p role="status">{state === 'Ready' ? feedback || 'Press a button or use Tab, Enter and Space.' : state}</p>
+          <div className="grid-row headings"><span>Variant</span>{sizes.map(size => <span key={size}>{size}</span>)}</div>
+          {variants.map(variant => {
+            const danger = variant.startsWith('danger')
+            const label = danger ? 'Delete' : 'Add'
+            const icon = danger ? Trash2 : Plus
+            return (
+              <div className="grid-row" key={variant}>
+                <span>{variant}</span>
+                {sizes.map(size => (
+                  <Button key={size} variant={variant} size={size}
+                    label={state === 'Loading' ? (danger ? 'Deleting…' : 'Adding…') : label}
+                    {...(content === 'Icon only'
+                      ? { icon, iconOnly: true as const }
+                      : { icon: content === 'Text' ? undefined : icon })}
+                    isDisabled={state === 'Disabled'} isPending={state === 'Loading'}
+                    onPress={() => setFeedback(`${label} · ${variant} · ${size}`)} />
+                ))}
+              </div>
+            )
+          })}
+          </>}
         </div>
-        <p role="status">{state === 'Ready' ? feedback || 'Press a button or use Tab, Enter and Space.' : state}</p>
-        <div className="grid-row headings"><span>Variant</span>{sizes.map(size => <span key={size}>{size}</span>)}</div>
-        {variants.map(variant => {
-          const danger = variant.startsWith('danger')
-          const label = danger ? 'Delete' : 'Add'
-          const icon = danger ? Trash2 : Plus
-          return (
-            <div className="grid-row" key={variant}>
-              <span>{variant}</span>
-              {sizes.map(size => (
-                <Button key={size} variant={variant} size={size}
-                  label={state === 'Loading' ? (danger ? 'Deleting…' : 'Adding…') : label}
-                  {...(content === 'Icon only'
-                    ? { icon, iconOnly: true as const }
-                    : { icon: content === 'Text' ? undefined : icon })}
-                  isDisabled={state === 'Disabled'} isPending={state === 'Loading'}
-                  onPress={() => setFeedback(`${label} · ${variant} · ${size}`)} />
-              ))}
-            </div>
-          )
-        })}
-        </>}
-      </div>
+      </Container>
     </main>
   )
 }

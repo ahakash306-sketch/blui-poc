@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CalendarDate } from '@internationalized/date'
+import { Stack } from './Layout'
 import { Calendar } from './Calendar'
 
 export function CalendarExample({ showTime = true, showEvents = true }: { showTime?: boolean; showEvents?: boolean }) {
@@ -11,5 +12,5 @@ export function CalendarExample({ showTime = true, showEvents = true }: { showTi
 }
 
 export function Calendars() {
-  return <section className="example-stack"><CalendarExample /></section>
+  return <Stack className="calendar-example" align="center"><CalendarExample /></Stack>
 }

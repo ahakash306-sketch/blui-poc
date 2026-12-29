@@ -3,7 +3,7 @@ main {
   background: var(--blui-surface-canvas);
   color: var(--blui-text-primary);
   font-family: "Figtree Variable", sans-serif;
-  padding: 2rem 1rem;
+  padding-block: 2rem;
 }
 main svg.lucide, .select-menu svg.lucide { stroke-width: 1.5; }
 .dark { color-scheme: dark; }
@@ -41,10 +41,8 @@ p, footer { margin-block: 1rem; font-size: .875rem; }
 }
 
 .signup { margin-top: var(--blui-section-gap); }
-.signup fieldset { gap: var(--blui-form-gap); }
 .signup h2 {
   letter-spacing: -.3px;
   font: 600 var(--blui-heading-size)/var(--blui-heading-line) "Google Sans Flex Variable", sans-serif;
 }
-.signup fieldset > * { min-width: 0; }
 .signup [role="status"]:not(:empty) { margin-top: 1rem; }

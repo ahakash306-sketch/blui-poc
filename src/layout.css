@@ -1,0 +1,51 @@
+:root {
+  --blui-page-padding: 16px;
+  --blui-container-max: 768px;
+  --blui-reading-max: 720px;
+}
+@media (min-width: 48rem) {
+  :root {
+    --blui-page-padding: 32px;
+    --blui-container-max: 960px;
+    --blui-reading-max: 640px;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --blui-page-padding: 48px;
+    --blui-container-max: 1200px;
+    --blui-reading-max: 720px;
+  }
+}
+@media (min-width: 90rem) {
+  :root {
+    --blui-page-padding: 64px;
+    --blui-container-max: 1440px;
+  }
+}
+.blui-container {
+  width: 100%;
+  max-width: var(--blui-container-max);
+  margin-inline: auto;
+  padding-left: max(var(--blui-page-padding), env(safe-area-inset-left));
+  padding-right: max(var(--blui-page-padding), env(safe-area-inset-right));
+}
+.blui-container[data-width=reading] {
+  max-width: calc(var(--blui-reading-max) + 2 * var(--blui-page-padding));
+}
+.blui-stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--blui-group-gap);
+}
+.blui-stack > * { min-width: 0; }
+.blui-stack[data-direction=horizontal] { flex-direction: row; justify-content: center; }
+.blui-stack[data-wrap=true] { flex-wrap: wrap; }
+.blui-stack[data-gap=form] { gap: var(--blui-form-gap); }
+.blui-stack[data-gap=section] { gap: var(--blui-section-gap); }
+.blui-stack[data-align=start] { align-items: flex-start; }
+.blui-stack[data-align=center] { align-items: center; }
+.blui-stack[data-align=end] { align-items: flex-end; }
+.layout-demo { margin-top: var(--blui-section-gap); }
+.layout-demo .signup { width: 100%; max-width: 440px; margin: 0; }

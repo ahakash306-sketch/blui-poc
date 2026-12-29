@@ -1,6 +1,8 @@
 # blui next steps
 
-**Current focus — Calendar.** Review the date grid, month and year navigation, unavailable dates, event markers and optional time in Figma and React. Check keyboard access and narrow layouts in both themes.
+**Current focus — L1 layout.** Container (BLUI-08-002) and Stack (BLUI-08-003, horizontal and vertical variants 004–005) use the existing spacing tokens. See [layout guide](LAYOUT.md) and `layout.spec.ts`. Next review Box, Flex and Grid against the master plan.
+
+**Calendar** is available in the playground with a separate Today action and inline time controls. See [Calendar](CALENDAR.md).
 
 **Deferred — Cards and Carousel.** Keep their existing Figma designs for later review. Website work and ZIP exports are paused.
 
