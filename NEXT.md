@@ -1,6 +1,10 @@
 # blui next steps
 
-Start from `feat/accordion-alert-avatar`. Buttons and Text Fields are ready for review, including Text Area and the phone country selector. Select and the searchable country picker are ready for review. Keep library publishing and Code Connect for the batch release.
+**Current focus — Calendar.** Review the date grid, month and year navigation, unavailable dates, event markers and optional time in Figma and React. Check keyboard access and narrow layouts in both themes.
+
+**Deferred — Cards and Carousel.** Keep their existing Figma designs for later review. Website work and ZIP exports are paused.
+
+Buttons and Text Fields are ready for review, including Text Area and the phone country selector. Select and the searchable country picker are ready for review. Keep library publishing and Code Connect for the batch release.
 
 1. **Select and searchable country picker.** Review the standalone Select and Phone picker. Confirm keyboard navigation, empty results, mobile layout and focus after selection.
 2. **Checkbox, radio group and switch.** Cover independent choices, one choice per group and immediate settings. Include disabled states, visible focus and accessible group labels.

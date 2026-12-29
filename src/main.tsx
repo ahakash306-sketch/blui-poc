@@ -5,6 +5,7 @@ import { Button } from './Button'
 import { Fields } from './Fields'
 import { Signup } from './Signup'
 import { Accordions, Alerts, Avatars } from './Examples'
+import { Calendars } from './Calendars'
 import { Choices } from './Choices'
 import './playground.css'
 
@@ -16,7 +17,7 @@ function Playground() {
   const fields = page === 'fields'
   const signup = page === 'signup'
   const choices = page === 'choices'
-  const examples: Partial<Record<string, typeof Accordions>> = { accordion: Accordions, alerts: Alerts, avatars: Avatars }
+  const examples: Partial<Record<string, typeof Accordions>> = { accordion: Accordions, alerts: Alerts, avatars: Avatars, calendar: Calendars }
   const Example = examples[page]
   const title = Example ? page[0].toUpperCase() + page.slice(1) :
     signup ? 'Sign up' : choices ? 'Choice controls' : fields ? 'Text fields' : 'Buttons'
