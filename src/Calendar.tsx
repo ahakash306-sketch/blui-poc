@@ -48,9 +48,10 @@ function TimePicker({ time, onChange }: { time: string; onChange?: (value: strin
   useEffect(() => {
     if (!open) return
     const frame = requestAnimationFrame(() => {
+      columns.current?.parentElement?.scrollIntoView({ block: 'nearest' })
       columns.current?.querySelectorAll<HTMLElement>('[role=listbox]').forEach(list => {
         const selected = list.querySelector<HTMLElement>('[aria-selected=true]')
-        if (selected) list.scrollTop = selected.offsetTop - 2
+        if (selected) list.scrollTop = selected.offsetTop - (list.clientHeight - selected.offsetHeight) / 2
       })
     })
     return () => cancelAnimationFrame(frame)
