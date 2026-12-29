@@ -44,7 +44,29 @@
 .blui-calendar .calendar__cell-indicator { position: absolute; bottom: 5px; width: 4px; height: 4px; background: currentColor; border-radius: 50%; }
 .month-picker { display: grid; gap: var(--blui-icon-gap); }
 .month-picker label, .calendar-time { justify-content: space-between; }
-.month-picker select, .calendar-time input { padding-inline: 12px; background: var(--blui-surface-hover); }
+.picker-select {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(160px, 65%);
+  align-items: center;
+}
+.picker-select select, .picker-select svg { grid-area: 1 / 1; }
+.picker-select select {
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  padding: 0 36px 0 12px;
+  border: 1px solid var(--blui-field-border);
+  background: var(--blui-surface-hover);
+  cursor: pointer;
+}
+.picker-select select:hover { border-color: var(--blui-field-border-hover); }
+.picker-select svg {
+  justify-self: end;
+  margin-right: 12px;
+  pointer-events: none;
+}
+.calendar-time input { padding-inline: 12px; background: var(--blui-surface-hover); }
 .calendar-time { margin-top: var(--blui-icon-gap); }
 .blui-calendar :is(button,select,input,.calendar__cell):focus-visible,
 .blui-calendar .calendar__cell[data-focus-visible] {

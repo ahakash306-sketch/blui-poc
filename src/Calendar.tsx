@@ -1,7 +1,7 @@
 import { Calendar as Grid } from '@heroui/react'
 import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { useRef, useState, type ReactNode } from 'react'
 import './calendar.css'
 
 type Props = {
@@ -15,6 +15,21 @@ type Props = {
 
 const months = Array.from({ length: 12 }, (_, index) =>
   new Date(2025, index, 1).toLocaleString('en-US', { month: 'long' }))
+
+function PickerSelect({ label, value, onChange, children }: {
+  label: string
+  value: number
+  onChange: (value: number) => void
+  children: ReactNode
+}) {
+  return <label>
+    {label}
+    <span className="picker-select">
+      <select aria-label={label} value={value} onChange={event => onChange(Number(event.target.value))}>{children}</select>
+      <ChevronDown size={16} aria-hidden />
+    </span>
+  </label>
+}
 
 export function Calendar({ value, onChange, events = [], unavailable = [], time, onTimeChange }: Props) {
   const [focused, setFocused] = useState(value)
@@ -52,12 +67,12 @@ export function Calendar({ value, onChange, events = [], unavailable = [], time,
         </>}
       </Grid.Header>
       {picker ? <div className="month-picker">
-        <label>Month<select value={focused.month} onChange={e => setFocused(focused.set({ month: +e.target.value }))}>
+        <PickerSelect label="Month" value={focused.month} onChange={month => setFocused(focused.set({ month }))}>
           {months.map((month, i) => <option value={i + 1} key={month}>{month}</option>)}
-        </select></label>
-        <label>Year<select value={focused.year} onChange={e => setFocused(focused.set({ year: +e.target.value }))}>
+        </PickerSelect>
+        <PickerSelect label="Year" value={focused.year} onChange={year => setFocused(focused.set({ year }))}>
           {Array.from({ length: 200 }, (_, i) => <option key={i}>{1900 + i}</option>)}
-        </select></label>
+        </PickerSelect>
         <button type="button" onClick={closePicker}>Show dates</button>
       </div> : <Grid.Grid weekdayStyle="short">
         <Grid.GridHeader>{day => <Grid.HeaderCell>{day.slice(0, 2)}</Grid.HeaderCell>}</Grid.GridHeader>
