@@ -1,7 +1,7 @@
 import { Calendar as Grid, ListBox } from '@heroui/react'
 import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
 import { ChevronDown, ChevronLeft, ChevronRight, Clock } from 'lucide-react'
-import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useId, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from './Button'
 import './calendar.css'
 
@@ -45,12 +45,15 @@ function TimePicker({ time, onChange }: { time: string; onChange?: (value: strin
   const panel = useId()
   const trigger = useRef<HTMLButtonElement>(null)
   const columns = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (!open) return
-    columns.current?.querySelectorAll<HTMLElement>('[role=listbox]').forEach(list => {
-      const selected = list.querySelector<HTMLElement>('[aria-selected=true]')
-      if (selected) list.scrollTop = selected.offsetTop
+    const frame = requestAnimationFrame(() => {
+      columns.current?.querySelectorAll<HTMLElement>('[role=listbox]').forEach(list => {
+        const selected = list.querySelector<HTMLElement>('[aria-selected=true]')
+        if (selected) list.scrollTop = selected.offsetTop - 2
+      })
     })
+    return () => cancelAnimationFrame(frame)
   }, [open])
   const close = () => {
     setOpen(false)

@@ -89,6 +89,9 @@ test('time picker follows the theme and commits only on Apply', async ({ page })
   await expect(page.locator('.calendar-time').getByRole('button', { name: 'Today' })).toBeVisible()
   await expect(page.locator('.time-panel')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
   await expect(dialog.getByRole('listbox')).toHaveCount(4)
+  for (const selected of await dialog.getByRole('option', { selected: true }).all()) {
+    await expect(selected).toBeInViewport()
+  }
   await dialog.getByRole('option', { name: 'PM', exact: true }).click()
   await page.keyboard.press('Escape')
   await expect(time).toBeFocused()
