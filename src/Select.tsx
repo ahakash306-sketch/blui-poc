@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button, ListBox, Popover } from '@heroui/react'
 import { Check, ChevronDown, Search } from 'lucide-react'
 import './select.css'
@@ -18,6 +18,13 @@ export function Select({ label, options, value, onChange, searchable, compact, d
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const list = useRef<HTMLDivElement>(null)
+  const search = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    if (!open || !searchable) return
+    // Reopening during the exit animation can reuse the input without remounting it.
+    const frame = requestAnimationFrame(() => search.current?.focus({ preventScroll: true }))
+    return () => cancelAnimationFrame(frame)
+  }, [open, searchable])
   const selected = options.find(item => item.id === value)
   const term = query.trim().toLowerCase()
   const filtered = options.filter(item => item.name.toLowerCase().includes(term)
@@ -44,7 +51,7 @@ export function Select({ label, options, value, onChange, searchable, compact, d
           {searchable && (
             <div className="select-search">
               <Search size={20} aria-hidden />
-              <input autoFocus aria-label="Search countries" placeholder="Search by name or code"
+              <input ref={search} autoFocus aria-label="Search countries" placeholder="Search by name or code"
                 value={query} onChange={event => setQuery(event.target.value)}
                 onKeyDown={event => {
                   if (event.key === 'ArrowDown') {
