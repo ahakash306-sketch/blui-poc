@@ -4,7 +4,7 @@
 
 **Calendar** is available in the playground with a separate Today action and inline time controls. See [Calendar](CALENDAR.md).
 
-**Deferred — Cards and Carousel.** Keep their existing Figma designs for later review. Refresh the Agents page and website ZIP after each verified documentation batch.
+**Deferred — Cards and Carousel.** Keep their existing Figma designs for later review. After each verified documentation batch, refresh Design system, Develop and Agents. Export a ZIP only on request.
 
 Buttons and Text Fields are ready for review, including Text Area and the phone country selector. Select and the searchable country picker are ready for review. Keep library publishing and Code Connect for the batch release.
 
@@ -16,4 +16,4 @@ Buttons and Text Fields are ready for review, including Text Area and the phone 
 
 Review Accordion, Alert, Alert Dialog and Avatar in both themes. Check single and multiple expansion, dialog focus return and avatar fallbacks.
 
-For each component, complete Figma, React and GitHub verification before updating the agent contracts, registry and CLI. Finish each documentation batch with a checked Agents page and website ZIP.
+For each component, complete Figma, React and GitHub verification before updating the agent contracts, registry and CLI. Finish each batch with a verified website update and one consolidated completion report.
