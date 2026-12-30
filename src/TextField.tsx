@@ -35,6 +35,12 @@ export function TextField({ label, type = 'text', value, onChange, onBlur, icon:
   rules = [], disabled, readOnly, autoComplete, name, rows, country, onCountryChange }: Props) {
   const input = useRef<HTMLInputElement>(null)
   const [revealed, setRevealed] = useState(false)
+  const [showLabel, setShowLabel] = useState(false)
+  const labelEvents = {
+    onFocus: () => setShowLabel(true),
+    onClick: () => setShowLabel(true),
+    onBlur: () => setShowLabel(false),
+  }
   const password = type === 'password'
   const numeric = type === 'number'
   const prefix = type === 'tel' && country ? '+' + getCountryCallingCode(country) : ''
@@ -46,6 +52,7 @@ export function TextField({ label, type = 'text', value, onChange, onBlur, icon:
       if ((prefix && next.includes('+')) || !/^\+?[0-9 ().-]*$/.test(next)) return
       if (next.replace(/\D/g, '').length + Math.max(0, prefix.length - 1) > 15) return
     }
+    setShowLabel(next === '')
     onChange(next)
   }
   const clearable = type === 'search' && value !== '' && !readOnly
@@ -72,7 +79,15 @@ export function TextField({ label, type = 'text', value, onChange, onBlur, icon:
       <HeroField className="blui-field" type={numeric || (password && revealed) ? 'text' : type}
         value={value} onChange={change} onBlur={onBlur} name={name} autoComplete={autoComplete}
         isDisabled={disabled} isReadOnly={readOnly} isInvalid={feedback?.kind === 'error'}>
-        <div className="field-control" data-filled={value !== ''} data-multiline={!!rows}>
+        <div className="field-control" data-filled={value !== ''} data-multiline={!!rows} data-label-active={showLabel && !disabled}
+          onClick={event => {
+            // Padding is part of the activation target; nested actions retain their own behavior.
+            if (disabled || !(event.target instanceof HTMLElement)) return
+            if (event.target === event.currentTarget || event.target.classList.contains('field-stack')) {
+              event.currentTarget.querySelector<HTMLInputElement | HTMLTextAreaElement>('.field-stack input, .field-stack textarea')?.focus()
+              setShowLabel(true)
+            }
+          }}>
           {prefix && (
             <div className="country-divider">
               <Select label="Country calling code" options={countries} value={country!} compact searchable
@@ -83,8 +98,8 @@ export function TextField({ label, type = 'text', value, onChange, onBlur, icon:
           {Icon && <Icon aria-hidden size={20} />}
           <div className="field-stack">
             <Label>{label}</Label>
-            {rows ? <TextArea rows={rows} /> : (
-              <Input ref={input} inputMode={numeric ? 'numeric' : undefined}
+            {rows ? <TextArea rows={rows} {...labelEvents} /> : (
+              <Input ref={input} {...labelEvents} inputMode={numeric ? 'numeric' : undefined}
                 pattern={numeric ? '[0-9]*' : undefined} />
             )}
           </div>
@@ -95,6 +110,7 @@ export function TextField({ label, type = 'text', value, onChange, onBlur, icon:
                 if (password) setRevealed(!revealed)
                 else {
                   onChange('')
+                  setShowLabel(true)
                   input.current?.focus()
                 }
               }}>

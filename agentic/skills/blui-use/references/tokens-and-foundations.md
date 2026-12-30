@@ -1,0 +1,2 @@
+# Foundations
+Use released semantic tokens, not sampled colors or guessed values. Inspect the actual token CSS and host theme before styling. Google Sans Flex is used for headings and Figtree for controls. Preserve light/dark semantic roles, responsive radii, spacing, focus rings and floating shadows. Check widths 1440, 1280, 768 and 360; also test 320 for overflow. Use Lucide icons consistent with released components. Honor reduced motion. Do not hard-code replacement tokens or assume Figma and CSS are synchronized. Report missing token mappings.

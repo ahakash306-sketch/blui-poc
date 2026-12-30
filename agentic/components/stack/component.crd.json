@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "stack",
+  "name": "Stack",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Run typed examples and browser tests; verify Figma and release dependency closure."
+    ]
+  },
+  "purpose": "Arrange content with semantic spacing.",
+  "useWhen": [
+    "Arrange content with semantic spacing."
+  ],
+  "avoidWhen": [
+    "No arbitrary gap or justify prop; no polymorphic tags beyond div and fieldset."
+  ],
+  "implementation": {
+    "export": "Stack",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Preserve existing shared CSS and locked toolchain; resolve component dependencies before use."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "145:43",
+        "name": "Stack"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Master IDs and names checked in Figma. Property, state and visual parity require separate review."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Flex div or fieldset"
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "children": {
+        "typescript": "ReactNode",
+        "required": true,
+        "description": "Child elements."
+      },
+      "direction": {
+        "typescript": "'vertical' | 'horizontal'",
+        "required": false,
+        "description": "Flex direction.",
+        "default": "vertical",
+        "defaultSource": "wrapper",
+        "values": [
+          "vertical",
+          "horizontal"
+        ],
+        "valueCoverage": "complete"
+      },
+      "gap": {
+        "typescript": "'form' | 'group' | 'section'",
+        "required": false,
+        "description": "Semantic spacing.",
+        "default": "group",
+        "defaultSource": "wrapper",
+        "values": [
+          "form",
+          "group",
+          "section"
+        ],
+        "valueCoverage": "complete"
+      },
+      "align": {
+        "typescript": "'start' | 'center' | 'end' | 'stretch'",
+        "required": false,
+        "description": "Cross-axis alignment.",
+        "default": "stretch",
+        "defaultSource": "wrapper",
+        "values": [
+          "start",
+          "center",
+          "end",
+          "stretch"
+        ],
+        "valueCoverage": "complete"
+      },
+      "wrap": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Defaults to true for horizontal, false otherwise."
+      },
+      "className": {
+        "typescript": "string",
+        "required": false,
+        "description": "Additional CSS classes.",
+        "default": "",
+        "defaultSource": "wrapper"
+      },
+      "as": {
+        "typescript": "'div' | 'fieldset'",
+        "required": false,
+        "description": "Root element.",
+        "default": "div",
+        "defaultSource": "wrapper",
+        "values": [
+          "div",
+          "fieldset"
+        ],
+        "valueCoverage": "complete"
+      },
+      "disabled": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Only valid with as=fieldset."
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use as=fieldset only for related form controls; disabled is forbidden for div.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "direction-vertical",
+      "prop": "direction",
+      "value": "vertical",
+      "description": "Flex direction."
+    },
+    {
+      "id": "direction-horizontal",
+      "prop": "direction",
+      "value": "horizontal",
+      "description": "Flex direction."
+    },
+    {
+      "id": "gap-form",
+      "prop": "gap",
+      "value": "form",
+      "description": "Semantic spacing."
+    },
+    {
+      "id": "gap-group",
+      "prop": "gap",
+      "value": "group",
+      "description": "Semantic spacing."
+    },
+    {
+      "id": "gap-section",
+      "prop": "gap",
+      "value": "section",
+      "description": "Semantic spacing."
+    },
+    {
+      "id": "align-start",
+      "prop": "align",
+      "value": "start",
+      "description": "Cross-axis alignment."
+    },
+    {
+      "id": "align-center",
+      "prop": "align",
+      "value": "center",
+      "description": "Cross-axis alignment."
+    },
+    {
+      "id": "align-end",
+      "prop": "align",
+      "value": "end",
+      "description": "Cross-axis alignment."
+    },
+    {
+      "id": "align-stretch",
+      "prop": "align",
+      "value": "stretch",
+      "description": "Cross-axis alignment."
+    },
+    {
+      "id": "as-div",
+      "prop": "as",
+      "value": "div",
+      "description": "Root element."
+    },
+    {
+      "id": "as-fieldset",
+      "prop": "as",
+      "value": "fieldset",
+      "description": "Root element."
+    }
+  ],
+  "states": [
+    {
+      "id": "vertical",
+      "description": "Column"
+    },
+    {
+      "id": "horizontal",
+      "description": "Row"
+    },
+    {
+      "id": "wrapped",
+      "description": "Wrapping enabled"
+    },
+    {
+      "id": "disabled",
+      "description": "Disabled fieldset"
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-container-max",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-form-gap",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-group-gap",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-page-padding",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-reading-max",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-section-gap",
+      "purpose": "Referenced by component stylesheet."
+    }
+  ],
+  "behavior": [
+    "Use as=fieldset only for related form controls; disabled is forbidden for div.",
+    "Horizontal direction centers children and wraps by default."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "form-gap": "16px",
+          "group-gap": "16px",
+          "section-gap": "32px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "form-gap": "20px",
+          "group-gap": "24px",
+          "section-gap": "40px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "form-gap": "24px",
+          "group-gap": "24px",
+          "section-gap": "56px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "form-gap": "24px",
+          "group-gap": "32px",
+          "section-gap": "64px"
+        }
+      }
+    ],
+    "notes": [
+      "Source CSS targets; not fresh browser measurements."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Native div or fieldset.",
+    "requirements": [
+      "Preserve accessible names and semantic elements; verify both themes."
+    ],
+    "keyboard": [
+      "Preserve DOM order."
+    ],
+    "focus": [
+      "Disabled fieldset uses native semantics; verify custom descendants."
+    ],
+    "reducedMotion": [
+      "Shared motion tokens become 0ms under prefers-reduced-motion."
+    ],
+    "limitations": [
+      "Fresh browser and Axe checks pending."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use as=fieldset only for related form controls; disabled is forbidden for div.",
+      "Horizontal direction centers children and wraps by default."
+    ],
+    "alternatives": [
+      "No arbitrary gap or justify prop; no polymorphic tags beyond div and fieldset."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use as=fieldset only for related form controls; disabled is forbidden for div.",
+      "Horizontal direction centers children and wraps by default."
+    ],
+    "forbiddenCombinations": [
+      "No arbitrary gap or justify prop; no polymorphic tags beyond div and fieldset."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Stack example",
+      "path": "agentic/components/stack/examples/Example.tsx",
+      "description": "Example using existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Container and Stack match the layout examples in ",
+        "coverage": "Existing test definition; not rerun."
+      }
+    ],
+    "evidence": [
+      "Inspected uploaded source, CSS and test definitions."
+    ],
+    "pending": [
+      "Run typecheck, Playwright and Figma mapping review."
+    ]
+  },
+  "limitations": [
+    "No arbitrary gap or justify prop; no polymorphic tags beyond div and fieldset."
+  ],
+  "guide": {
+    "href": "/#component/stack",
+    "reference": "agentic/components/stack/COMPONENT.md"
+  }
+}

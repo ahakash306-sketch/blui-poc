@@ -40,6 +40,7 @@
   flex: 1;
   min-width: 0;
   padding-top: 1rem;
+  min-height: 2.5rem;
 }
 .field-stack .label {
   position: absolute;
@@ -48,16 +49,26 @@
   font: 400 1rem/1.5rem "Figtree Variable", sans-serif;
   color: var(--blui-field-label);
   transform-origin: left top;
-  transition-property: transform;
+  transition-property: transform, opacity;
   transition-duration: var(--blui-toggle-duration);
   transition-timing-function: var(--blui-state-easing);
 }
-.field-control:is(:focus-within, [data-filled=true]) .label,
-.field-control:has(input:autofill) .label {
+.field-control[data-label-active=true] .label {
   transform: translateY(-.5rem) scale(.75);
   font-weight: 600;
 }
-.field-control[data-filled=true] .label { transition: none; }
+/* Keep the real label in the accessibility tree while visually hiding it. */
+.field-control:is([data-filled=true], :has(input:autofill)):not([data-label-active=true]) .label {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-.5rem) scale(.75);
+}
+.field-control:is([data-filled=true], :has(input:autofill)):not([data-label-active=true]) .field-stack {
+  padding-top: .5rem;
+}
+.field-control[data-multiline=true][data-filled=true]:not([data-label-active=true]) .field-stack {
+  padding-top: 0;
+}
 .field-stack .input, .field-stack textarea {
   display: block;
   width: 100%;

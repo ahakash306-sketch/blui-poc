@@ -26,7 +26,7 @@
   min-height: 44px; min-width: 44px; color: inherit;
   background: transparent; border-radius: var(--blui-control-radius);
   font: 600 14px/20px "Figtree Variable", sans-serif;
-  transition: background-color var(--blui-hover-duration) var(--blui-state-easing);
+  transition: background-color var(--blui-hover-duration) var(--blui-hover-easing);
 }
 .blui-calendar .calendar__header button[aria-expanded] { flex: 1; justify-content: start; font-size: 16px; min-width: 0; }
 .blui-calendar .calendar__grid { width: min(308px, calc(100% + 20px)); position: relative; left: 50%; transform: translateX(-50%); grid-template-columns: repeat(7, minmax(0, 1fr)); }
@@ -35,7 +35,7 @@
 .blui-calendar .calendar__cell {
   position: relative; width: 100%; height: 44px; aspect-ratio: auto; margin: 0; border-radius: 50%;
   font: inherit; background: transparent; color: inherit; transform: none;
-  transition: background-color var(--blui-hover-duration) var(--blui-state-easing);
+  transition: background-color var(--blui-hover-duration) var(--blui-hover-easing);
 }
 .blui-calendar .calendar__cell[data-today] { box-shadow: inset 0 0 0 1px var(--blui-focus-ring); }
 .blui-calendar :is(button,.calendar__cell):hover { background: var(--blui-surface-hover); }

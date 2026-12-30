@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "container",
+  "name": "Container",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Run typed examples and browser tests; verify Figma and release dependency closure."
+    ]
+  },
+  "purpose": "Constrain and center page or reading content.",
+  "useWhen": [
+    "Constrain and center page or reading content."
+  ],
+  "avoidWhen": [
+    "Not a semantic landmark by default; native div props are not exhaustively enumerated."
+  ],
+  "implementation": {
+    "export": "Container",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Preserve existing shared CSS and locked toolchain; resolve component dependencies before use."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "145:16",
+        "name": "Container"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Master IDs and names checked in Figma. Property, state and visual parity require separate review."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Div with responsive padding and max width"
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "width": {
+        "typescript": "'page' | 'reading'",
+        "required": false,
+        "description": "Width constraint.",
+        "default": "page",
+        "defaultSource": "wrapper",
+        "values": [
+          "page",
+          "reading"
+        ],
+        "valueCoverage": "complete"
+      },
+      "className": {
+        "typescript": "string",
+        "required": false,
+        "description": "Additional CSS classes.",
+        "default": "",
+        "defaultSource": "wrapper"
+      },
+      "children": {
+        "typescript": "ReactNode",
+        "required": false,
+        "description": "Inherited div children."
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Accepts native div props via ComponentPropsWithoutRef; width is BLUI-specific.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "width-page",
+      "prop": "width",
+      "value": "page",
+      "description": "Width constraint."
+    },
+    {
+      "id": "width-reading",
+      "prop": "width",
+      "value": "reading",
+      "description": "Width constraint."
+    }
+  ],
+  "states": [
+    {
+      "id": "page",
+      "description": "Page width"
+    },
+    {
+      "id": "reading",
+      "description": "Reading width"
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-container-max",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-form-gap",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-group-gap",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-page-padding",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-reading-max",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-section-gap",
+      "purpose": "Referenced by component stylesheet."
+    }
+  ],
+  "behavior": [
+    "Accepts native div props via ComponentPropsWithoutRef; width is BLUI-specific.",
+    "Preserve safe-area padding and responsive max widths."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "page-max": "768px",
+          "padding": "16px",
+          "reading-content-max": "720px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "page-max": "960px",
+          "padding": "32px",
+          "reading-content-max": "640px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "page-max": "1200px",
+          "padding": "48px",
+          "reading-content-max": "720px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "page-max": "1440px",
+          "padding": "64px",
+          "reading-content-max": "720px"
+        }
+      }
+    ],
+    "notes": [
+      "Source CSS targets; not fresh browser measurements."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Native div.",
+    "requirements": [
+      "Preserve accessible names and semantic elements; verify both themes."
+    ],
+    "keyboard": [
+      "No keyboard behavior."
+    ],
+    "focus": [
+      "Preserve child focus order."
+    ],
+    "reducedMotion": [
+      "Shared motion tokens become 0ms under prefers-reduced-motion."
+    ],
+    "limitations": [
+      "Fresh browser and Axe checks pending."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Accepts native div props via ComponentPropsWithoutRef; width is BLUI-specific.",
+      "Preserve safe-area padding and responsive max widths."
+    ],
+    "alternatives": [
+      "Not a semantic landmark by default; native div props are not exhaustively enumerated."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Accepts native div props via ComponentPropsWithoutRef; width is BLUI-specific.",
+      "Preserve safe-area padding and responsive max widths."
+    ],
+    "forbiddenCombinations": [
+      "Not a semantic landmark by default; native div props are not exhaustively enumerated."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Container example",
+      "path": "agentic/components/container/examples/Example.tsx",
+      "description": "Example using existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Container and Stack match the layout examples in ",
+        "coverage": "Existing test definition; not rerun."
+      }
+    ],
+    "evidence": [
+      "Inspected uploaded source, CSS and test definitions."
+    ],
+    "pending": [
+      "Run typecheck, Playwright and Figma mapping review."
+    ]
+  },
+  "limitations": [
+    "Not a semantic landmark by default; native div props are not exhaustively enumerated."
+  ],
+  "guide": {
+    "href": "/#component/container",
+    "reference": "agentic/components/container/COMPONENT.md"
+  }
+}

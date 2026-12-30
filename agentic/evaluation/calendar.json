@@ -1,0 +1,15 @@
+{
+  "id": "calendar",
+  "brief": "Create a single-date appointment scheduler with optional time and unavailable dates.",
+  "reference_components": [
+    "calendar",
+    "button"
+  ],
+  "checks": [
+    "Use CalendarDate and controlled onChange.",
+    "Use unavailable dates and optional time callbacks.",
+    "Do not invent range or min/max props.",
+    "Do not claim timezone or backend booking support."
+  ],
+  "status": "not-run"
+}

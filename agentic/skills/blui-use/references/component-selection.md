@@ -1,0 +1,164 @@
+# Component selection
+Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 16 records in the audited packages are currently publication-ineligible.
+
+## Accordion (`accordion`)
+Export: `Accordion`.
+- Use unique item IDs and meaningful headings.
+- Set multiple=true only when simultaneous panels are useful.
+- defaultOpen initializes uncontrolled expansion; it is not a controlled value.
+Avoid:
+- No separate AccordionGroup export.
+- Heading level fixed at 2; no controlled expansion callback exposed.
+Fallback: Report unsupported requirements rather than inventing props.
+
+## Accordion Group (`accordion-group`)
+Export: `Accordion`.
+- Use unique item IDs and meaningful headings.
+- Set multiple=true only when simultaneous panels are useful.
+- defaultOpen initializes uncontrolled expansion; it is not a controlled value.
+Avoid:
+- No separate AccordionGroup export.
+- Heading level fixed at 2; no controlled expansion callback exposed.
+Fallback: Report unsupported requirements rather than inventing props.
+
+## Alert (`alert`)
+Export: `Alert`.
+- Use urgent only for immediate announcements; tone does not set urgency.
+- Caller handles dismissal and action effects.
+- Action uses outline for default, danger for error, primary otherwise.
+Avoid:
+- No internal dismissal state or timeout.
+- No loading or disabled action prop.
+Fallback: Report unsupported requirements rather than inventing props.
+
+## Alert Dialog (`alert-dialog`)
+Export: `AlertDialog`.
+- Use specific destructive confirmation text and describe consequences.
+- Cancel receives initial focus; backdrop click does not dismiss.
+- Confirm invokes callback then closes; caller handles effects.
+Avoid:
+- No async pending or error handling; callback is not awaited.
+- No controlled open prop or custom cancel label.
+- Confirmation always uses danger Button.
+Fallback: Report unsupported requirements rather than inventing props.
+
+## Avatar (`avatar`)
+Export: `Avatar`.
+- Use meaningful name unless decorative; image alt is empty because root provides name.
+- Initials use first and last word first code point.
+Avoid:
+- Not interactive; no status badge or group API.
+Fallback: Report unsupported requirements instead of inventing props.
+
+## Button (`button`)
+Export: `Button`.
+- Select Button only for action invocation.
+- Use one of the audited seven variants and three sizes; inspect installed types for any other inherited enum.
+- Read the actual source contract and typed examples; pass label and icon for icon-only; prefer explicit variant and size in generated applications.
+- Use isPending, not a fictitious loading prop; use isDisabled, not disabled; use onPress, not onClick.
+Avoid:
+- iconOnly=true without icon
+- Missing or empty meaningful label
+- Unsupported props such as children, className, isLoading, loading, disabled, onClick or href
+- Using a dangerous visual variant as a substitute for required confirmation
+Fallback: Choose an approved semantic native action or appropriate available control and report why BLUI Button is unsuitable. Do not silently import an unsupported upstream variant.
+
+## Calendar (`calendar`)
+Export: `Calendar`.
+- Use CalendarDate and matching ISO date strings; keep value controlled.
+- Month/year navigation changes focused date, not selected date.
+- Time Apply commits; Cancel or Escape discards draft.
+- Without onTimeChange, time is display-only.
+Avoid:
+- No range selection, min/max props or locale configuration; English month names and Sunday start.
+- Month/year picker lists 1900–2099.
+Fallback: Report unsupported requirements instead of inventing props.
+
+## Checkbox (`checkbox`)
+Export: `Checkbox`.
+- Use controlled state; update it in onChange.
+- Preserve meaningful labels and disabled options.
+- Derive mixed from partial child selection; parent toggling logic belongs to caller.
+Avoid:
+- Do not invent props or forward arbitrary HeroUI props.
+Fallback: Report unsupported requirements instead of inventing an API.
+
+## CheckboxGroup (`checkbox-group`)
+Export: `CheckboxGroup`.
+- Use controlled state; update it in onChange.
+- Preserve meaningful labels and disabled options.
+- Use stable unique option values; error takes precedence over helper.
+- No group-wide disabled prop; disable individual options.
+- CheckboxGroup composes Checkbox; adds/removes option values from array. Group error is announced via alert and described by aria-describedby.
+Avoid:
+- Do not invent props or forward arbitrary HeroUI props.
+Fallback: Report unsupported requirements instead of inventing an API.
+
+## Container (`container`)
+Export: `Container`.
+- Accepts native div props via ComponentPropsWithoutRef; width is BLUI-specific.
+- Preserve safe-area padding and responsive max widths.
+Avoid:
+- Not a semantic landmark by default; native div props are not exhaustively enumerated.
+Fallback: Report unsupported requirements instead of inventing props.
+
+## Text Field (`input`)
+Export: `TextField`.
+- Prefer this wrapper for supported string field types; use exact documented props.
+- Use approved label lifecycle, not generic HeroUI floating label.
+- Use feedback kind plus meaningful message; do not invent validation.
+Avoid:
+- Unsupported props placeholder, size, variant, isDisabled, isInvalid, required, defaultValue, onValueChange, children.
+- Rows combined with password/search/number/tel behavior; unsupported decimals or signed numbers.
+- Visually hidden label replaced by aria-hidden or display:none.
+Fallback: If a required input or accessibility pattern cannot be served, choose an appropriate semantic control, report the gap, and seek review before altering BLUI behavior.
+
+## RadioGroup (`radio-group`)
+Export: `RadioGroup`.
+- Use controlled state; update it in onChange.
+- Preserve meaningful labels and disabled options.
+- Use stable unique option values; error takes precedence over helper.
+- No group-wide disabled prop; disable individual options.
+Avoid:
+- Do not invent props or forward arbitrary HeroUI props.
+Fallback: Report unsupported requirements instead of inventing an API.
+
+## Select (`select`)
+Export: `Select`.
+- Use for fixed single-selection only.
+- Use compact only for a calling-code picker; preserve prefix-only visual and semantic field name.
+- Respect selected-closed visual label rule; prefer nonsearchable for generic options until search strings can be configured.
+Avoid:
+- Unsupported props items, selectedKeys, onSelectionChange, placeholder, isDisabled, isInvalid, errorMessage, multiple, children.
+- Compact generic choices without prefix.
+- Using searchable with generic production options while accepting misleading country-only search copy.
+Fallback: Use a semantic native selector or report need for an approved new variant; do not invent Select props.
+
+## Signup (`signup`)
+Export: `Signup`.
+- Full form validates name, email, password, conditional phone and terms; focus first invalid control.
+- Password requires eight characters, one number and one punctuation or symbol.
+- Simulated 900ms submission; retry retains entries, success clears password.
+- Section-only preview prevents submission.
+Avoid:
+- Demo only: no authentication, persistence, network request or account creation.
+- No production submission callback or configurable validation API.
+Fallback: Report unsupported requirements instead of inventing props.
+
+## Stack (`stack`)
+Export: `Stack`.
+- Use as=fieldset only for related form controls; disabled is forbidden for div.
+- Horizontal direction centers children and wraps by default.
+Avoid:
+- No arbitrary gap or justify prop; no polymorphic tags beyond div and fieldset.
+Fallback: Report unsupported requirements instead of inventing props.
+
+## Switch (`switch`)
+Export: `Switch`.
+- Use controlled state; update it in onChange.
+- Preserve meaningful labels and disabled options.
+- Switch accepts error in shared type but does not render or use it; never rely on it. Use for immediate settings.
+Avoid:
+- Do not invent props or forward arbitrary HeroUI props.
+- Do not use error for Switch validation.
+Fallback: Report unsupported requirements instead of inventing an API.

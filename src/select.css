@@ -17,7 +17,15 @@
   background: var(--blui-field-background);
 }
 .select-value { display: grid; text-align: left; }
-.select-value .raised { font-size: 12px; line-height: 16px; font-weight: 600; }
+.select-label { color: var(--blui-field-label); }
+.select-value[data-open=true] .select-label,
+.blui-select:focus-visible .select-value[data-selected=false] .select-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.select-value[data-selected=true][data-open=false] .select-label { display: none; }
+.select-value[data-open=true], .blui-select:focus-visible .select-value[data-selected=false] { min-height: 40px; align-content: start; }
 .country-code { padding: 0 12px 0 0; border-radius: 0; min-width: 44px; }
 .blui-select:is(:focus-visible,[aria-expanded=true]) { outline: 2px solid var(--blui-field-border-focus); }
 .select-menu {

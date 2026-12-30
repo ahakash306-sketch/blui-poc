@@ -1,0 +1,404 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "accordion",
+  "name": "Accordion",
+  "category": "disclosure",
+  "kind": "control",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Run typed examples and browser tests; verify Figma and release dependency closure."
+    ]
+  },
+  "purpose": "Reveal or hide supporting content.",
+  "useWhen": [
+    "Reveal or hide supporting content."
+  ],
+  "avoidWhen": [
+    "Choose a different component when the interaction semantics do not match."
+  ],
+  "implementation": {
+    "export": "Accordion",
+    "files": [
+      "src/Accordion.tsx",
+      "src/disclosure.css",
+      "src/button.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/iconMotion.js",
+      "src/iconMotion.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.3.5",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "@fontsource-variable/figtree",
+        "version": "6.0.0",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "@fontsource-variable/google-sans-flex",
+        "version": "6.0.1",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Load shared button.css, field-tokens.css and motion.css; preserve component CSS imports. Use locked dependencies."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "99:48",
+        "name": "Accordion"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Master IDs and names checked in Figma. Property, state and visual parity require separate review."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "trigger",
+        "description": "Heading and trigger."
+      },
+      {
+        "id": "panel",
+        "description": "Content body."
+      },
+      {
+        "id": "indicator",
+        "description": "Chevron."
+      }
+    ],
+    "optional": [
+      {
+        "id": "icon",
+        "description": "Optional leading icon."
+      }
+    ]
+  },
+  "api": {
+    "props": {
+      "items": {
+        "typescript": "AccordionItem[]",
+        "required": true,
+        "description": "Unique id, title, ReactNode content; optional LucideIcon and disabled per item."
+      },
+      "multiple": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Allow simultaneous expansion.",
+        "default": false,
+        "defaultSource": "wrapper",
+        "values": [
+          false,
+          true
+        ],
+        "valueCoverage": "complete"
+      },
+      "defaultOpen": {
+        "typescript": "string[]",
+        "required": false,
+        "description": "Initial expanded IDs; single mode keeps first.",
+        "default": [],
+        "defaultSource": "wrapper"
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use unique item IDs and meaningful headings.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "single",
+      "prop": "multiple",
+      "value": false,
+      "description": "Exclusive expansion."
+    },
+    {
+      "id": "multiple",
+      "prop": "multiple",
+      "value": true,
+      "description": "Simultaneous expansion."
+    }
+  ],
+  "states": [
+    {
+      "id": "collapsed",
+      "description": "Panel hidden."
+    },
+    {
+      "id": "expanded",
+      "description": "Panel revealed."
+    },
+    {
+      "id": "disabled",
+      "description": "Item unavailable."
+    },
+    {
+      "id": "focus-visible",
+      "description": "Keyboard focus."
+    },
+    {
+      "id": "hover",
+      "description": "Pointer hover."
+    },
+    {
+      "id": "pressed",
+      "description": "Trigger pressed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "collapsed",
+      "to": "expanded",
+      "trigger": "Activate trigger",
+      "behavior": "Reveal panel."
+    },
+    {
+      "from": "expanded",
+      "to": "collapsed",
+      "trigger": "Activate trigger",
+      "behavior": "Hide panel."
+    }
+  ],
+  "tokens": [
+    {
+      "id": "--blui-card-radius",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-control-radius",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-divider",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-enter-easing",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-exit-easing",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-field-background",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-field-label",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-focus-ring",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-hover-duration",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-icon-gap",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-popover-duration",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-popover-exit-duration",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-state-easing",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-surface-hover",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-surface-pressed",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-text-disabled",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-text-primary",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-toggle-duration",
+      "purpose": "Reference in disclosure.css (shared stylesheet where applicable)."
+    }
+  ],
+  "behavior": [
+    "Use unique item IDs and meaningful headings.",
+    "Set multiple=true only when simultaneous panels are useful.",
+    "defaultOpen initializes uncontrolled expansion; it is not a controlled value."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "trigger-min-height": "48px",
+          "card-radius": "16px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "trigger-min-height": "48px",
+          "card-radius": "16px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "trigger-min-height": "48px",
+          "card-radius": "12px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "trigger-min-height": "48px",
+          "card-radius": "12px"
+        }
+      }
+    ],
+    "notes": [
+      "Source CSS targets; not fresh browser measurements."
+    ]
+  },
+  "accessibility": {
+    "semantics": "HeroUI accordion heading, trigger and panel.",
+    "requirements": [
+      "Keep meaningful visible names and verify accessibility in both themes."
+    ],
+    "keyboard": [
+      "Enter and Space toggle enabled triggers."
+    ],
+    "focus": [
+      "Keep focus on trigger after toggle."
+    ],
+    "reducedMotion": [
+      "Shared motion tokens become 0ms under prefers-reduced-motion."
+    ],
+    "limitations": [
+      "Fresh browser and Axe checks pending."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use unique item IDs and meaningful headings.",
+      "Set multiple=true only when simultaneous panels are useful.",
+      "defaultOpen initializes uncontrolled expansion; it is not a controlled value."
+    ],
+    "alternatives": [
+      "Use a different component for a different interaction intent."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use unique item IDs and meaningful headings.",
+      "Set multiple=true only when simultaneous panels are useful.",
+      "defaultOpen initializes uncontrolled expansion; it is not a controlled value."
+    ],
+    "forbiddenCombinations": [
+      "No separate AccordionGroup export.",
+      "Heading level fixed at 2; no controlled expansion callback exposed."
+    ],
+    "fallback": "Report unsupported requirements rather than inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Accordion example",
+      "path": "agentic/components/accordion/examples/Example.tsx",
+      "description": "Example using the existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "components.spec.ts",
+        "case": "accordion supports keyboard input, exclusive and multiple expansion",
+        "coverage": "Existing test definition; not rerun."
+      },
+      {
+        "path": "components.spec.ts",
+        "case": "responsive components fit all four widths and both themes",
+        "coverage": "Existing test definition; not rerun."
+      }
+    ],
+    "evidence": [
+      "Inspected uploaded source, CSS and test definitions."
+    ],
+    "pending": [
+      "Run typecheck, Playwright and Figma mapping review."
+    ]
+  },
+  "limitations": [
+    "No separate AccordionGroup export.",
+    "Heading level fixed at 2; no controlled expansion callback exposed."
+  ],
+  "guide": {
+    "href": "/#component/accordion",
+    "reference": "agentic/components/accordion/COMPONENT.md"
+  }
+}

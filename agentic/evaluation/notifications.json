@@ -1,0 +1,16 @@
+{
+  "id": "notifications",
+  "brief": "Create notification settings with immediate email toggle, multiple topics and one delivery frequency.",
+  "reference_components": [
+    "switch",
+    "checkbox-group",
+    "radio-group"
+  ],
+  "checks": [
+    "Use Switch for immediate binary setting.",
+    "Use Checkbox Group for independent topics and Radio Group for exclusive frequency.",
+    "Do not rely on Switch error prop for feedback.",
+    "Use meaningful labels and keyboard checks."
+  ],
+  "status": "not-run"
+}

@@ -1,0 +1,462 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "radio-group",
+  "name": "RadioGroup",
+  "category": "forms",
+  "kind": "composite",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Run typed examples and browser tests; verify Figma and release dependency closure."
+    ]
+  },
+  "purpose": "Choose exactly one option from a group.",
+  "useWhen": [
+    "Choose exactly one option from a group."
+  ],
+  "avoidWhen": [
+    "Use another choice control when selection semantics differ."
+  ],
+  "implementation": {
+    "export": "RadioGroup",
+    "files": [
+      "src/Choices.tsx",
+      "src/choices.css",
+      "src/button.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/iconMotion.js",
+      "src/iconMotion.css",
+      "src/motion.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Underlying action primitive, focus and disabled/pending interaction"
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Base styling imported by button.css"
+      },
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Component runtime and typed React API"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "React DOM consumer runtime"
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Typed icon and pending LoaderCircle"
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.3.5",
+        "purpose": "CSS import used by the existing Vite/Tailwind setup"
+      },
+      {
+        "name": "@fontsource-variable/figtree",
+        "version": "6.0.0",
+        "purpose": "Control font imported by button.css"
+      },
+      {
+        "name": "@fontsource-variable/google-sans-flex",
+        "version": "6.0.1",
+        "purpose": "Shared typography import in button.css"
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Load shared button.css, field-tokens.css and iconMotion.js; retain choices.css import. Use existing locked toolchain."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "72:579",
+        "name": "Radio Group · Layouts"
+      },
+      {
+        "nodeId": "67:157",
+        "name": "Radio"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Master IDs and names checked in Figma. Property, state and visual parity require separate review."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "label",
+        "description": "Visible meaningful label."
+      },
+      {
+        "id": "control",
+        "description": "Choice mark or track; group contains individual options."
+      }
+    ],
+    "optional": [
+      {
+        "id": "description",
+        "description": "Supporting copy or group feedback."
+      }
+    ]
+  },
+  "api": {
+    "props": {
+      "label": {
+        "typescript": "string",
+        "required": true,
+        "description": "Meaningful visible label."
+      },
+      "value": {
+        "typescript": "string",
+        "required": true,
+        "description": "Caller-controlled selection.",
+        "controlled": true
+      },
+      "onChange": {
+        "typescript": "(value: string) => void",
+        "required": true,
+        "description": "Update caller-owned selection."
+      },
+      "options": {
+        "typescript": "{ value: string; label: string; disabled?: boolean; description?: string }[]",
+        "required": true,
+        "description": "Stable unique option values and labels."
+      },
+      "horizontal": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Horizontal wrapping layout; otherwise vertical."
+      },
+      "helper": {
+        "typescript": "string",
+        "required": false,
+        "description": "Group guidance when no error."
+      },
+      "error": {
+        "typescript": "string",
+        "required": false,
+        "description": "Group error overrides helper."
+      }
+    },
+    "events": [
+      {
+        "prop": "onChange",
+        "typescript": "(value: string) => void",
+        "description": "Selection changes.",
+        "sideEffects": "Caller updates controlled state."
+      }
+    ],
+    "constraints": [
+      {
+        "id": "controlled-selection",
+        "description": "Keep selection state in caller.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "horizontal",
+      "prop": "horizontal",
+      "value": true,
+      "description": "Horizontal wrapping layout."
+    },
+    {
+      "id": "vertical",
+      "prop": "horizontal",
+      "value": false,
+      "description": "Vertical layout."
+    }
+  ],
+  "states": [
+    {
+      "id": "unselected",
+      "description": "No selection / off."
+    },
+    {
+      "id": "selected",
+      "description": "Selected / on."
+    },
+    {
+      "id": "disabled",
+      "description": "Unavailable option or control."
+    },
+    {
+      "id": "focus-visible",
+      "description": "Keyboard focus outline."
+    },
+    {
+      "id": "hovered",
+      "description": "Pointer hover."
+    },
+    {
+      "id": "pressed",
+      "description": "Pointer press."
+    },
+    {
+      "id": "error",
+      "description": "Caller-supplied validation feedback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unselected",
+      "to": "selected",
+      "trigger": "Activate enabled choice",
+      "behavior": "Emit change; caller updates selection."
+    },
+    {
+      "from": "selected",
+      "to": "unselected",
+      "trigger": "Activate again or choose another option",
+      "behavior": "Caller updates selection; radio deselects only when another option is selected."
+    }
+  ],
+  "tokens": [
+    {
+      "id": "--blui-action-primary-hover",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-action-primary-pressed",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-border-disabled",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-choice-height",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-feedback-error-text",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-field-background",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-field-border",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-field-border-error",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-field-border-hover",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-field-helper",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-focus-ring",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-group-gap",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-icon-gap",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-section-gap",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-selection-control",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-selection-disabled",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-selection-mark",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-selection-thumb-off",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-selection-track-off",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-state-easing",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-text-disabled",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-text-primary",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-toggle-duration",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    }
+  ],
+  "behavior": [
+    "Use controlled state; update it in onChange.",
+    "Preserve meaningful labels and disabled options.",
+    "Use stable unique option values; error takes precedence over helper.",
+    "No group-wide disabled prop; disable individual options."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      320,
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 320,
+        "values": {
+          "minimum-row-height": "48px",
+          "mark": "20x20px"
+        }
+      },
+      {
+        "width": 360,
+        "values": {
+          "minimum-row-height": "48px",
+          "mark": "20x20px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "minimum-row-height": "44px",
+          "mark": "20x20px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "minimum-row-height": "44px",
+          "mark": "20x20px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "minimum-row-height": "44px",
+          "mark": "20x20px"
+        }
+      }
+    ],
+    "notes": [
+      "CSS targets only; not fresh browser measurements."
+    ]
+  },
+  "accessibility": {
+    "semantics": "HeroUI RadioGroup and Radio",
+    "requirements": [
+      "Keep visible labels and keyboard access.",
+      "Verify description association and error announcements in browser."
+    ],
+    "keyboard": [
+      "Arrow keys navigate enabled radio options."
+    ],
+    "focus": [
+      "Preserve 2px focus-visible outline and 2px offset."
+    ],
+    "reducedMotion": [
+      "Switch thumb transition disabled under reduced motion."
+    ],
+    "limitations": [
+      "No fresh browser or Axe results."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use controlled state; update it in onChange.",
+      "Preserve meaningful labels and disabled options.",
+      "Use stable unique option values; error takes precedence over helper.",
+      "No group-wide disabled prop; disable individual options."
+    ],
+    "alternatives": [
+      "Choose Checkbox for independent selection, RadioGroup for exclusive selection, Switch for immediate settings."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use controlled state; update it in onChange.",
+      "Preserve meaningful labels and disabled options.",
+      "Use stable unique option values; error takes precedence over helper.",
+      "No group-wide disabled prop; disable individual options."
+    ],
+    "forbiddenCombinations": [
+      "Do not invent props or forward arbitrary HeroUI props."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing an API."
+  },
+  "examples": [
+    {
+      "id": "controlled-choice",
+      "title": "Controlled RadioGroup",
+      "path": "agentic/components/radio-group/examples/Example.tsx",
+      "description": "Caller-owned state example."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "choices.spec.ts",
+        "case": "radio navigation skips disabled options and switch toggles with Space",
+        "coverage": "Radio and switch keyboard behavior"
+      },
+      {
+        "path": "choices.spec.ts",
+        "case": "mobile targets, both themes and reduced motion",
+        "coverage": "Shared target geometry and accessibility"
+      },
+      {
+        "path": "choices.spec.ts",
+        "case": "group errors clear after selection and switch sizes adapt",
+        "coverage": "Group feedback and switch sizes"
+      }
+    ],
+    "evidence": [
+      "Inspected uploaded branch source, CSS and existing test definitions."
+    ],
+    "pending": [
+      "Run typecheck and Playwright; review Figma."
+    ]
+  },
+  "limitations": [
+    "Shared CSS contains demo-specific selectors; verify standalone composition."
+  ],
+  "guide": {
+    "href": "/#component/radio-group",
+    "reference": "agentic/components/radio-group/COMPONENT.md"
+  }
+}

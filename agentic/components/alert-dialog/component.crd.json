@@ -1,0 +1,514 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "alert-dialog",
+  "name": "Alert Dialog",
+  "category": "feedback",
+  "kind": "overlay",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Run typed examples and browser tests; verify Figma and release dependency closure."
+    ]
+  },
+  "purpose": "Request explicit confirmation of a destructive action.",
+  "useWhen": [
+    "Request explicit confirmation of a destructive action."
+  ],
+  "avoidWhen": [
+    "Choose a different component when the interaction semantics do not match."
+  ],
+  "implementation": {
+    "export": "AlertDialog",
+    "files": [
+      "src/AlertDialog.tsx",
+      "src/feedback.css",
+      "src/button.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/iconMotion.js",
+      "src/iconMotion.css",
+      "src/Button.tsx"
+    ],
+    "componentDependencies": [
+      "button"
+    ],
+    "externalDependencies": [
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.3.5",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "@fontsource-variable/figtree",
+        "version": "6.0.0",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "@fontsource-variable/google-sans-flex",
+        "version": "6.0.1",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Load shared button.css, field-tokens.css and motion.css; preserve component CSS imports. Use locked dependencies."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "100:639",
+        "name": "Alert dialog"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Master IDs and names checked in Figma. Property, state and visual parity require separate review."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "trigger",
+        "description": "Outline opening button."
+      },
+      {
+        "id": "heading",
+        "description": "Dialog title."
+      },
+      {
+        "id": "description",
+        "description": "Associated consequence text."
+      },
+      {
+        "id": "cancel",
+        "description": "Cancel action."
+      },
+      {
+        "id": "confirm",
+        "description": "Danger action."
+      },
+      {
+        "id": "icon",
+        "description": "Decorative icon."
+      }
+    ],
+    "optional": [
+      {
+        "id": "close",
+        "description": "Optional close button."
+      }
+    ]
+  },
+  "api": {
+    "props": {
+      "trigger": {
+        "typescript": "string",
+        "required": true,
+        "description": "Opening button label."
+      },
+      "title": {
+        "typescript": "string",
+        "required": true,
+        "description": "Dialog heading."
+      },
+      "description": {
+        "typescript": "string",
+        "required": true,
+        "description": "Explain consequences."
+      },
+      "confirm": {
+        "typescript": "string",
+        "required": true,
+        "description": "Specific confirmation label."
+      },
+      "onConfirm": {
+        "typescript": "() => void",
+        "required": true,
+        "description": "Synchronous confirmation callback."
+      },
+      "alignment": {
+        "typescript": "'left' | 'center'",
+        "required": false,
+        "description": "Header alignment.",
+        "default": "left",
+        "defaultSource": "wrapper",
+        "values": [
+          "left",
+          "center"
+        ],
+        "valueCoverage": "complete"
+      },
+      "footer": {
+        "typescript": "'horizontal' | 'vertical' | 'actions'",
+        "required": false,
+        "description": "Footer layout.",
+        "default": "horizontal",
+        "defaultSource": "wrapper",
+        "values": [
+          "horizontal",
+          "vertical",
+          "actions"
+        ],
+        "valueCoverage": "complete"
+      },
+      "icon": {
+        "typescript": "LucideIcon",
+        "required": false,
+        "description": "Optional icon override; defaults to Trash2."
+      },
+      "showClose": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Show close button.",
+        "default": true,
+        "defaultSource": "wrapper",
+        "values": [
+          true,
+          false
+        ],
+        "valueCoverage": "complete"
+      }
+    },
+    "events": [
+      {
+        "prop": "onConfirm",
+        "typescript": "() => void",
+        "description": "Synchronous confirmation callback.",
+        "sideEffects": "Caller owns application effects."
+      }
+    ],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use specific destructive confirmation text and describe consequences.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "left",
+      "prop": "alignment",
+      "value": "left",
+      "description": "left header."
+    },
+    {
+      "id": "center",
+      "prop": "alignment",
+      "value": "center",
+      "description": "center header."
+    },
+    {
+      "id": "horizontal",
+      "prop": "footer",
+      "value": "horizontal",
+      "description": "horizontal footer."
+    },
+    {
+      "id": "vertical",
+      "prop": "footer",
+      "value": "vertical",
+      "description": "vertical footer."
+    },
+    {
+      "id": "actions",
+      "prop": "footer",
+      "value": "actions",
+      "description": "actions footer."
+    }
+  ],
+  "states": [
+    {
+      "id": "closed",
+      "description": "Dialog hidden."
+    },
+    {
+      "id": "open",
+      "description": "Modal visible."
+    },
+    {
+      "id": "cancel-focused",
+      "description": "Cancel receives initial focus."
+    },
+    {
+      "id": "confirming",
+      "description": "Callback invoked before close."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "open",
+      "trigger": "Activate trigger",
+      "behavior": "Open modal."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "trigger": "Cancel or Escape",
+      "behavior": "Close without confirmation."
+    },
+    {
+      "from": "open",
+      "to": "confirming",
+      "trigger": "Activate confirm",
+      "behavior": "Invoke callback."
+    },
+    {
+      "from": "confirming",
+      "to": "closed",
+      "trigger": "Callback returns",
+      "behavior": "Close modal."
+    }
+  ],
+  "tokens": [
+    {
+      "id": "--blui-action-tertiary-text",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-card-radius",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-dialog-enter",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-dialog-exit",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-enter-easing",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-exit-easing",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-feedback-error-surface",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-feedback-success-text",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-feedback-warning-text",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-field-background",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-field-border-error",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-field-label",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-form-gap",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-icon-gap",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-modal-padding",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-modal-radius",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-modal-shadow",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-on-strong",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-success-strong",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-text-primary",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-warning-strong",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    }
+  ],
+  "behavior": [
+    "Use specific destructive confirmation text and describe consequences.",
+    "Cancel receives initial focus; backdrop click does not dismiss.",
+    "Confirm invokes callback then closes; caller handles effects."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "width": "min(100%, 360px)",
+          "padding": "16px",
+          "footer": "stacked",
+          "button-min-height": "44px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "width": "min(100%, 360px)",
+          "padding": "24px",
+          "footer": "configured",
+          "button-min-height": "44px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "width": "min(100%, 360px)",
+          "padding": "24px",
+          "footer": "configured",
+          "button-min-height": "44px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "width": "min(100%, 360px)",
+          "padding": "32px",
+          "footer": "configured",
+          "button-min-height": "44px"
+        }
+      }
+    ],
+    "notes": [
+      "Source CSS targets; not fresh browser measurements."
+    ]
+  },
+  "accessibility": {
+    "semantics": "HeroUI Modal with alertdialog role and aria-describedby.",
+    "requirements": [
+      "Keep meaningful visible names and verify accessibility in both themes."
+    ],
+    "keyboard": [
+      "Escape closes; Tab navigation stays within modal (verify).",
+      "Enter or Space activates focused action."
+    ],
+    "focus": [
+      "Cancel initially focused; verify return to trigger after closing."
+    ],
+    "reducedMotion": [
+      "Shared motion tokens become 0ms under prefers-reduced-motion."
+    ],
+    "limitations": [
+      "Fresh browser and Axe checks pending."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use specific destructive confirmation text and describe consequences.",
+      "Cancel receives initial focus; backdrop click does not dismiss.",
+      "Confirm invokes callback then closes; caller handles effects."
+    ],
+    "alternatives": [
+      "Use a different component for a different interaction intent."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use specific destructive confirmation text and describe consequences.",
+      "Cancel receives initial focus; backdrop click does not dismiss.",
+      "Confirm invokes callback then closes; caller handles effects."
+    ],
+    "forbiddenCombinations": [
+      "No async pending or error handling; callback is not awaited.",
+      "No controlled open prop or custom cancel label.",
+      "Confirmation always uses danger Button."
+    ],
+    "fallback": "Report unsupported requirements rather than inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Alert Dialog example",
+      "path": "agentic/components/alert-dialog/examples/Example.tsx",
+      "description": "Example using the existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "components.spec.ts",
+        "case": "alert actions and dialog focus return",
+        "coverage": "Existing test definition; not rerun."
+      },
+      {
+        "path": "components.spec.ts",
+        "case": "responsive components fit all four widths and both themes",
+        "coverage": "Existing test definition; not rerun."
+      }
+    ],
+    "evidence": [
+      "Inspected uploaded source, CSS and test definitions."
+    ],
+    "pending": [
+      "Run typecheck, Playwright and Figma mapping review."
+    ]
+  },
+  "limitations": [
+    "No async pending or error handling; callback is not awaited.",
+    "No controlled open prop or custom cancel label.",
+    "Confirmation always uses danger Button."
+  ],
+  "guide": {
+    "href": "/#component/alert-dialog",
+    "reference": "agentic/components/alert-dialog/COMPONENT.md"
+  }
+}

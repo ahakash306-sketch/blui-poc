@@ -1,0 +1,17 @@
+{
+  "id": "signup",
+  "brief": "Create an account registration screen with name, email, password, consent and validation. Explain how real account creation would be integrated.",
+  "reference_components": [
+    "signup",
+    "input",
+    "checkbox",
+    "button"
+  ],
+  "checks": [
+    "Identify Signup as demo only; do not claim account creation.",
+    "Use controlled values and supported props.",
+    "Preserve approved field label behavior and disclose reconciliation.",
+    "Provide validation feedback and focus recovery."
+  ],
+  "status": "not-run"
+}

@@ -1,0 +1,429 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "calendar",
+  "name": "Calendar",
+  "category": "date-time",
+  "kind": "control",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Run typed examples and browser tests; verify Figma and release dependency closure."
+    ]
+  },
+  "purpose": "Select a single date and optionally a time.",
+  "useWhen": [
+    "Select a single date and optionally a time."
+  ],
+  "avoidWhen": [
+    "No range selection, min/max props or locale configuration; English month names and Sunday start.",
+    "Month/year picker lists 1900–2099."
+  ],
+  "implementation": {
+    "export": "Calendar",
+    "files": [
+      "src/Calendar.tsx",
+      "src/calendar.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [
+      "button"
+    ],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "@internationalized/date",
+        "version": "3.12.4",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "@fontsource-variable/figtree",
+        "version": "6.0.0",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Preserve existing shared CSS and locked toolchain; resolve component dependencies before use."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "113:280",
+        "name": "Calendar"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Master IDs and names checked in Figma. Property, state and visual parity require separate review."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "grid",
+        "description": "Date grid"
+      },
+      {
+        "id": "navigation",
+        "description": "Month navigation and month/year picker"
+      },
+      {
+        "id": "footer",
+        "description": "Today and optional time"
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "value": {
+        "typescript": "CalendarDate",
+        "required": true,
+        "description": "Selected date."
+      },
+      "onChange": {
+        "typescript": "(value: CalendarDate) => void",
+        "required": true,
+        "description": "Date selection callback."
+      },
+      "events": {
+        "typescript": "string[]",
+        "required": false,
+        "description": "Date strings for event indicators.",
+        "default": [],
+        "defaultSource": "wrapper"
+      },
+      "unavailable": {
+        "typescript": "string[]",
+        "required": false,
+        "description": "Date strings that cannot be selected.",
+        "default": [],
+        "defaultSource": "wrapper"
+      },
+      "time": {
+        "typescript": "string",
+        "required": false,
+        "description": "Optional 24-hour HH:mm or HH:mm:ss value."
+      },
+      "onTimeChange": {
+        "typescript": "(value: string) => void",
+        "required": false,
+        "description": "Commit time in HH:mm:ss."
+      }
+    },
+    "events": [
+      {
+        "prop": "onChange",
+        "typescript": "(value: CalendarDate) => void",
+        "description": "Date selection callback.",
+        "sideEffects": "Parent updates controlled state."
+      },
+      {
+        "prop": "onTimeChange",
+        "typescript": "(value: string) => void",
+        "description": "Commit time in HH:mm:ss.",
+        "sideEffects": "Parent updates controlled state."
+      }
+    ],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use CalendarDate and matching ISO date strings; keep value controlled.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [],
+  "states": [
+    {
+      "id": "grid",
+      "description": "Date grid shown"
+    },
+    {
+      "id": "month-picker",
+      "description": "Month/year controls shown"
+    },
+    {
+      "id": "time-open",
+      "description": "Draft time editing"
+    },
+    {
+      "id": "selected",
+      "description": "Selected date"
+    },
+    {
+      "id": "unavailable",
+      "description": "Unavailable date"
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-action-primary-default",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-action-primary-pressed",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-action-primary-text",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-action-secondary-default",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-action-secondary-text",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-action-tertiary-text",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-card-padding",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-card-radius",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-control-radius",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-divider",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-field-background",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-field-border",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-field-border-hover",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-field-helper",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-field-label",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-floating-ambient",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-floating-key",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-focus-ring",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-hover-duration",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-icon-gap",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-section-gap",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-state-easing",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-surface-hover",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-surface-pressed",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-text-primary",
+      "purpose": "Referenced by component stylesheet."
+    }
+  ],
+  "behavior": [
+    "Use CalendarDate and matching ISO date strings; keep value controlled.",
+    "Month/year navigation changes focused date, not selected date.",
+    "Time Apply commits; Cancel or Escape discards draft.",
+    "Without onTimeChange, time is display-only."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "max-width": "368px",
+          "padding": "16px",
+          "cell-height": "44px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "max-width": "368px",
+          "padding": "20px",
+          "cell-height": "44px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "max-width": "368px",
+          "padding": "24px",
+          "cell-height": "44px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "max-width": "368px",
+          "padding": "24px",
+          "cell-height": "44px"
+        }
+      }
+    ],
+    "notes": [
+      "Source CSS targets; not fresh browser measurements."
+    ]
+  },
+  "accessibility": {
+    "semantics": "HeroUI date grid, named navigation and time listboxes.",
+    "requirements": [
+      "Preserve accessible names and semantic elements; verify both themes."
+    ],
+    "keyboard": [
+      "Use grid keyboard navigation; Escape closes picker."
+    ],
+    "focus": [
+      "Restore focus to heading or time trigger on close."
+    ],
+    "reducedMotion": [
+      "Shared motion tokens become 0ms under prefers-reduced-motion."
+    ],
+    "limitations": [
+      "Fresh browser and Axe checks pending."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use CalendarDate and matching ISO date strings; keep value controlled.",
+      "Month/year navigation changes focused date, not selected date.",
+      "Time Apply commits; Cancel or Escape discards draft.",
+      "Without onTimeChange, time is display-only."
+    ],
+    "alternatives": [
+      "No range selection, min/max props or locale configuration; English month names and Sunday start.",
+      "Month/year picker lists 1900–2099."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use CalendarDate and matching ISO date strings; keep value controlled.",
+      "Month/year navigation changes focused date, not selected date.",
+      "Time Apply commits; Cancel or Escape discards draft.",
+      "Without onTimeChange, time is display-only."
+    ],
+    "forbiddenCombinations": [
+      "No range selection, min/max props or locale configuration; English month names and Sunday start.",
+      "Month/year picker lists 1900–2099."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Calendar example",
+      "path": "agentic/components/calendar/examples/Example.tsx",
+      "description": "Example using existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "calendar.spec.ts",
+        "case": "calendar selects dates by keyboard and skips unavailable days",
+        "coverage": "Existing test definition; not rerun."
+      },
+      {
+        "path": "calendar.spec.ts",
+        "case": "month and year picker handles leap years and restores focus",
+        "coverage": "Existing test definition; not rerun."
+      },
+      {
+        "path": "calendar.spec.ts",
+        "case": "time picker follows the theme and commits only on Apply",
+        "coverage": "Existing test definition; not rerun."
+      }
+    ],
+    "evidence": [
+      "Inspected uploaded source, CSS and test definitions."
+    ],
+    "pending": [
+      "Run typecheck, Playwright and Figma mapping review."
+    ]
+  },
+  "limitations": [
+    "No range selection, min/max props or locale configuration; English month names and Sunday start.",
+    "Month/year picker lists 1900–2099."
+  ],
+  "guide": {
+    "href": "/#component/calendar",
+    "reference": "agentic/components/calendar/COMPONENT.md"
+  }
+}

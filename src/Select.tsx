@@ -32,8 +32,8 @@ export function Select({ label, options, value, onChange, searchable, compact, d
       <Button className={compact ? 'country-code' : 'blui-select'} isDisabled={disabled}
         aria-label={label + (selected ? ': ' + selected.name + ' ' + (selected.prefix ?? '') : '')}>
         {compact ? selected?.prefix : (
-          <span className="select-value">
-            <span className={selected || open ? 'raised' : ''}>{label}</span>
+          <span className="select-value" data-selected={!!selected} data-open={open}>
+            <span className="select-label" aria-hidden="true">{label}</span>
             {selected && <span>{selected.name} {selected.prefix}</span>}
           </span>
         )}

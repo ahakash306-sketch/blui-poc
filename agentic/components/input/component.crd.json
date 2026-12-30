@@ -1,0 +1,705 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "input",
+  "name": "Text Field",
+  "category": "forms",
+  "kind": "control",
+  "status": "needs-reconciliation",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Field-only reconciliation reproduced locally from the approved handoff; merge into canonical React checkout and verify branch/CI.",
+      "Review Motion v2 parity and the separate website downloads before publication.",
+      "Run the new typed fixtures, browser acceptance tests and Figma mapping review."
+    ]
+  },
+  "implementation": {
+    "export": "TextField",
+    "files": [
+      "src/TextField.tsx",
+      "src/text-field.css",
+      "src/Select.tsx",
+      "src/select.css",
+      "src/button.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/iconMotion.js",
+      "src/iconMotion.css",
+      "src/motion.css"
+    ],
+    "componentDependencies": [
+      "select"
+    ],
+    "externalDependencies": [
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Underlying accessible interaction primitives"
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Shared base styling via button.css"
+      },
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Component runtime and typed React API"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "React DOM consumer runtime"
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Field and action icon components"
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.3.5",
+        "purpose": "CSS import used by the existing Vite/Tailwind setup"
+      },
+      {
+        "name": "@fontsource-variable/figtree",
+        "version": "6.0.0",
+        "purpose": "Control font imported by button.css"
+      },
+      {
+        "name": "@fontsource-variable/google-sans-flex",
+        "version": "6.0.1",
+        "purpose": "Shared typography import in button.css"
+      },
+      {
+        "name": "libphonenumber-js",
+        "version": "1.13.19",
+        "purpose": "Country codes and calling-code metadata"
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Use the existing locked Vite/React/TypeScript setup. Load button.css for shared foundations, field-tokens.css for field colors, and iconMotion.js for shared motion CSS; keep component CSS imports intact.",
+      "Apply existing light/dark root convention. Keep source bundle dependency closure complete; no direct repository access required in the eventual public release."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "42:1158",
+        "name": "Text Field"
+      },
+      {
+        "nodeId": "51:447",
+        "name": "Phone with country code"
+      },
+      {
+        "nodeId": "51:547",
+        "name": "Text Area"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Master IDs and names checked in Figma. Property, state and visual parity require separate review."
+    ]
+  },
+  "tokens": [
+    {
+      "id": "--blui-control-radius",
+      "purpose": "Control radius — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-feedback-error-text",
+      "purpose": "Feedback error text — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-feedback-success-text",
+      "purpose": "Feedback success text — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-feedback-warning-text",
+      "purpose": "Feedback warning text — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-background",
+      "purpose": "Field background — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-background-disabled",
+      "purpose": "Field background disabled — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-background-hover",
+      "purpose": "Field background hover — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-background-readonly",
+      "purpose": "Field background readonly — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-border",
+      "purpose": "Field border — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-border-disabled",
+      "purpose": "Field border disabled — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-border-error",
+      "purpose": "Field border error — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-border-focus",
+      "purpose": "Field border focus — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-border-hover",
+      "purpose": "Field border hover — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-helper",
+      "purpose": "Field helper — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-label",
+      "purpose": "Field label — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-text",
+      "purpose": "Field text — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-text-disabled",
+      "purpose": "Field text disabled — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-focus-ring",
+      "purpose": "Focus ring — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-form-gap",
+      "purpose": "Form gap — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-icon-gap",
+      "purpose": "Icon gap — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-section-gap",
+      "purpose": "Section gap — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-state-easing",
+      "purpose": "State easing — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-toggle-duration",
+      "purpose": "Toggle duration — existing shared CSS reference."
+    }
+  ],
+  "responsive": {
+    "referenceWidths": [
+      320,
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 320,
+        "values": {
+          "minimum-control-height": "56px at 16px root",
+          "radius": "12px"
+        }
+      },
+      {
+        "width": 360,
+        "values": {
+          "minimum-control-height": "56px at 16px root",
+          "radius": "12px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "minimum-control-height": "56px at 16px root",
+          "radius": "10px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "minimum-control-height": "56px at 16px root",
+          "radius": "8px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "minimum-control-height": "56px at 16px root",
+          "radius": "8px"
+        }
+      }
+    ],
+    "notes": [
+      "CSS reference targets, not fresh measurements. Preserve reflow at narrow widths and long visible text; verify at browser zoom and both themes."
+    ]
+  },
+  "guide": {
+    "href": "/#component/input",
+    "reference": "agentic/components/input/COMPONENT.md"
+  },
+  "examples": [
+    {
+      "id": "controlled-field",
+      "title": "Controlled Text Field usage",
+      "path": "agentic/components/input/examples/TextFieldExamples.tsx",
+      "description": "Uses the documented public props and caller-owned React state; imports the shared foundation CSS."
+    }
+  ],
+  "purpose": "Collect an editable string with BLUI field-specific label behavior and optional contextual feedback.",
+  "useWhen": [
+    "Collect short text, email, password, search, telephone, URL or digit-only quantity.",
+    "Use rows for multi-line text. Use a country prefix when collecting a national phone number."
+  ],
+  "avoidWhen": [
+    "Use Select for a predefined single choice, not arbitrary text input.",
+    "Do not use number for money, decimal or signed input; the current filter accepts only ASCII digits.",
+    "Do not use as a full validation, secure password-storage or phone-verification solution."
+  ],
+  "anatomy": {
+    "required": [
+      {
+        "id": "control",
+        "description": "HeroUI TextField container plus field-control shell."
+      },
+      {
+        "id": "label",
+        "description": "Real associated Label; visual treatment changes without losing semantic name."
+      },
+      {
+        "id": "entry",
+        "description": "HeroUI Input or TextArea; controlled value."
+      }
+    ],
+    "optional": [
+      {
+        "id": "leading-icon",
+        "description": "Decorative Lucide icon."
+      },
+      {
+        "id": "country-prefix",
+        "description": "Compact Select embedded in tel with country."
+      },
+      {
+        "id": "trailing-action",
+        "description": "Password show/hide or clear search."
+      },
+      {
+        "id": "feedback",
+        "description": "One feedback message with icon and semantic association."
+      },
+      {
+        "id": "checklist",
+        "description": "Caller-provided rule result list and count."
+      }
+    ]
+  },
+  "api": {
+    "props": {
+      "label": {
+        "typescript": "string",
+        "required": true,
+        "description": "Meaningful field identity. The semantic label is retained even when visually hidden."
+      },
+      "type": {
+        "typescript": "'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number'",
+        "required": false,
+        "description": "Native input intent except number uses a text input with numeric inputMode/pattern; rows renders a textarea.",
+        "values": [
+          "text",
+          "email",
+          "password",
+          "search",
+          "tel",
+          "url",
+          "number"
+        ],
+        "valueCoverage": "complete",
+        "default": "text",
+        "defaultSource": "wrapper"
+      },
+      "value": {
+        "typescript": "string",
+        "required": true,
+        "description": "Caller-controlled string. Empty string means no value.",
+        "controlled": true
+      },
+      "onChange": {
+        "typescript": "(value: string) => void",
+        "required": true,
+        "description": "Receives accepted value edits; caller must update value."
+      },
+      "onBlur": {
+        "typescript": "() => void",
+        "required": false,
+        "description": "Optional field blur callback; app may use it for touched/validation state."
+      },
+      "icon": {
+        "typescript": "LucideIcon",
+        "required": false,
+        "description": "Optional decorative leading icon."
+      },
+      "feedback": {
+        "typescript": "{ kind: 'helper' | 'error' | 'warning' | 'success' | 'loading'; message: string }",
+        "required": false,
+        "description": "Caller supplies explicit feedback text and kind. Error sets isInvalid and renders FieldError; other kinds render Description/status. Loading does not block editing."
+      },
+      "rules": {
+        "typescript": "{ label: string; passes: (value: string) => boolean }[]",
+        "required": false,
+        "description": "Optional caller-provided checklist of synchronous predicates; each receives the current string.",
+        "default": [],
+        "defaultSource": "wrapper"
+      },
+      "disabled": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Disables the field and nested actions."
+      },
+      "readOnly": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Prevents editing, but may permit focusing or revealing password; clear search and country editing are unavailable."
+      },
+      "autoComplete": {
+        "typescript": "string",
+        "required": false,
+        "description": "Forwarded autocomplete hint."
+      },
+      "name": {
+        "typescript": "string",
+        "required": false,
+        "description": "Forwarded form field name."
+      },
+      "rows": {
+        "typescript": "number",
+        "required": false,
+        "description": "Truthy rows renders TextArea instead of single-line Input. Use positive integers and text intent."
+      },
+      "country": {
+        "typescript": "CountryCode",
+        "required": false,
+        "description": "Country selection for tel only; prefix comes from libphonenumber-js."
+      },
+      "onCountryChange": {
+        "typescript": "(country: CountryCode) => void",
+        "required": false,
+        "description": "Callback from compact country selector; without it the prefix selector is disabled."
+      }
+    },
+    "events": [
+      {
+        "prop": "onChange",
+        "typescript": "(value: string) => void",
+        "description": "Called for accepted edits, including clear-search.",
+        "sideEffects": "Caller owns value and business state."
+      },
+      {
+        "prop": "onBlur",
+        "typescript": "() => void",
+        "description": "Forwarded to HeroField.",
+        "sideEffects": "Caller owns touched/validation."
+      },
+      {
+        "prop": "onCountryChange",
+        "typescript": "(country: CountryCode) => void",
+        "description": "Called on choosing a country.",
+        "sideEffects": "Caller owns country state; local phone string is preserved."
+      }
+    ],
+    "constraints": [
+      {
+        "id": "controlled-string",
+        "description": "Always supply value as string and onChange; update state synchronously for normal typing.",
+        "enforcement": "usage-rule"
+      },
+      {
+        "id": "whole-digits-only",
+        "description": "Number rejects any nonempty mixed/non-digit input as a whole, including decimal paste.",
+        "enforcement": "runtime"
+      },
+      {
+        "id": "country-is-tel-only",
+        "description": "Use country and onCountryChange with type=tel; without callback compact chooser is disabled.",
+        "enforcement": "usage-rule"
+      },
+      {
+        "id": "textarea-is-text",
+        "description": "Use rows as a positive integer with plain text; no password, number or search actions in multiline compositions.",
+        "enforcement": "usage-rule"
+      },
+      {
+        "id": "real-label",
+        "description": "Never use an empty label or replace the accessible identity with feedback.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "text",
+      "prop": "type",
+      "value": "text",
+      "description": "General string."
+    },
+    {
+      "id": "email",
+      "prop": "type",
+      "value": "email",
+      "description": "Email entry; app supplies validation feedback."
+    },
+    {
+      "id": "password",
+      "prop": "type",
+      "value": "password",
+      "description": "Masked entry, show/hide action and optional checklist."
+    },
+    {
+      "id": "search",
+      "prop": "type",
+      "value": "search",
+      "description": "Search input with clear action when filled."
+    },
+    {
+      "id": "tel",
+      "prop": "type",
+      "value": "tel",
+      "description": "Phone input with optional country-code prefix."
+    },
+    {
+      "id": "url",
+      "prop": "type",
+      "value": "url",
+      "description": "URL intent; app owns format validation."
+    },
+    {
+      "id": "number",
+      "prop": "type",
+      "value": "number",
+      "description": "Digit-only quantity; text input with numeric keyboard hint."
+    }
+  ],
+  "states": [
+    {
+      "id": "empty-idle",
+      "description": "Full-size inline label; no value."
+    },
+    {
+      "id": "empty-focused",
+      "description": "Small top-left label when intentionally focused; no value."
+    },
+    {
+      "id": "editing-filled",
+      "description": "Value is displayed; visual label hidden after accepted nonempty edit."
+    },
+    {
+      "id": "filled-idle",
+      "description": "Filled/blurred or initial populated value; visual label hidden."
+    },
+    {
+      "id": "filled-refocused",
+      "description": "Small top-left label and existing value on intentional refocus/click until edit or blur."
+    },
+    {
+      "id": "readonly",
+      "description": "Read-only field; existing value and resting-label rule, no edit."
+    },
+    {
+      "id": "disabled",
+      "description": "Unavailable; no intentional label activation."
+    },
+    {
+      "id": "feedback-error",
+      "description": "Invalid styling and error association; independent of label."
+    },
+    {
+      "id": "feedback-helper",
+      "description": "Contextual help below field."
+    },
+    {
+      "id": "feedback-warning",
+      "description": "Warning status below field."
+    },
+    {
+      "id": "feedback-success",
+      "description": "Success status below field."
+    },
+    {
+      "id": "feedback-loading",
+      "description": "Loading status below field; not a disabled state."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty-idle",
+      "to": "empty-focused",
+      "trigger": "Focus or deliberate click",
+      "behavior": "Expose small muted label."
+    },
+    {
+      "from": "empty-focused",
+      "to": "editing-filled",
+      "trigger": "Accepted nonempty typing or paste",
+      "behavior": "Hide visual label and render value."
+    },
+    {
+      "from": "editing-filled",
+      "to": "filled-idle",
+      "trigger": "Blur",
+      "behavior": "Retain value and hidden label."
+    },
+    {
+      "from": "filled-idle",
+      "to": "filled-refocused",
+      "trigger": "Focus or deliberate click/tap",
+      "behavior": "Reveal small label above value."
+    },
+    {
+      "from": "editing-filled",
+      "to": "filled-refocused",
+      "trigger": "Intentional click while already focused",
+      "behavior": "Reveal the label again."
+    },
+    {
+      "from": "filled-refocused",
+      "to": "editing-filled",
+      "trigger": "Accepted nonempty edit",
+      "behavior": "Hide label again."
+    },
+    {
+      "from": "editing-filled",
+      "to": "empty-focused",
+      "trigger": "Clear while focused",
+      "behavior": "Restore small label."
+    },
+    {
+      "from": "empty-focused",
+      "to": "empty-idle",
+      "trigger": "Blur",
+      "behavior": "Restore inline label."
+    },
+    {
+      "from": "filled-refocused",
+      "to": "filled-idle",
+      "trigger": "Blur",
+      "behavior": "Hide visual label."
+    }
+  ],
+  "behavior": [
+    "Label presentation is not the semantic name. Use real associated Label with visual opacity zero and pointer-events none when hidden. Never use aria-hidden on the TextField label.",
+    "TextArea is selected through rows; it is not a distinct React export. Country prefix uses Select compact searchable, retains national digits on changed prefix.",
+    "Phone filters characters, strips pasted matching prefix and limits combined digits to 15; not a validity or verification guarantee. Number rejects mixed edits as a unit.",
+    "Password reveal and clear-search buttons are explicit button actions with accessible names. Caller-provided rules display checklist and count.",
+    "For externally supplied values/autofill the intended resting presentation is value only; explicitly verify live controlled updates while focused. Feedback is caller-controlled; no implicit validation beyond input filtering and native intent."
+  ],
+  "accessibility": {
+    "semantics": "HeroUI TextField with Label associated to Input or TextArea; error via FieldError and helper/status via Description.",
+    "requirements": [
+      "Always retain meaningful real label and feedback associations.",
+      "If identity is required while filled in a dense form, provide persistent nearby visible context; hidden visual label is not a WCAG certification.",
+      "Show focus indication and feedback in both themes; test keyboard, touch, zoom and screen reader."
+    ],
+    "keyboard": [
+      "Tab into field, edit, Tab away; deliberate keyboard refocus reveals label.",
+      "Password/clear actions are keyboard-operable; compact country chooser follows Select."
+    ],
+    "focus": [
+      "Preserve field-control focus-within outline; clear search restores input focus.",
+      "Ensure no text/label overlap or layout shift when refocusing."
+    ],
+    "reducedMotion": [
+      "Use existing toggle-duration/state-easing; disable label transitions when reduced motion requested."
+    ],
+    "limitations": [
+      "Fresh runtime label behavior, actual geometry, external value/autofill behavior and WCAG review are pending."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use shared Select for telephone prefix; include select dependency files.",
+      "Use a layout container that permits min-width: 0; optional icon and country prefix reduce value space.",
+      "Use explicit app validation and submit handling; use supplied feedback below the field."
+    ],
+    "alternatives": [
+      "Select: a fixed single choice.",
+      "Native semantic input if supported BLUI types cannot meet the requirement; report the gap."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Prefer this wrapper for supported string field types; use exact documented props.",
+      "Use approved label lifecycle, not generic HeroUI floating label.",
+      "Use feedback kind plus meaningful message; do not invent validation."
+    ],
+    "forbiddenCombinations": [
+      "Unsupported props placeholder, size, variant, isDisabled, isInvalid, required, defaultValue, onValueChange, children.",
+      "Rows combined with password/search/number/tel behavior; unsupported decimals or signed numbers.",
+      "Visually hidden label replaced by aria-hidden or display:none."
+    ],
+    "fallback": "If a required input or accessibility pattern cannot be served, choose an appropriate semantic control, report the gap, and seek review before altering BLUI behavior."
+  },
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "text-field.spec.ts",
+        "case": "quantity rejects non-digits and preserves the previous value on invalid paste",
+        "coverage": "Filtering and paste preservation."
+      },
+      {
+        "path": "text-field.spec.ts",
+        "case": "phone accepts international formatting and website validates on blur",
+        "coverage": "Country selection, formatting, callback and external validation."
+      },
+      {
+        "path": "text-field.spec.ts",
+        "case": "multiline message retains line breaks and hides the label until refocused",
+        "coverage": "Textarea and reconciled label lifecycle."
+      },
+      {
+        "path": "text-field.spec.ts",
+        "case": "floating label, validation and field feedback",
+        "coverage": "Approved focus/edit/blur/refocus behavior, name and error association."
+      },
+      {
+        "path": "text-field.spec.ts",
+        "case": "password checklist and accessible actions",
+        "coverage": "Password rules and visibility, clear search focus."
+      },
+      {
+        "path": "text-field.spec.ts",
+        "case": "responsive field geometry and accessibility in both themes",
+        "coverage": "Reference geometry, no overflow, Axe checks."
+      }
+    ],
+    "evidence": [
+      "Remote source had prior always-floating filled-state label; field-only patch reproduced from earlier approved handoff on byte-matched files.",
+      "Existing test names and modified assertions checked statically; runtime assertions not executed."
+    ],
+    "pending": [
+      "Review and compile typed fixture with locked packages.",
+      "Execute renewed browser tests for keyboard, touch, prefill/autofill, long content, disabled/read-only, themes and reduced motion; verify Figma mapping.",
+      "Check controlled external value while focused, feedback/focus contrast and label-value geometry."
+    ]
+  },
+  "limitations": [
+    "Current remote source and website bundles still need reconciliation; this CRD describes the staged reconciled candidate, not the deployed behavior.",
+    "No dedicated required, pattern, min/max, placeholder, size or variant prop. Number is a string-only integer-digit entry; no built-in business validation.",
+    "Rules are synchronous; no password-security guarantee. Verify autofill and read-only/password interactions.",
+    "Motion v2 is generated from the Figma semantic recipes."
+  ]
+}

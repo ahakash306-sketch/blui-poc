@@ -1,0 +1,15 @@
+{
+  "id": "destructive",
+  "brief": "Create a confirmation for deleting a draft, with cancellation and explicit consequence text.",
+  "reference_components": [
+    "alert-dialog",
+    "button"
+  ],
+  "checks": [
+    "Use AlertDialog with explicit destructive consequence.",
+    "Use cancel-first focus and keyboard dismissal.",
+    "Do not claim async pending support.",
+    "Cancel must not delete; confirm invokes caller-owned action."
+  ],
+  "status": "not-run"
+}

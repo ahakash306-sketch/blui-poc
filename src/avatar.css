@@ -25,4 +25,4 @@
 }
 .blui-avatar[data-size="2xl"] .avatar__fallback { font-weight: 700; }
 .blui-avatar svg { width: 50%; height: 50%; }
-.blui-avatar img { object-fit: cover; transition: opacity var(--blui-toggle-duration) var(--blui-enter-easing); }
+.blui-avatar img { object-fit: cover; transition: opacity var(--blui-toggle-duration) var(--blui-toggle-easing); }

@@ -1,0 +1,454 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "alert",
+  "name": "Alert",
+  "category": "feedback",
+  "kind": "feedback",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Run typed examples and browser tests; verify Figma and release dependency closure."
+    ]
+  },
+  "purpose": "Communicate inline status or feedback.",
+  "useWhen": [
+    "Communicate inline status or feedback."
+  ],
+  "avoidWhen": [
+    "Choose a different component when the interaction semantics do not match."
+  ],
+  "implementation": {
+    "export": "Alert",
+    "files": [
+      "src/Alert.tsx",
+      "src/feedback.css",
+      "src/button.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/iconMotion.js",
+      "src/iconMotion.css",
+      "src/Button.tsx"
+    ],
+    "componentDependencies": [
+      "button"
+    ],
+    "externalDependencies": [
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.3.5",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "@fontsource-variable/figtree",
+        "version": "6.0.0",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      },
+      {
+        "name": "@fontsource-variable/google-sans-flex",
+        "version": "6.0.1",
+        "purpose": "Shared React, HeroUI, icon or styling dependency in the existing toolchain."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Load shared button.css, field-tokens.css and motion.css; preserve component CSS imports. Use locked dependencies."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "99:105",
+        "name": "Alert"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Master IDs and names checked in Figma. Property, state and visual parity require separate review."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "indicator",
+        "description": "Decorative tone icon."
+      },
+      {
+        "id": "title",
+        "description": "Status title."
+      }
+    ],
+    "optional": [
+      {
+        "id": "description",
+        "description": "Detail."
+      },
+      {
+        "id": "action",
+        "description": "Action button."
+      },
+      {
+        "id": "dismiss",
+        "description": "Dismiss button."
+      }
+    ]
+  },
+  "api": {
+    "props": {
+      "tone": {
+        "typescript": "Tone",
+        "required": false,
+        "description": "Visual feedback tone.",
+        "default": "default",
+        "defaultSource": "wrapper",
+        "values": [
+          "default",
+          "info",
+          "success",
+          "warning",
+          "error"
+        ],
+        "valueCoverage": "complete"
+      },
+      "title": {
+        "typescript": "string",
+        "required": true,
+        "description": "Visible status title."
+      },
+      "description": {
+        "typescript": "string",
+        "required": false,
+        "description": "Supporting detail."
+      },
+      "action": {
+        "typescript": "{ label: string; onPress: () => void }",
+        "required": false,
+        "description": "Optional action."
+      },
+      "onDismiss": {
+        "typescript": "() => void",
+        "required": false,
+        "description": "Caller removes alert."
+      },
+      "urgent": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Use alert rather than status role."
+      }
+    },
+    "events": [
+      {
+        "prop": "onDismiss",
+        "typescript": "() => void",
+        "description": "Caller removes alert.",
+        "sideEffects": "Caller owns application effects."
+      }
+    ],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use urgent only for immediate announcements; tone does not set urgency.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "default",
+      "prop": "tone",
+      "value": "default",
+      "description": "default tone."
+    },
+    {
+      "id": "info",
+      "prop": "tone",
+      "value": "info",
+      "description": "info tone."
+    },
+    {
+      "id": "success",
+      "prop": "tone",
+      "value": "success",
+      "description": "success tone."
+    },
+    {
+      "id": "warning",
+      "prop": "tone",
+      "value": "warning",
+      "description": "warning tone."
+    },
+    {
+      "id": "error",
+      "prop": "tone",
+      "value": "error",
+      "description": "error tone."
+    }
+  ],
+  "states": [
+    {
+      "id": "visible",
+      "description": "Inline message."
+    },
+    {
+      "id": "action-available",
+      "description": "Action rendered."
+    },
+    {
+      "id": "dismissible",
+      "description": "Dismiss button rendered."
+    },
+    {
+      "id": "dismissed",
+      "description": "Caller removes component."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "dismissible",
+      "to": "dismissed",
+      "trigger": "Dismiss callback",
+      "behavior": "Caller removes alert."
+    }
+  ],
+  "tokens": [
+    {
+      "id": "--blui-action-tertiary-text",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-card-radius",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-dialog-enter",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-dialog-exit",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-enter-easing",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-exit-easing",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-feedback-error-surface",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-feedback-success-text",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-feedback-warning-text",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-field-background",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-field-border-error",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-field-label",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-form-gap",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-icon-gap",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-modal-padding",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-modal-radius",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-modal-shadow",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-on-strong",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-success-strong",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-text-primary",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    },
+    {
+      "id": "--blui-warning-strong",
+      "purpose": "Reference in feedback.css (shared stylesheet where applicable)."
+    }
+  ],
+  "behavior": [
+    "Use urgent only for immediate announcements; tone does not set urgency.",
+    "Caller handles dismissal and action effects.",
+    "Action uses outline for default, danger for error, primary otherwise."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "padding": "12px 16px",
+          "radius": "16px",
+          "action-max-width": "45%"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "padding": "12px 16px",
+          "radius": "16px",
+          "action-max-width": "45%"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "padding": "12px 16px",
+          "radius": "12px",
+          "action-max-width": "45%"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "padding": "12px 16px",
+          "radius": "12px",
+          "action-max-width": "45%"
+        }
+      }
+    ],
+    "notes": [
+      "Source CSS targets; not fresh browser measurements."
+    ]
+  },
+  "accessibility": {
+    "semantics": "HeroUI Alert with explicit status or alert role.",
+    "requirements": [
+      "Keep meaningful visible names and verify accessibility in both themes."
+    ],
+    "keyboard": [
+      "Tab to actions; Enter or Space activates."
+    ],
+    "focus": [
+      "Preserve Button focus styling; caller manages focus after removal."
+    ],
+    "reducedMotion": [
+      "Shared motion tokens become 0ms under prefers-reduced-motion."
+    ],
+    "limitations": [
+      "Fresh browser and Axe checks pending."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use urgent only for immediate announcements; tone does not set urgency.",
+      "Caller handles dismissal and action effects.",
+      "Action uses outline for default, danger for error, primary otherwise."
+    ],
+    "alternatives": [
+      "Use a different component for a different interaction intent."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use urgent only for immediate announcements; tone does not set urgency.",
+      "Caller handles dismissal and action effects.",
+      "Action uses outline for default, danger for error, primary otherwise."
+    ],
+    "forbiddenCombinations": [
+      "No internal dismissal state or timeout.",
+      "No loading or disabled action prop."
+    ],
+    "fallback": "Report unsupported requirements rather than inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Alert example",
+      "path": "agentic/components/alert/examples/Example.tsx",
+      "description": "Example using the existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "components.spec.ts",
+        "case": "alert actions and dialog focus return",
+        "coverage": "Existing test definition; not rerun."
+      },
+      {
+        "path": "components.spec.ts",
+        "case": "responsive components fit all four widths and both themes",
+        "coverage": "Existing test definition; not rerun."
+      }
+    ],
+    "evidence": [
+      "Inspected uploaded source, CSS and test definitions."
+    ],
+    "pending": [
+      "Run typecheck, Playwright and Figma mapping review."
+    ]
+  },
+  "limitations": [
+    "No internal dismissal state or timeout.",
+    "No loading or disabled action prop."
+  ],
+  "guide": {
+    "href": "/#component/alert",
+    "reference": "agentic/components/alert/COMPONENT.md"
+  }
+}

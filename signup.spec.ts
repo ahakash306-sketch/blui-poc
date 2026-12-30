@@ -48,7 +48,7 @@ test('form and shared controls follow blui responsive foundations', async ({ pag
     await expect(page.locator('.blui-select')).toHaveCSS('border-radius', radius + 'px')
     await expect(page.locator('.choice').first()).toHaveCSS('min-height', choice + 'px')
     await expect(page.locator('.blui-select svg')).toHaveCSS('stroke-width', '1.5px')
-    await expect(page.locator('.track .thumb')).toHaveCSS('transition-duration', '0.16s')
+    await expect(page.locator('.track .thumb')).toHaveCSS('transition-duration', '0.167s')
   }
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(page.locator('.track .thumb')).toHaveCSS('transition-duration', '0s')

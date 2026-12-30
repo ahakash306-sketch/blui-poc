@@ -1,0 +1,467 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "switch",
+  "name": "Switch",
+  "category": "forms",
+  "kind": "control",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Run typed examples and browser tests; verify Figma and release dependency closure."
+    ]
+  },
+  "purpose": "Toggle an immediate binary setting.",
+  "useWhen": [
+    "Toggle an immediate binary setting."
+  ],
+  "avoidWhen": [
+    "Use another choice control when selection semantics differ."
+  ],
+  "implementation": {
+    "export": "Switch",
+    "files": [
+      "src/Choices.tsx",
+      "src/choices.css",
+      "src/button.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/iconMotion.js",
+      "src/iconMotion.css",
+      "src/motion.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Underlying action primitive, focus and disabled/pending interaction"
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Base styling imported by button.css"
+      },
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Component runtime and typed React API"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "React DOM consumer runtime"
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Typed icon and pending LoaderCircle"
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.3.5",
+        "purpose": "CSS import used by the existing Vite/Tailwind setup"
+      },
+      {
+        "name": "@fontsource-variable/figtree",
+        "version": "6.0.0",
+        "purpose": "Control font imported by button.css"
+      },
+      {
+        "name": "@fontsource-variable/google-sans-flex",
+        "version": "6.0.1",
+        "purpose": "Shared typography import in button.css"
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Load shared button.css, field-tokens.css and iconMotion.js; retain choices.css import. Use existing locked toolchain."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "66:45",
+        "name": "Switch"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Master IDs and names checked in Figma. Property, state and visual parity require separate review."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "label",
+        "description": "Visible meaningful label."
+      },
+      {
+        "id": "control",
+        "description": "Choice mark or track; group contains individual options."
+      }
+    ],
+    "optional": [
+      {
+        "id": "description",
+        "description": "Supporting copy or group feedback."
+      }
+    ]
+  },
+  "api": {
+    "props": {
+      "label": {
+        "typescript": "string",
+        "required": true,
+        "description": "Meaningful visible label."
+      },
+      "checked": {
+        "typescript": "boolean",
+        "required": true,
+        "description": "Caller-controlled selection.",
+        "controlled": true
+      },
+      "onChange": {
+        "typescript": "(checked: boolean) => void",
+        "required": true,
+        "description": "Update caller-owned selection."
+      },
+      "disabled": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Disable interaction."
+      },
+      "description": {
+        "typescript": "string",
+        "required": false,
+        "description": "Optional visible supporting text."
+      },
+      "error": {
+        "typescript": "string",
+        "required": false,
+        "description": "Accepted by shared ToggleProps but ignored by Switch."
+      },
+      "size": {
+        "typescript": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "description": "Track size.",
+        "values": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "valueCoverage": "complete",
+        "default": "md",
+        "defaultSource": "wrapper"
+      }
+    },
+    "events": [
+      {
+        "prop": "onChange",
+        "typescript": "(checked: boolean) => void",
+        "description": "Selection changes.",
+        "sideEffects": "Caller updates controlled state."
+      }
+    ],
+    "constraints": [
+      {
+        "id": "controlled-selection",
+        "description": "Keep selection state in caller.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "sm",
+      "prop": "size",
+      "value": "sm",
+      "description": "sm track size."
+    },
+    {
+      "id": "md",
+      "prop": "size",
+      "value": "md",
+      "description": "md track size."
+    },
+    {
+      "id": "lg",
+      "prop": "size",
+      "value": "lg",
+      "description": "lg track size."
+    }
+  ],
+  "states": [
+    {
+      "id": "unselected",
+      "description": "No selection / off."
+    },
+    {
+      "id": "selected",
+      "description": "Selected / on."
+    },
+    {
+      "id": "disabled",
+      "description": "Unavailable option or control."
+    },
+    {
+      "id": "focus-visible",
+      "description": "Keyboard focus outline."
+    },
+    {
+      "id": "hovered",
+      "description": "Pointer hover."
+    },
+    {
+      "id": "pressed",
+      "description": "Pointer press."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unselected",
+      "to": "selected",
+      "trigger": "Activate enabled choice",
+      "behavior": "Emit change; caller updates selection."
+    },
+    {
+      "from": "selected",
+      "to": "unselected",
+      "trigger": "Activate again or choose another option",
+      "behavior": "Caller updates selection."
+    }
+  ],
+  "tokens": [
+    {
+      "id": "--blui-action-primary-hover",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-action-primary-pressed",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-border-disabled",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-choice-height",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-feedback-error-text",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-field-background",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-field-border",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-field-border-error",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-field-border-hover",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-field-helper",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-focus-ring",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-group-gap",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-icon-gap",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-section-gap",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-selection-control",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-selection-disabled",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-selection-mark",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-selection-thumb-off",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-selection-track-off",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-state-easing",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-text-disabled",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-text-primary",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    },
+    {
+      "id": "--blui-toggle-duration",
+      "purpose": "Shared Choices CSS reference; not necessarily specific to this export."
+    }
+  ],
+  "behavior": [
+    "Use controlled state; update it in onChange.",
+    "Preserve meaningful labels and disabled options.",
+    "Switch accepts error in shared type but does not render or use it; never rely on it. Use for immediate settings."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      320,
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 320,
+        "values": {
+          "minimum-row-height": "48px",
+          "track-sizes-width-x-height": "30x20 / 36x24 / 44x28 px"
+        }
+      },
+      {
+        "width": 360,
+        "values": {
+          "minimum-row-height": "48px",
+          "track-sizes-width-x-height": "30x20 / 36x24 / 44x28 px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "minimum-row-height": "44px",
+          "track-sizes-width-x-height": "28x18 / 32x22 / 40x26 px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "minimum-row-height": "44px",
+          "track-sizes-width-x-height": "28x18 / 32x22 / 40x26 px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "minimum-row-height": "44px",
+          "track-sizes-width-x-height": "28x18 / 32x22 / 40x26 px"
+        }
+      }
+    ],
+    "notes": [
+      "CSS targets only; not fresh browser measurements."
+    ]
+  },
+  "accessibility": {
+    "semantics": "HeroUI Switch",
+    "requirements": [
+      "Keep visible labels and keyboard access.",
+      "Verify description association and error announcements in browser."
+    ],
+    "keyboard": [
+      "Space toggles enabled control; Tab navigates."
+    ],
+    "focus": [
+      "Preserve 2px focus-visible outline and 2px offset."
+    ],
+    "reducedMotion": [
+      "Switch thumb transition disabled under reduced motion."
+    ],
+    "limitations": [
+      "No fresh browser or Axe results."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use controlled state; update it in onChange.",
+      "Preserve meaningful labels and disabled options.",
+      "Switch accepts error in shared type but does not render or use it; never rely on it. Use for immediate settings."
+    ],
+    "alternatives": [
+      "Choose Checkbox for independent selection, RadioGroup for exclusive selection, Switch for immediate settings."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use controlled state; update it in onChange.",
+      "Preserve meaningful labels and disabled options.",
+      "Switch accepts error in shared type but does not render or use it; never rely on it. Use for immediate settings."
+    ],
+    "forbiddenCombinations": [
+      "Do not invent props or forward arbitrary HeroUI props.",
+      "Do not use error for Switch validation."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing an API."
+  },
+  "examples": [
+    {
+      "id": "controlled-choice",
+      "title": "Controlled Switch",
+      "path": "agentic/components/switch/examples/Example.tsx",
+      "description": "Caller-owned state example."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "choices.spec.ts",
+        "case": "radio navigation skips disabled options and switch toggles with Space",
+        "coverage": "Radio and switch keyboard behavior"
+      },
+      {
+        "path": "choices.spec.ts",
+        "case": "mobile targets, both themes and reduced motion",
+        "coverage": "Shared target geometry and accessibility"
+      },
+      {
+        "path": "choices.spec.ts",
+        "case": "group errors clear after selection and switch sizes adapt",
+        "coverage": "Group feedback and switch sizes"
+      }
+    ],
+    "evidence": [
+      "Inspected uploaded branch source, CSS and existing test definitions."
+    ],
+    "pending": [
+      "Run typecheck and Playwright; review Figma."
+    ]
+  },
+  "limitations": [
+    "Shared CSS contains demo-specific selectors; verify standalone composition.",
+    "Switch error is typed but ignored."
+  ],
+  "guide": {
+    "href": "/#component/switch",
+    "reference": "agentic/components/switch/COMPONENT.md"
+  }
+}

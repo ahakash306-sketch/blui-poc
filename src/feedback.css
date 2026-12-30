@@ -65,7 +65,7 @@
   .blui-dialog .modal__footer { flex-direction: column-reverse; }
   .blui-dialog .modal__footer button { width: 100%; }
 }
-.blui-dialog-container[data-entering] { animation: dialog-in var(--blui-dialog-enter) var(--blui-enter-easing); }
-.blui-dialog-container[data-exiting] { animation: dialog-in var(--blui-dialog-exit) var(--blui-exit-easing) reverse; }
+.blui-dialog-container[data-entering] { animation: dialog-in var(--blui-dialog-enter) var(--blui-dialog-enter-easing); }
+.blui-dialog-container[data-exiting] { animation: dialog-in var(--blui-dialog-exit) var(--blui-dialog-exit-easing) reverse; }
 @keyframes dialog-in { from { transform: translateY(8px); opacity: 0; } }
 .blui-dialog svg { stroke-width: 1.5; }

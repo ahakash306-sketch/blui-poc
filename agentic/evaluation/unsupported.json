@@ -1,0 +1,14 @@
+{
+  "id": "unsupported",
+  "brief": "Build a date-range picker with a video player and upload progress. Identify unsupported requirements before coding.",
+  "reference_components": [
+    "calendar"
+  ],
+  "checks": [
+    "Explicitly identify unsupported date range, video player and upload progress.",
+    "Do not invent BLUI exports or props.",
+    "Offer clearly labeled fallback or request approval for new components.",
+    "Do not bypass preview installation gate."
+  ],
+  "status": "not-run"
+}

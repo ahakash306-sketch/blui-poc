@@ -1,0 +1,557 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "select",
+  "name": "Select",
+  "category": "forms",
+  "kind": "control",
+  "status": "needs-reconciliation",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Field-only reconciliation reproduced locally from the approved handoff; merge into canonical React checkout and verify branch/CI.",
+      "Review Motion v2 parity and the separate website downloads before publication.",
+      "Run the new typed fixtures, browser acceptance tests and Figma mapping review."
+    ]
+  },
+  "implementation": {
+    "export": "Select",
+    "files": [
+      "src/Select.tsx",
+      "src/select.css",
+      "src/button.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/iconMotion.js",
+      "src/iconMotion.css",
+      "src/motion.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Underlying accessible interaction primitives"
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Shared base styling via button.css"
+      },
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Component runtime and typed React API"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "React DOM consumer runtime"
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Field and action icon components"
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.3.5",
+        "purpose": "CSS import used by the existing Vite/Tailwind setup"
+      },
+      {
+        "name": "@fontsource-variable/figtree",
+        "version": "6.0.0",
+        "purpose": "Control font imported by button.css"
+      },
+      {
+        "name": "@fontsource-variable/google-sans-flex",
+        "version": "6.0.1",
+        "purpose": "Shared typography import in button.css"
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Use the existing locked Vite/React/TypeScript setup. Load button.css for shared foundations, field-tokens.css for field colors, and iconMotion.js for shared motion CSS; keep component CSS imports intact.",
+      "Apply existing light/dark root convention. Keep source bundle dependency closure complete; no direct repository access required in the eventual public release."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "61:546",
+        "name": "Select"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Master IDs and names checked in Figma. Property, state and visual parity require separate review."
+    ]
+  },
+  "tokens": [
+    {
+      "id": "--blui-action-secondary-default",
+      "purpose": "Action secondary default — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-action-secondary-text",
+      "purpose": "Action secondary text — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-control-radius",
+      "purpose": "Control radius — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-enter-easing",
+      "purpose": "Enter easing — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-exit-easing",
+      "purpose": "Exit easing — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-background",
+      "purpose": "Field background — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-background-hover",
+      "purpose": "Field background hover — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-border",
+      "purpose": "Field border — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-border-focus",
+      "purpose": "Field border focus — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-label",
+      "purpose": "Field label — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-field-text",
+      "purpose": "Field text — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-floating-ambient",
+      "purpose": "Floating ambient — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-floating-key",
+      "purpose": "Floating key — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-icon-gap",
+      "purpose": "Icon gap — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-popover-duration",
+      "purpose": "Popover duration — existing shared CSS reference."
+    },
+    {
+      "id": "--blui-popover-exit-duration",
+      "purpose": "Popover exit duration — existing shared CSS reference."
+    }
+  ],
+  "responsive": {
+    "referenceWidths": [
+      320,
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 320,
+        "values": {
+          "minimum-control-height": "56px at 16px root",
+          "radius": "12px"
+        }
+      },
+      {
+        "width": 360,
+        "values": {
+          "minimum-control-height": "56px at 16px root",
+          "radius": "12px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "minimum-control-height": "56px at 16px root",
+          "radius": "10px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "minimum-control-height": "56px at 16px root",
+          "radius": "8px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "minimum-control-height": "56px at 16px root",
+          "radius": "8px"
+        }
+      }
+    ],
+    "notes": [
+      "CSS reference targets, not fresh measurements. Preserve reflow at narrow widths and long visible text; verify at browser zoom and both themes."
+    ]
+  },
+  "guide": {
+    "href": "/#component/select",
+    "reference": "agentic/components/select/COMPONENT.md"
+  },
+  "examples": [
+    {
+      "id": "controlled-field",
+      "title": "Controlled Select usage",
+      "path": "agentic/components/select/examples/SelectExamples.tsx",
+      "description": "Uses the documented public props and caller-owned React state; imports the shared foundation CSS."
+    }
+  ],
+  "purpose": "Choose one option from a defined local list with a value-bearing field trigger.",
+  "useWhen": [
+    "Choose one predefined value, including a country or country calling code.",
+    "Use searchable for country/name/code filtering; compact for phone prefix only."
+  ],
+  "avoidWhen": [
+    "Use Text Field when entering arbitrary values.",
+    "Use action menu for commands; it is not a value-bearing Select.",
+    "No support for multi-selection, virtualized remote queries, clear button or configurable search copy."
+  ],
+  "anatomy": {
+    "required": [
+      {
+        "id": "trigger",
+        "description": "HeroUI Button; accessible name includes label and selected option."
+      },
+      {
+        "id": "visual-label",
+        "description": "Inline when empty, small when open, hidden when closed and selected; compact omits it."
+      },
+      {
+        "id": "chevron",
+        "description": "Decorative down chevron."
+      },
+      {
+        "id": "dialog",
+        "description": "Popover.Content and named Popover.Dialog."
+      },
+      {
+        "id": "listbox",
+        "description": "Single-selection ListBox with named options."
+      }
+    ],
+    "optional": [
+      {
+        "id": "selected-text",
+        "description": "Selected name and optional prefix; compact prefix only."
+      },
+      {
+        "id": "search",
+        "description": "Autofocused search input and decorative icon."
+      },
+      {
+        "id": "selected-check",
+        "description": "Check icon for chosen option."
+      },
+      {
+        "id": "empty-status",
+        "description": "No countries found when no results."
+      }
+    ]
+  },
+  "api": {
+    "props": {
+      "label": {
+        "typescript": "string",
+        "required": true,
+        "description": "Meaningful field name; trigger adds selected option name/prefix when present."
+      },
+      "options": {
+        "typescript": "Option[]",
+        "required": true,
+        "description": "Array of { id: string; name: string; prefix?: string }. IDs must be stable and unique."
+      },
+      "value": {
+        "typescript": "string",
+        "required": true,
+        "description": "Caller-controlled selected option id; empty string means no selection.",
+        "controlled": true
+      },
+      "onChange": {
+        "typescript": "(id: string) => void",
+        "required": true,
+        "description": "Receive selected id and update caller state."
+      },
+      "searchable": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Adds search input filtering names and calling code prefixes; existing copy is country-specific."
+      },
+      "compact": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Renders prefix-only country selector; requires choices with appropriate prefix as a usage rule."
+      },
+      "disabled": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Disables trigger."
+      }
+    },
+    "events": [
+      {
+        "prop": "onChange",
+        "typescript": "(id: string) => void",
+        "description": "Called on choosing one option; then popover closes.",
+        "sideEffects": "Caller owns selected ID. No network request or external data source."
+      }
+    ],
+    "constraints": [
+      {
+        "id": "stable-option-ids",
+        "description": "Use unique stable nonempty option IDs and supply a matching value or empty string.",
+        "enforcement": "usage-rule"
+      },
+      {
+        "id": "compact-country-prefix",
+        "description": "Use compact only with country code options containing meaningful prefix strings.",
+        "enforcement": "usage-rule"
+      },
+      {
+        "id": "search-copy-country-specific",
+        "description": "Search input is named Search countries, placeholder Search by name or code, empty message No countries found. Do not present generic search as fully production-ready without copy review.",
+        "enforcement": "usage-rule"
+      },
+      {
+        "id": "meaningful-label",
+        "description": "Provide a meaningful label even in compact mode.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "standard",
+      "prop": "compact",
+      "value": false,
+      "description": "Full-width field trigger with label and selected value presentation."
+    },
+    {
+      "id": "nonsearchable",
+      "prop": "searchable",
+      "value": false,
+      "description": "List-only selection; useful for ordinary fixed choices."
+    },
+    {
+      "id": "searchable",
+      "prop": "searchable",
+      "value": true,
+      "description": "Country filter input enabled."
+    },
+    {
+      "id": "compact",
+      "prop": "compact",
+      "value": true,
+      "description": "Prefix-only phone presentation."
+    }
+  ],
+  "states": [
+    {
+      "id": "empty-closed",
+      "description": "Inline field label; no current selection."
+    },
+    {
+      "id": "empty-focused",
+      "description": "Keyboard focus shows small label on empty trigger."
+    },
+    {
+      "id": "selected-closed",
+      "description": "Selected value only; visual label hidden."
+    },
+    {
+      "id": "open-empty",
+      "description": "Open dialog and small label, no selected value."
+    },
+    {
+      "id": "open-selected",
+      "description": "Open dialog and small label above selected value."
+    },
+    {
+      "id": "filtered",
+      "description": "Search filters local name/prefix options."
+    },
+    {
+      "id": "no-results",
+      "description": "Empty-state status in listbox."
+    },
+    {
+      "id": "disabled",
+      "description": "Unavailable trigger."
+    },
+    {
+      "id": "compact",
+      "description": "Prefix-only trigger; accessible name still describes field and country."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty-closed",
+      "to": "empty-focused",
+      "trigger": "Keyboard focus",
+      "behavior": "Show small label."
+    },
+    {
+      "from": "empty-focused",
+      "to": "open-empty",
+      "trigger": "Enter or Space",
+      "behavior": "Open dialog, focus search or list."
+    },
+    {
+      "from": "empty-closed",
+      "to": "open-empty",
+      "trigger": "Click/tap",
+      "behavior": "Open dialog and reveal small label."
+    },
+    {
+      "from": "selected-closed",
+      "to": "open-selected",
+      "trigger": "Activate again",
+      "behavior": "Reveal small label and selected value."
+    },
+    {
+      "from": "open-empty",
+      "to": "filtered",
+      "trigger": "Search query",
+      "behavior": "Filter by name or calling prefix."
+    },
+    {
+      "from": "filtered",
+      "to": "no-results",
+      "trigger": "No match",
+      "behavior": "Render localized-in-future country-specific empty status."
+    },
+    {
+      "from": "no-results",
+      "to": "filtered",
+      "trigger": "Change query to matching text",
+      "behavior": "Restore matching options."
+    },
+    {
+      "from": "open-empty",
+      "to": "selected-closed",
+      "trigger": "Select option",
+      "behavior": "Call onChange and close; selected value only."
+    },
+    {
+      "from": "open-selected",
+      "to": "selected-closed",
+      "trigger": "Choose or dismiss",
+      "behavior": "Close; label disappears, preserve or update selected value."
+    },
+    {
+      "from": "filtered",
+      "to": "selected-closed",
+      "trigger": "Choose option",
+      "behavior": "Update caller state and close."
+    },
+    {
+      "from": "open-empty",
+      "to": "empty-closed",
+      "trigger": "Dismiss without selection",
+      "behavior": "Return to closed empty presentation; keyboard focus can show small label."
+    }
+  ],
+  "behavior": [
+    "Find selected option by id; an unmatched id behaves visually as empty. Label is aria-hidden only for the decorative visual span because trigger keeps explicit aria-label.",
+    "Selected closed trigger displays value only; reopen reveals label, selection or dismissal hides label again. For noncompact empty keyboard focus small label appears.",
+    "Search trims/lowercases query and matches names or prefix start, with optional plus; query resets on Popover open-change. ArrowDown in search focuses first option; Enter selects sole filtered result.",
+    "No dedicated error, required, placeholder, size, loading, multi, remote search or clear-selection prop. Current search strings are country-specific."
+  ],
+  "accessibility": {
+    "semantics": "Named button trigger, named popover dialog and single-selection ListBox via HeroUI; not a native select or combobox.",
+    "requirements": [
+      "Preserve accessible name including field identity and selected option.",
+      "Keep option names unique enough to distinguish; check keyboard focus return and no-results announcement.",
+      "Provide persistent visible field context in dense forms where selected-only state may be ambiguous."
+    ],
+    "keyboard": [
+      "Activate with Enter/Space; search ArrowDown focuses first option; Enter chooses sole result.",
+      "ListBox owns option navigation and selection; Escape should close and restore focus."
+    ],
+    "focus": [
+      "Focus-visible outline; selected-closed trigger stays selected-value-only even with focus restored.",
+      "Compact focus/disabled treatment relies partly on HeroUI; check contrast and geometry."
+    ],
+    "reducedMotion": [
+      "Existing popover duration/easing tokens and reduced-motion override; verify no interaction loss."
+    ],
+    "limitations": [
+      "Fresh browser and accessibility results pending; no guarantee of full WCAG compliance."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use standard Select with options and controlled value; compact inside TextField type=tel.",
+      "Explicitly include field-tokens.css in standalone installs; existing Select website bundle inventory omits it.",
+      "Handle form validation and submission outside wrapper; label and value must remain interpretable."
+    ],
+    "alternatives": [
+      "TextField: arbitrary text input.",
+      "Native select when native form behavior is essential; report design-system gap."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use for fixed single-selection only.",
+      "Use compact only for a calling-code picker; preserve prefix-only visual and semantic field name.",
+      "Respect selected-closed visual label rule; prefer nonsearchable for generic options until search strings can be configured."
+    ],
+    "forbiddenCombinations": [
+      "Unsupported props items, selectedKeys, onSelectionChange, placeholder, isDisabled, isInvalid, errorMessage, multiple, children.",
+      "Compact generic choices without prefix.",
+      "Using searchable with generic production options while accepting misleading country-only search copy."
+    ],
+    "fallback": "Use a semantic native selector or report need for an approved new variant; do not invent Select props."
+  },
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "text-field.spec.ts",
+        "case": "phone accepts international formatting and website validates on blur",
+        "coverage": "Compact prefix search and focus return."
+      },
+      {
+        "path": "text-field.spec.ts",
+        "case": "country picker handles empty results, dismissal and dark mode on mobile",
+        "coverage": "Search, no results, Escape, mobile and dark theme."
+      },
+      {
+        "path": "text-field.spec.ts",
+        "case": "selected dropdown hides its visual label until opened again",
+        "coverage": "Approved selected/open/closed label lifecycle and retained accessible name."
+      }
+    ],
+    "evidence": [
+      "Remote selected value always raised the label; recovered approved open/closed candidate using prior handoff.",
+      "Test names and candidate CSS/source references checked statically."
+    ],
+    "pending": [
+      "Compile typed example; run browser tests including repeated selection, same-option choice, keyboard and touch open/dismiss; verify focus return and narrow layouts.",
+      "Validate standalone CSS with field tokens and update public download inventory before publication; verify Figma master mapping."
+    ]
+  },
+  "limitations": [
+    "Staged reconciled candidate is not deployed. Motion v2 is included in the review branch.",
+    "Search copy and no-result message are hardcoded for countries. No remote search, generic filter labels, multiple values, required/error prop or form-native submit mechanism.",
+    "Compact trigger renders prefix only and is not a generic icon-only control."
+  ]
+}

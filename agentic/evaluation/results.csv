@@ -1,0 +1,6 @@
+case,model,revision,api_0_2,tokens_0_2,accessibility_0_2,interaction_0_2,limitations_0_2,case_checks_passed,critical_failure,evidence,status
+signup,,,,,,,,,,,not-run
+notifications,,,,,,,,,,,not-run
+calendar,,,,,,,,,,,not-run
+destructive,,,,,,,,,,,not-run
+unsupported,,,,,,,,,,,not-run

@@ -1,0 +1,673 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "button",
+  "name": "Button",
+  "category": "actions",
+  "kind": "control",
+  "status": "implemented",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Figma master/variant mapping and current approved motion foundation require owner verification.",
+      "Run the contract TypeScript fixture and actual Button browser checks against the canonical checkout; previous CI is evidence, not a fresh run.",
+      "Review the draft contract and produce the synchronized versioned public release before publication."
+    ]
+  },
+  "purpose": "Trigger a deliberate user action, including explicitly requested form submission.",
+  "useWhen": [
+    "A person needs to initiate an operation or confirm an action.",
+    "An icon-only action is genuinely self-explanatory in context and has a meaningful accessible label.",
+    "A form must submit through its normal submit handler."
+  ],
+  "avoidWhen": [
+    "Use a semantic link for navigation to a destination.",
+    "Use a selection control for persistent on/off or exclusive selection states.",
+    "Do not use Button to present noninteractive status, text or decoration."
+  ],
+  "implementation": {
+    "export": "Button",
+    "files": [
+      "src/Button.tsx",
+      "src/button.css",
+      "src/tokens.css",
+      "src/iconMotion.js",
+      "src/iconMotion.css",
+      "src/motion.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Underlying action primitive, focus and disabled/pending interaction"
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Base styling imported by button.css"
+      },
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Component runtime and typed React API"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "React DOM consumer runtime"
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Typed icon and pending LoaderCircle"
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.3.5",
+        "purpose": "CSS import used by the existing Vite/Tailwind setup"
+      },
+      {
+        "name": "@fontsource-variable/figtree",
+        "version": "6.0.0",
+        "purpose": "Control font imported by button.css"
+      },
+      {
+        "name": "@fontsource-variable/google-sans-flex",
+        "version": "6.0.1",
+        "purpose": "Shared typography import in button.css"
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Use the existing Vite/React/TypeScript setup and locked dependency tree. Inspect the component bundle for the complete project/toolchain configuration.",
+      "Keep the six implementation files together; button.css and iconMotion.js import shared tokens and motion styles.",
+      "Apply the existing light or dark root class/data-theme convention; do not duplicate global theme styles with invented values."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "37:1794",
+        "name": "Button"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Master IDs and names checked in Figma. Property, state and visual parity require separate review."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "HeroUI Button action element with BLUI class and visible focus treatment."
+      },
+      {
+        "id": "label",
+        "description": "Required label string: visible except in icon-only mode; accessible name for icon-only mode."
+      }
+    ],
+    "optional": [
+      {
+        "id": "leading-icon",
+        "description": "Optional Lucide icon rendered before the label, marked aria-hidden."
+      },
+      {
+        "id": "pending-indicator",
+        "description": "LoaderCircle replaces the supplied icon while isPending is true; aria-hidden."
+      }
+    ]
+  },
+  "api": {
+    "props": {
+      "label": {
+        "typescript": "string",
+        "required": true,
+        "description": "Action name; keep it concise and meaningful. Required for text and icon-only."
+      },
+      "icon": {
+        "typescript": "LucideIcon",
+        "required": false,
+        "description": "Optional leading icon; required by the union when iconOnly=true. LoaderCircle replaces it in pending state."
+      },
+      "iconOnly": {
+        "typescript": "false | true",
+        "required": false,
+        "description": "Hide the visible label and show the icon; label remains the accessible name. Requires icon when true."
+      },
+      "autoFocus": {
+        "typescript": "ComponentProps<typeof HeroButton>['autoFocus']",
+        "required": false,
+        "description": "Inherited autofocus behavior; use only when deliberate and appropriate for focus management."
+      },
+      "type": {
+        "typescript": "ComponentProps<typeof HeroButton>['type']",
+        "required": false,
+        "description": "Native action/form button type inherited from HeroUI; audited values are button and submit.",
+        "default": "button",
+        "defaultSource": "wrapper",
+        "values": [
+          "button",
+          "submit"
+        ],
+        "valueCoverage": "audited-subset"
+      },
+      "size": {
+        "typescript": "ComponentProps<typeof HeroButton>['size']",
+        "required": false,
+        "description": "Responsive BLUI sizes used by the playground and CSS. Default is inherited, not explicitly set by this wrapper.",
+        "values": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "valueCoverage": "audited-subset"
+      },
+      "variant": {
+        "typescript": "ComponentProps<typeof HeroButton>['variant']",
+        "required": false,
+        "description": "BLUI semantic variants demonstrated in the playground and styled in CSS; do not assume additional upstream variants are approved.",
+        "values": [
+          "primary",
+          "secondary",
+          "tertiary",
+          "outline",
+          "ghost",
+          "danger",
+          "danger-soft"
+        ],
+        "valueCoverage": "audited-subset"
+      },
+      "onPress": {
+        "typescript": "ComponentProps<typeof HeroButton>['onPress']",
+        "required": false,
+        "description": "User-initiated press callback; the application owns its effects."
+      },
+      "isDisabled": {
+        "typescript": "ComponentProps<typeof HeroButton>['isDisabled']",
+        "required": false,
+        "description": "Inherited disabled state; the control is unavailable to activate."
+      },
+      "isPending": {
+        "typescript": "ComponentProps<typeof HeroButton>['isPending']",
+        "required": false,
+        "description": "Caller-provided progress state; forwarded to HeroUI and switches the icon to a loading indicator.",
+        "controlled": true
+      }
+    },
+    "events": [
+      {
+        "prop": "onPress",
+        "typescript": "ComponentProps<typeof HeroButton>['onPress']",
+        "description": "Called on user activation through HeroUI's press handling.",
+        "sideEffects": "Only the supplied callback performs a business operation. No automatic request, network call, state mutation, or success result is supplied by BLUI."
+      }
+    ],
+    "constraints": [
+      {
+        "id": "icon-only-requires-icon",
+        "when": {
+          "prop": "iconOnly",
+          "equals": true
+        },
+        "requireProps": [
+          "icon"
+        ],
+        "description": "Icon-only usage requires a LucideIcon in the typed union.",
+        "enforcement": "typescript"
+      },
+      {
+        "id": "label-must-be-meaningful",
+        "description": "Provide a non-empty, descriptive label even for icon-only or pending controls; the wrapper requires a string but does not itself reject empty strings.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "primary",
+      "prop": "variant",
+      "value": "primary",
+      "description": "Main action; use sparingly for the most important action."
+    },
+    {
+      "id": "secondary",
+      "prop": "variant",
+      "value": "secondary",
+      "description": "Supporting action with less emphasis."
+    },
+    {
+      "id": "tertiary",
+      "prop": "variant",
+      "value": "tertiary",
+      "description": "Low-emphasis action using semantic tertiary color."
+    },
+    {
+      "id": "outline",
+      "prop": "variant",
+      "value": "outline",
+      "description": "Action with a visible outline and transparent fill."
+    },
+    {
+      "id": "ghost",
+      "prop": "variant",
+      "value": "ghost",
+      "description": "Unfilled action with no default outline."
+    },
+    {
+      "id": "danger",
+      "prop": "variant",
+      "value": "danger",
+      "description": "Destructive or high-consequence action requiring strong emphasis."
+    },
+    {
+      "id": "danger-soft",
+      "prop": "variant",
+      "value": "danger-soft",
+      "description": "Lower-emphasis destructive action using error surface and ink."
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "description": "Ready to activate when not unavailable."
+    },
+    {
+      "id": "hover",
+      "description": "Pointer hover uses the semantic hover color; disabled/pending are excluded by CSS."
+    },
+    {
+      "id": "pressed",
+      "description": "Press uses semantic pressed color and scale feedback, unless motion is reduced."
+    },
+    {
+      "id": "focus-visible",
+      "description": "Visible keyboard-focus outline using semantic focus color."
+    },
+    {
+      "id": "disabled",
+      "description": "Unavailable; inherited disabled semantics and disabled ink/surface/border."
+    },
+    {
+      "id": "pending",
+      "description": "Caller-controlled; LoaderCircle shown; HeroUI exposes pending and unavailable semantics; caller owns progress and result."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "default",
+      "to": "hover",
+      "trigger": "Pointer enters",
+      "behavior": "Apply hover treatment while available."
+    },
+    {
+      "from": "hover",
+      "to": "pressed",
+      "trigger": "Pointer press",
+      "behavior": "Apply pressed color and scale feedback; reduced motion removes scaling."
+    },
+    {
+      "from": "pressed",
+      "to": "default",
+      "trigger": "Release or cancel",
+      "behavior": "Restore normal available state when relevant interaction flags clear."
+    },
+    {
+      "from": "default",
+      "to": "focus-visible",
+      "trigger": "Keyboard focus",
+      "behavior": "Show visible focus outline."
+    },
+    {
+      "from": "default",
+      "to": "disabled",
+      "trigger": "Caller sets isDisabled",
+      "behavior": "Expose disabled state; do not activate."
+    },
+    {
+      "from": "default",
+      "to": "pending",
+      "trigger": "Caller sets isPending",
+      "behavior": "Show loading indicator and prevent repeated press according to inherited pending behavior."
+    },
+    {
+      "from": "pending",
+      "to": "default",
+      "trigger": "Caller clears isPending",
+      "behavior": "Resume available handling, provided the component is not disabled."
+    }
+  ],
+  "tokens": [
+    {
+      "id": "--blui-action-destructive-default",
+      "purpose": "Destructive action default semantic color"
+    },
+    {
+      "id": "--blui-action-destructive-disabled",
+      "purpose": "Destructive action disabled semantic color"
+    },
+    {
+      "id": "--blui-action-destructive-hover",
+      "purpose": "Destructive action hover semantic color"
+    },
+    {
+      "id": "--blui-action-destructive-pressed",
+      "purpose": "Destructive action pressed semantic color"
+    },
+    {
+      "id": "--blui-action-destructive-text",
+      "purpose": "Destructive action text semantic color"
+    },
+    {
+      "id": "--blui-action-destructive-text-disabled",
+      "purpose": "Destructive action text disabled semantic color"
+    },
+    {
+      "id": "--blui-action-primary-default",
+      "purpose": "Primary action default semantic color"
+    },
+    {
+      "id": "--blui-action-primary-disabled",
+      "purpose": "Primary action disabled semantic color"
+    },
+    {
+      "id": "--blui-action-primary-hover",
+      "purpose": "Primary action hover semantic color"
+    },
+    {
+      "id": "--blui-action-primary-pressed",
+      "purpose": "Primary action pressed semantic color"
+    },
+    {
+      "id": "--blui-action-primary-text",
+      "purpose": "Primary action text semantic color"
+    },
+    {
+      "id": "--blui-action-primary-text-disabled",
+      "purpose": "Primary action text disabled semantic color"
+    },
+    {
+      "id": "--blui-action-secondary-default",
+      "purpose": "Secondary action default semantic color"
+    },
+    {
+      "id": "--blui-action-secondary-disabled",
+      "purpose": "Secondary action disabled semantic color"
+    },
+    {
+      "id": "--blui-action-secondary-hover",
+      "purpose": "Secondary action hover semantic color"
+    },
+    {
+      "id": "--blui-action-secondary-pressed",
+      "purpose": "Secondary action pressed semantic color"
+    },
+    {
+      "id": "--blui-action-secondary-text",
+      "purpose": "Secondary action text semantic color"
+    },
+    {
+      "id": "--blui-action-secondary-text-disabled",
+      "purpose": "Secondary action text disabled semantic color"
+    },
+    {
+      "id": "--blui-action-tertiary-default",
+      "purpose": "Tertiary action default semantic color"
+    },
+    {
+      "id": "--blui-action-tertiary-disabled",
+      "purpose": "Tertiary action disabled semantic color"
+    },
+    {
+      "id": "--blui-action-tertiary-hover",
+      "purpose": "Tertiary action hover semantic color"
+    },
+    {
+      "id": "--blui-action-tertiary-pressed",
+      "purpose": "Tertiary action pressed semantic color"
+    },
+    {
+      "id": "--blui-action-tertiary-text",
+      "purpose": "Tertiary action text semantic color"
+    },
+    {
+      "id": "--blui-action-tertiary-text-disabled",
+      "purpose": "Tertiary action text disabled semantic color"
+    },
+    {
+      "id": "--blui-border-disabled",
+      "purpose": "Disabled stroke"
+    },
+    {
+      "id": "--blui-border-strong",
+      "purpose": "Outline stroke"
+    },
+    {
+      "id": "--blui-control-radius",
+      "purpose": "Responsive medium control corner radius"
+    },
+    {
+      "id": "--blui-enter-easing",
+      "purpose": "Press transition easing"
+    },
+    {
+      "id": "--blui-feedback-error-border",
+      "purpose": "Subtle destructive interaction stroke"
+    },
+    {
+      "id": "--blui-feedback-error-surface",
+      "purpose": "Subtle destructive surface"
+    },
+    {
+      "id": "--blui-feedback-error-text",
+      "purpose": "Subtle destructive ink"
+    },
+    {
+      "id": "--blui-focus-ring",
+      "purpose": "Focus outline color"
+    },
+    {
+      "id": "--blui-icon-duration",
+      "purpose": "Icon motion duration"
+    },
+    {
+      "id": "--blui-icon-easing",
+      "purpose": "Icon motion easing"
+    },
+    {
+      "id": "--blui-icon-gap",
+      "purpose": "Gap between visible icon and label"
+    },
+    {
+      "id": "--blui-press-duration",
+      "purpose": "Press transition duration"
+    },
+    {
+      "id": "--blui-surface-disabled",
+      "purpose": "Disabled surface fallback"
+    },
+    {
+      "id": "--blui-surface-hover",
+      "purpose": "Hover surface fallback"
+    },
+    {
+      "id": "--blui-surface-pressed",
+      "purpose": "Pressed surface fallback"
+    },
+    {
+      "id": "--blui-text-disabled",
+      "purpose": "Disabled ink fallback"
+    },
+    {
+      "id": "--blui-text-primary",
+      "purpose": "Outline/ghost label ink"
+    }
+  ],
+  "behavior": [
+    "Default button type is button, so a form is not submitted accidentally. Use type=submit explicitly with the form handler.",
+    "The wrapper forwards only its typed allowlist to HeroUI; label, icon, iconOnly and isPending are handled directly. Do not pass arbitrary children, className, href or invented styling props.",
+    "Use a meaningful task-specific label. In pending mode the caller controls the label (e.g. Saving…); the wrapper only replaces the icon.",
+    "Disabled and pending states prevent repeat activation as verified in the existing browser test. Actual async operations, success, errors and retry policy remain host application concerns.",
+    "HeroUI handles pointer and Enter/Space activation and focus; BLUI CSS defines semantic visual treatments.",
+    "Choose one main action per local context where possible. Use a danger variant for a consequential destructive action and the appropriate confirmation pattern when needed.",
+    "Icon motion is inherited from the existing shared icon-motion code, skips disabled/pending and stationary X icons; verify the final canonical motion export before release."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      1440,
+      1280,
+      768,
+      360
+    ],
+    "measurements": [
+      {
+        "width": 1440,
+        "values": {
+          "sm.height": "32px",
+          "md.height": "40px",
+          "lg.height": "48px",
+          "sm.radius": "6px",
+          "md.radius": "8px",
+          "lg.radius": "12px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "sm.height": "32px",
+          "md.height": "40px",
+          "lg.height": "48px",
+          "sm.radius": "6px",
+          "md.radius": "8px",
+          "lg.radius": "12px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "sm.height": "40px",
+          "md.height": "44px",
+          "lg.height": "48px",
+          "sm.radius": "8px",
+          "md.radius": "10px",
+          "lg.radius": "16px"
+        }
+      },
+      {
+        "width": 360,
+        "values": {
+          "sm.height": "44px",
+          "md.height": "48px",
+          "lg.height": "48px",
+          "sm.radius": "8px",
+          "md.radius": "12px",
+          "lg.radius": "20px"
+        }
+      }
+    ],
+    "notes": [
+      "Values are rendered reference measurements in button.spec.ts, corresponding to 16px root font and the existing rem-based CSS; do not reinterpret them as fixed universal device dimensions.",
+      "The Button uses Figtree Semibold; large button increases text size. Shared gap is semantic; long labels can wrap with white-space: normal.",
+      "Visual dimensions of small and medium desktop buttons are below the 44px design target. CSS extends the intended hit area with a pseudo-element; verify actual pointer target behavior and spacing before review. At 360px the measured small height is 44px.",
+      "At 320px the existing test checks mobile small height, no page overflow, icon-only accessible names, dark mode and reduced motion."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Button action semantics from HeroUI, with text label or explicit aria-label when iconOnly is true; decorative icons are aria-hidden.",
+    "requirements": [
+      "Supply meaningful label for each action, including icon-only actions.",
+      "Preserve visible focus contrast, keyboard order, disabled/pending behavior and readable wrapping.",
+      "Provide textual progress/result/error context in surrounding UI when needed; do not rely on the decorative spinner alone.",
+      "Use semantic destructive action confirmation rather than treating color or icon as sufficient instruction."
+    ],
+    "keyboard": [
+      "Tab reaches an available button; Enter and Space activate it according to HeroUI's native press semantics."
+    ],
+    "focus": [
+      "Use focus-visible outline; do not autofocus by default or suppress focus indication.",
+      "When disabled/pending, preserve the documented inherited unavailable behavior; test focus management in actual composition."
+    ],
+    "reducedMotion": [
+      "CSS disables transition, transform, animation and pressed scaling when prefers-reduced-motion is reduce; icon motion code respects the preference."
+    ],
+    "limitations": [
+      "Axe passing for the inspected playground is not proof of WCAG conformance. Verify actual pointer target, screen-reader announcement, zoom/reflow and composition-level contrast/focus."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Keep a button label and icon semantics at the action level; do not nest interactive controls inside Button.",
+      "Use a form submit Button only within the intended form; the form owns submit validation and async state.",
+      "Use existing Stack for spacing related actions when appropriate; Stack is not a required implementation dependency."
+    ],
+    "alternatives": [
+      "Semantic link for navigation.",
+      "Checkbox/radio/switch for persistent choice or setting.",
+      "Alert Dialog for an explicitly consequential confirmation before invoking its host action."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Select Button only for action invocation.",
+      "Use one of the audited seven variants and three sizes; inspect installed types for any other inherited enum.",
+      "Read the actual source contract and typed examples; pass label and icon for icon-only; prefer explicit variant and size in generated applications.",
+      "Use isPending, not a fictitious loading prop; use isDisabled, not disabled; use onPress, not onClick."
+    ],
+    "forbiddenCombinations": [
+      "iconOnly=true without icon",
+      "Missing or empty meaningful label",
+      "Unsupported props such as children, className, isLoading, loading, disabled, onClick or href",
+      "Using a dangerous visual variant as a substitute for required confirmation"
+    ],
+    "fallback": "Choose an approved semantic native action or appropriate available control and report why BLUI Button is unsuitable. Do not silently import an unsupported upstream variant."
+  },
+  "examples": [
+    {
+      "id": "standard-actions",
+      "title": "Standard, icon-only and pending actions",
+      "path": "agentic/components/button/examples/ButtonExamples.tsx",
+      "description": "Typed example uses text, leading icon, icon-only, explicit submit and pending variants. Host callbacks remain caller controlled."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "button.spec.ts",
+        "case": "blui dimensions and interaction colors match the foundation examples",
+        "coverage": "Rendered reference heights/radii, Figtree, primary hover/press color, dark mode and transparent variants."
+      },
+      {
+        "path": "button.spec.ts",
+        "case": "keyboard activation and unavailable states",
+        "coverage": "Tab, focus outline, Enter/Space, disabled, pending aria-disabled and no repeat activation."
+      },
+      {
+        "path": "button.spec.ts",
+        "case": "mobile icon labels, themes and reduced motion",
+        "coverage": "320px overflow, icon-only accessible names, height, theme, Axe check and no loading animation under reduced motion."
+      }
+    ],
+    "evidence": [
+      "Latest inspected remote CI for the component snapshot succeeded on 29 December 2026; browser tests were recorded in that run.",
+      "This CRD is authored against the observed wrapper, playground, CSS, shared motion/token sources and locked manifest."
+    ],
+    "pending": [
+      "Compile the new TypeScript example and contract fixture against the installed package lock.",
+      "Rerun browser checks and verify actual target geometry and representative composition accessibility.",
+      "Review Figma master/property mapping and current approved motion foundation before a public release."
+    ]
+  },
+  "limitations": [
+    "This component specification is an implemented but unreviewed pilot, not an installable versioned registry record.",
+    "Sizes and variants represent the observed BLUI playground/CSS set, not a claim all upstream HeroUI options are supported. Inherited type defaults and full enum membership require locked-package verification.",
+    "The wrapper does not expose arbitrary children, className, href, onClick or a generic loading prop. It does not implement async actions or backend behavior.",
+    "Do not treat the 44px design target as independently certified on all breakpoints."
+  ],
+  "guide": {
+    "href": "/#component/button",
+    "reference": "agentic/components/button/COMPONENT.md"
+  }
+}

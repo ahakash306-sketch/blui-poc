@@ -10,7 +10,7 @@
   padding: 12px 16px;
   font: 600 16px/24px "Figtree Variable", sans-serif;
   color: var(--blui-text-primary);
-  transition: background-color var(--blui-hover-duration) var(--blui-enter-easing);
+  transition: background-color var(--blui-hover-duration) var(--blui-hover-easing);
 }
 .blui-accordion .accordion__trigger span { flex: 1; overflow-wrap: anywhere; }
 .blui-accordion .accordion__trigger svg { flex-shrink: 0; color: var(--blui-field-label); }
@@ -29,12 +29,12 @@
   transition: rotate var(--blui-toggle-duration) var(--blui-state-easing);
 }
 .blui-accordion .accordion__panel {
-  transition: height var(--blui-popover-duration) var(--blui-enter-easing),
+  transition: height var(--blui-layout-expand-duration) var(--blui-layout-expand-easing),
     opacity var(--blui-toggle-duration) var(--blui-enter-easing);
 }
 .blui-accordion .accordion__panel:not([data-expanded]) {
-  transition-duration: var(--blui-popover-exit-duration);
-  transition-timing-function: var(--blui-exit-easing);
+  transition-duration: var(--blui-layout-collapse-duration);
+  transition-timing-function: var(--blui-layout-collapse-easing);
 }
 .blui-accordion .accordion__body-inner {
   font: 400 16px/24px "Figtree Variable", sans-serif;

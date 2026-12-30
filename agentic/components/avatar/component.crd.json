@@ -1,0 +1,425 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "avatar",
+  "name": "Avatar",
+  "category": "identity",
+  "kind": "display",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Run typed examples and browser tests; verify Figma and release dependency closure."
+    ]
+  },
+  "purpose": "Identify a person visually.",
+  "useWhen": [
+    "Identify a person visually."
+  ],
+  "avoidWhen": [
+    "Not interactive; no status badge or group API."
+  ],
+  "implementation": {
+    "export": "Avatar",
+    "files": [
+      "src/Avatar.tsx",
+      "src/avatar.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "@fontsource-variable/figtree",
+        "version": "6.0.0",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "@fontsource-variable/google-sans-flex",
+        "version": "6.0.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Preserve existing shared CSS and locked toolchain; resolve component dependencies before use."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "99:161",
+        "name": "Avatar"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Master IDs and names checked in Figma. Property, state and visual parity require separate review."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Named image role"
+      },
+      {
+        "id": "fallback",
+        "description": "Initials or person icon"
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "name": {
+        "typescript": "string",
+        "required": true,
+        "description": "Accessible person name and initials source."
+      },
+      "src": {
+        "typescript": "string",
+        "required": false,
+        "description": "Optional image URL."
+      },
+      "size": {
+        "typescript": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+        "required": false,
+        "description": "Fixed size.",
+        "default": "md",
+        "defaultSource": "wrapper",
+        "values": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "2xl"
+        ],
+        "valueCoverage": "complete"
+      },
+      "tone": {
+        "typescript": "'accent' | 'default' | 'success' | 'warning' | 'danger'",
+        "required": false,
+        "description": "Fallback color tone.",
+        "default": "accent",
+        "defaultSource": "wrapper",
+        "values": [
+          "accent",
+          "default",
+          "success",
+          "warning",
+          "danger"
+        ],
+        "valueCoverage": "complete"
+      },
+      "surface": {
+        "typescript": "'plain' | 'soft'",
+        "required": false,
+        "description": "Fallback background.",
+        "default": "soft",
+        "defaultSource": "wrapper",
+        "values": [
+          "plain",
+          "soft"
+        ],
+        "valueCoverage": "complete"
+      },
+      "decorative": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Hide from accessibility tree when redundant."
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use meaningful name unless decorative; image alt is empty because root provides name.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "size-xs",
+      "prop": "size",
+      "value": "xs",
+      "description": "Fixed size."
+    },
+    {
+      "id": "size-sm",
+      "prop": "size",
+      "value": "sm",
+      "description": "Fixed size."
+    },
+    {
+      "id": "size-md",
+      "prop": "size",
+      "value": "md",
+      "description": "Fixed size."
+    },
+    {
+      "id": "size-lg",
+      "prop": "size",
+      "value": "lg",
+      "description": "Fixed size."
+    },
+    {
+      "id": "size-xl",
+      "prop": "size",
+      "value": "xl",
+      "description": "Fixed size."
+    },
+    {
+      "id": "size-2xl",
+      "prop": "size",
+      "value": "2xl",
+      "description": "Fixed size."
+    },
+    {
+      "id": "tone-accent",
+      "prop": "tone",
+      "value": "accent",
+      "description": "Fallback color tone."
+    },
+    {
+      "id": "tone-default",
+      "prop": "tone",
+      "value": "default",
+      "description": "Fallback color tone."
+    },
+    {
+      "id": "tone-success",
+      "prop": "tone",
+      "value": "success",
+      "description": "Fallback color tone."
+    },
+    {
+      "id": "tone-warning",
+      "prop": "tone",
+      "value": "warning",
+      "description": "Fallback color tone."
+    },
+    {
+      "id": "tone-danger",
+      "prop": "tone",
+      "value": "danger",
+      "description": "Fallback color tone."
+    },
+    {
+      "id": "surface-plain",
+      "prop": "surface",
+      "value": "plain",
+      "description": "Fallback background."
+    },
+    {
+      "id": "surface-soft",
+      "prop": "surface",
+      "value": "soft",
+      "description": "Fallback background."
+    }
+  ],
+  "states": [
+    {
+      "id": "photo",
+      "description": "Image available"
+    },
+    {
+      "id": "initials",
+      "description": "Name-derived fallback"
+    },
+    {
+      "id": "icon",
+      "description": "Empty name fallback"
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-action-secondary-default",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-action-tertiary-text",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-enter-easing",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-feedback-error-surface",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-feedback-error-text",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-feedback-success-text",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-feedback-warning-text",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-subtle",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-success-tint",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-text-primary",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-toggle-duration",
+      "purpose": "Referenced by component stylesheet."
+    },
+    {
+      "id": "--blui-warning-tint",
+      "purpose": "Referenced by component stylesheet."
+    }
+  ],
+  "behavior": [
+    "Use meaningful name unless decorative; image alt is empty because root provides name.",
+    "Initials use first and last word first code point."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "sizes": "24, 32, 40, 48, 64, 96px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "sizes": "24, 32, 40, 48, 64, 96px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "sizes": "24, 32, 40, 48, 64, 96px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "sizes": "24, 32, 40, 48, 64, 96px"
+        }
+      }
+    ],
+    "notes": [
+      "Source CSS targets; not fresh browser measurements."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Named image or decorative image.",
+    "requirements": [
+      "Preserve accessible names and semantic elements; verify both themes."
+    ],
+    "keyboard": [
+      "No keyboard interaction."
+    ],
+    "focus": [
+      "Do not make avatar focusable without an interactive wrapper."
+    ],
+    "reducedMotion": [
+      "Shared motion tokens become 0ms under prefers-reduced-motion."
+    ],
+    "limitations": [
+      "Fresh browser and Axe checks pending."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use meaningful name unless decorative; image alt is empty because root provides name.",
+      "Initials use first and last word first code point."
+    ],
+    "alternatives": [
+      "Not interactive; no status badge or group API."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use meaningful name unless decorative; image alt is empty because root provides name.",
+      "Initials use first and last word first code point."
+    ],
+    "forbiddenCombinations": [
+      "Not interactive; no status badge or group API."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Avatar example",
+      "path": "agentic/components/avatar/examples/Example.tsx",
+      "description": "Example using existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "components.spec.ts",
+        "case": "avatars use the six sizes and fall back on missing images",
+        "coverage": "Existing test definition; not rerun."
+      }
+    ],
+    "evidence": [
+      "Inspected uploaded source, CSS and test definitions."
+    ],
+    "pending": [
+      "Run typecheck, Playwright and Figma mapping review."
+    ]
+  },
+  "limitations": [
+    "Not interactive; no status badge or group API."
+  ],
+  "guide": {
+    "href": "/#component/avatar",
+    "reference": "agentic/components/avatar/COMPONENT.md"
+  }
+}
