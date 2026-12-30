@@ -156,6 +156,7 @@ test('selected dropdown hides its visual label until opened again', async ({ pag
   await expect(country).toHaveAccessibleName(/Country: India/)
   await country.press('Enter')
   await expect(label).toBeVisible()
+  await expect(page.getByLabel('Search countries')).toBeFocused()
   await page.keyboard.press('Escape')
   await expect(label).toBeHidden()
   await expect(country).toBeFocused()
