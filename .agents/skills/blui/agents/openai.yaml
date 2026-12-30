@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blui"
+  short_description: "Build and verify Blui components and website updates"
+  default_prompt: "Use $blui to build the next component from NEXT.md."

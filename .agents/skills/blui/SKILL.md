@@ -1,5 +1,5 @@
 ---
-name: blui-component
+name: blui
 description: Build or revise a blui design-system component in Figma, document its usage, implement its React playground and verify the feature branch. Use for the next blui component or a named blui control. Respect requests limited to design, review or code. Skip unrelated projects and library releases.
 ---
 
