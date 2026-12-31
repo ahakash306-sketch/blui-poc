@@ -1,11 +1,13 @@
 :root {
   --blui-page-padding: 16px;
+  --blui-grid-columns: 4;
   --blui-container-max: 768px;
   --blui-reading-max: 720px;
 }
 @media (min-width: 48rem) {
   :root {
     --blui-page-padding: 32px;
+    --blui-grid-columns: 8;
     --blui-container-max: 960px;
     --blui-reading-max: 640px;
   }
@@ -13,6 +15,7 @@
 @media (min-width: 64rem) {
   :root {
     --blui-page-padding: 48px;
+    --blui-grid-columns: 12;
     --blui-container-max: 1200px;
     --blui-reading-max: 720px;
   }
@@ -49,3 +52,29 @@
 .blui-stack[data-align=end] { align-items: flex-end; }
 .layout-demo { margin-top: var(--blui-section-gap); }
 .layout-demo .signup { width: 100%; max-width: 440px; margin: 0; }
+
+.blui-box, .blui-grid, .blui-grid-item { min-width: 0; }
+.blui-box[data-tone=surface] {
+  background: var(--blui-surface-default);
+  padding: var(--blui-card-padding);
+  border-radius: var(--blui-card-radius);
+}
+.blui-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--blui-grid-columns), minmax(0, 1fr));
+  gap: var(--blui-group-gap);
+  align-items: start;
+}
+.blui-grid-item {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+}
+@media (min-width: 64rem) {
+  .blui-grid-item[data-span=adaptive] { grid-column: span 6; }
+}
+
+/* Keep seven 44px day targets within the page at narrow widths. */
+@media (max-width: 391px) {
+  .layout-demo.blui-box[data-tone=surface] { padding-inline: 0; }
+}

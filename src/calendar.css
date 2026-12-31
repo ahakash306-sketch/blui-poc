@@ -1,12 +1,3 @@
-:root {
-  --blui-card-padding: 16px;
-}
-@media (min-width: 48rem) {
-  :root { --blui-card-padding: 20px; }
-}
-@media (min-width: 64rem) {
-  :root { --blui-card-padding: 24px; }
-}
 .calendar-example { margin-top: var(--blui-section-gap); }
 .blui-calendar {
   width: 100%;
@@ -84,7 +75,7 @@
 .blui-calendar .calendar__header button[aria-expanded] { overflow-wrap: normal; }
 .blui-calendar .calendar__header button[aria-expanded] svg { flex-shrink: 0; }
 @media (max-width: 359px) {
-  .calendar-example, .layout-demo > .blui-calendar { width: calc(100% + 24px); margin-inline: -12px; }
+  .calendar-example, .layout-demo > .blui-calendar, .layout-demo :is(.blui-grid-item, .blui-stack) > .blui-calendar { width: calc(100% + 24px); margin-inline: -12px; }
   .blui-calendar .calendar__grid { width: min(308px, calc(100% + 28px)); }
   .blui-calendar .calendar__header { gap: 0; }
   .blui-calendar .calendar__header button[aria-expanded] { font-size: 14px; }

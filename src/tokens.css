@@ -1,4 +1,13 @@
 :root {
+  --blui-card-padding: 16px;
+}
+@media (min-width: 48rem) {
+  :root { --blui-card-padding: 20px; }
+}
+@media (min-width: 64rem) {
+  :root { --blui-card-padding: 24px; }
+}
+:root {
   --blui-form-gap: 16px;
   --blui-group-gap: 16px;
   --blui-section-gap: 32px;
@@ -10,6 +19,7 @@
   --blui-floating-ambient: #00000014;
   --blui-floating-key: #00000029;
   --blui-surface-canvas: #f5f5f5;
+  --blui-surface-default: #ffffff;
   --blui-surface-disabled: #e5e5e5;
   --blui-surface-hover: #f5f5f5;
   --blui-surface-pressed: #e5e5e5;
@@ -133,6 +143,7 @@
 .dark, :root:has(main.dark) {
   --blui-divider: #404040;
   --blui-subtle: #1c1c1c;
+  --blui-surface-default: #1c1c1c;
   --blui-success-tint: #052e16;
   --blui-warning-tint: #451a03;
   --blui-success-strong: #86efac;

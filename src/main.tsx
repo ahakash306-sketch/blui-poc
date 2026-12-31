@@ -6,7 +6,7 @@ import { Fields } from './Fields'
 import { Signup } from './Signup'
 import { Accordions, Alerts, Avatars } from './Examples'
 import { Container } from './Layout'
-import { Layouts } from './Layouts'
+import { Layouts, GridExamples } from './Layouts'
 import { Calendars } from './Calendars'
 import { Choices } from './Choices'
 import './playground.css'
@@ -19,7 +19,7 @@ function Playground() {
   const fields = page === 'fields'
   const signup = page === 'signup'
   const choices = page === 'choices'
-  const examples: Partial<Record<string, typeof Accordions>> = { accordion: Accordions, alerts: Alerts, avatars: Avatars, calendar: Calendars, layout: Layouts }
+  const examples: Partial<Record<string, typeof Accordions>> = { accordion: Accordions, alerts: Alerts, avatars: Avatars, calendar: Calendars, layout: Layouts, grid: GridExamples }
   const Example = examples[page]
   const title = Example ? page[0].toUpperCase() + page.slice(1) :
     signup ? 'Sign up' : choices ? 'Choice controls' : fields ? 'Text fields' : 'Buttons'
@@ -31,7 +31,7 @@ function Playground() {
   return (
     <main className={dark ? 'dark' : 'light'} data-theme={dark ? 'dark' : 'light'}>
       <Container>
-        <div className={page === 'layout' ? undefined : 'sheet'}>
+        <div className={page === 'layout' || page === 'grid' ? undefined : 'sheet'}>
           <header>
             <h1>blui. <span>{title}</span></h1>
             <Button variant="outline" icon={dark ? Sun : Moon} label={dark ? 'Light mode' : 'Dark mode'}

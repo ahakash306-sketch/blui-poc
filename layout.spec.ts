@@ -49,3 +49,70 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await expect(page.getByRole('button', { name: /^Time,/ })).toBeFocused()
   })
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test('Box, Flex, Grid and Grid Item with sign-up and Calendar in ' + colorScheme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    await page.goto('/#grid')
+    const box = page.locator('.blui-box')
+    const grid = box.locator('.blui-grid')
+    const calendar = box.locator('.blui-calendar')
+    const layout = page.getByRole('combobox', { name: 'Layout' })
+    for (const mode of ['Grid', 'Flex']) {
+      await layout.selectOption(mode)
+      for (const size of sizes) {
+        await page.setViewportSize({ width: size.width, height: 900 })
+        const wide = size.width >= 1024
+        const columns = wide ? 12 : size.width >= 768 ? 8 : 4
+        const gutter = size.width === 1440 ? 32 : size.width >= 768 ? 24 : 16
+        const gap = mode === 'Grid' ? gutter : size.gap
+        const form = (await box.locator('.signup').boundingBox())!
+        const dates = (await calendar.boundingBox())!
+        const contentWidth = size.container - 2 * size.padding
+        expect(form.width).toBe(size.form)
+        expect(dates.width).toBe(size.calendar)
+        if (mode === 'Grid') {
+          await expect(grid).toHaveCSS('gap', gutter + 'px')
+          const tracks = await grid.evaluate(n => getComputedStyle(n).gridTemplateColumns.split(' '))
+          expect(tracks).toHaveLength(columns)
+          const item = (await grid.locator('.blui-grid-item').first().boundingBox())!
+          expect(item.width).toBe(wide ? (contentWidth - gutter) / 2 : contentWidth)
+          expect(form.x + form.width / 2).toBeCloseTo(item.x + item.width / 2)
+        }
+        if (wide) {
+          expect(dates.y).toBeCloseTo(form.y)
+          expect(dates.x - form.x - form.width).toBe(mode === 'Grid' ? (contentWidth + gutter - 808) / 2 : gap)
+        } else {
+          expect(dates.y - form.y - form.height).toBeCloseTo(gap)
+          expect(form.x * 2 + form.width).toBe(size.width)
+          expect(dates.x * 2 + dates.width).toBe(size.width)
+        }
+        await expect(calendar.locator('.calendar__cell').first()).toHaveCSS('width', '44px')
+        await expect(calendar.locator('.calendar__cell').first()).toHaveCSS('transition-duration', '0s')
+        await page.getByRole('button', { name: 'Create account' }).click()
+        await expect(page.getByLabel('Full name')).toBeFocused()
+        await calendar.locator('.calendar__nav-button').last().press('Enter')
+        await expect(calendar.getByRole('grid')).toHaveAccessibleName(/February 2025/)
+        await calendar.locator('.calendar__nav-button').first().press('Enter')
+        await expect(calendar.getByRole('grid')).toHaveAccessibleName(/January 2025/)
+        const time = calendar.getByRole('button', { name: /^Time,/ })
+        await time.press('Enter')
+        await expect(calendar.getByRole('group', { name: 'Choose time' })).toBeVisible()
+        await page.keyboard.press('Escape')
+        await expect(time).toBeFocused()
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(size.width)
+      }
+    }
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await layout.selectOption('Grid')
+    await page.getByRole('combobox', { name: 'Span' }).selectOption('full')
+    await expect(grid.locator('.blui-grid-item').first()).toHaveCSS('width', '1312px')
+    await page.getByRole('combobox', { name: 'Box' }).selectOption('surface')
+    await expect(box).toHaveCSS('padding-top', '24px')
+    await expect(box).toHaveCSS('border-radius', '12px')
+    await expect(box).toHaveCSS('background-color', colorScheme === 'dark' ? 'rgb(28, 28, 28)' : 'rgb(255, 255, 255)')
+    await page.setViewportSize({ width: 320, height: 900 })
+    await expect(calendar.locator('.calendar__cell').first()).toHaveCSS('width', '44px')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  })
+}
