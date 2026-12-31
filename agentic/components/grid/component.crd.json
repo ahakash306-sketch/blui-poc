@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "grid",
+  "name": "Grid",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Align Grid Items on responsive columns.",
+  "useWhen": [
+    "Align Grid Items on responsive columns."
+  ],
+  "avoidWhen": [
+    "Use Flex for a single row of actions."
+  ],
+  "implementation": {
+    "export": "Grid",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Preserve existing shared CSS and locked toolchain; resolve component dependencies before use."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "166:21",
+        "name": "Grid"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Verified master and examples. Figma uses manual item widths for responsive spans."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Layout root and child content."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "className": {
+        "typescript": "string",
+        "required": false,
+        "description": "Additional CSS classes.",
+        "default": "",
+        "defaultSource": "wrapper"
+      },
+      "children": {
+        "typescript": "ReactNode",
+        "required": false,
+        "description": "Inherited div children."
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use GridItem as a direct child. Keep items in reading order.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [],
+  "states": [
+    {
+      "id": "wide",
+      "description": "Wide layout"
+    },
+    {
+      "id": "compact",
+      "description": "Compact layout"
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-grid-columns",
+      "purpose": "Responsive layout value."
+    },
+    {
+      "id": "--blui-group-gap",
+      "purpose": "Responsive layout value."
+    }
+  ],
+  "behavior": [
+    "Use GridItem as a direct child. Keep items in reading order."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "columns": "4",
+          "gutter": "16px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "columns": "8",
+          "gutter": "24px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "columns": "12",
+          "gutter": "24px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "columns": "12",
+          "gutter": "32px"
+        }
+      }
+    ],
+    "notes": [
+      "Both themes checked with sign-up and Calendar. The playground removes surface side padding below 392 px for day targets."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Native div.",
+    "requirements": [
+      "Preserve accessible names and semantic elements; verify both themes."
+    ],
+    "keyboard": [
+      "No keyboard behavior."
+    ],
+    "focus": [
+      "Preserve child focus order."
+    ],
+    "reducedMotion": [
+      "Shared motion tokens become 0ms under prefers-reduced-motion."
+    ],
+    "limitations": [
+      "Keyboard interaction belongs to child controls. Separate accessibility review pending."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use GridItem as a direct child. Keep items in reading order."
+    ],
+    "alternatives": [
+      "Use Flex for a single row of actions."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use GridItem as a direct child. Keep items in reading order."
+    ],
+    "forbiddenCombinations": [
+      "Do not reorder focusable children visually."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Grid example",
+      "path": "agentic/components/grid/examples/Example.tsx",
+      "description": "Example using existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Box, Flex, Grid and Grid Item with sign-up and Calendar in ",
+        "coverage": "Both themes, five widths, validation, navigation and time focus return."
+      }
+    ],
+    "evidence": [
+      "GitHub Actions run 52888052885 passed all 36 browser tests."
+    ],
+    "pending": [
+      "Review publication and accessibility requirements."
+    ]
+  },
+  "limitations": [
+    "Use Flex for a single row of actions."
+  ],
+  "guide": {
+    "href": "/#component/grid",
+    "reference": "agentic/components/grid/COMPONENT.md"
+  }
+}

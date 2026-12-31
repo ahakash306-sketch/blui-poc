@@ -1,5 +1,5 @@
 # Component selection
-Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 16 records in the audited packages are currently publication-ineligible.
+Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 20 records in the audited packages are currently publication-ineligible.
 
 ## Accordion (`accordion`)
 Export: `Accordion`.
@@ -162,3 +162,31 @@ Avoid:
 - Do not invent props or forward arbitrary HeroUI props.
 - Do not use error for Switch validation.
 Fallback: Report unsupported requirements instead of inventing an API.
+
+## Box (`box`)
+Export: `Box`.
+- Use Box for a flat surface or a plain wrapper.
+Avoid:
+- Use a semantic element inside Box for landmarks.
+Fallback: Report unsupported requirements instead of inventing props.
+
+## Flex (`flex`)
+Export: `Flex`.
+- Horizontal rows wrap and center. Vertical items stack and center.
+Avoid:
+- Use Grid for aligned columns.
+Fallback: Report unsupported requirements instead of inventing props.
+
+## Grid (`grid`)
+Export: `Grid`.
+- Use GridItem as a direct child. Keep items in reading order.
+Avoid:
+- Use Flex for a single row of actions.
+Fallback: Report unsupported requirements instead of inventing props.
+
+## Grid Item (`grid-item`)
+Export: `GridItem`.
+- Adaptive spans six columns on wide screens and the full row below 1024 px. Full spans the entire row.
+Avoid:
+- Use Grid Item only as a direct Grid child.
+Fallback: Report unsupported requirements instead of inventing props.

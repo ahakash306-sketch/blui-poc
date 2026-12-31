@@ -27,3 +27,29 @@ Import both from `src/Layout.tsx`. Container accepts div attributes and `width="
 ```
 
 The horizontal examples wrap when the two components and gap exceed the available width. The form retains its 440 px maximum and Calendar its 368 px maximum. Both can shrink. In Figma, set the parent device modes, then add instances to the Content slot. Select Direction and Gap on Stack. The Figma examples show layout states, while the React playground runs validation and date selection.
+
+## Box, Flex, Grid and Grid Item
+
+[Layout guide in Figma](https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Experiment?node-id=166-3676) · React playground `/#grid`
+
+Use Box for a plain wrapper or a padded flat surface. Flex defaults to horizontal, centered wrapping with a section gap. Use Grid for aligned columns and place GridItem directly inside it. Keep the source order consistent with reading order.
+
+| Viewport | Columns | Gutter | Adaptive span | Section gap | Surface padding / radius |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1440 | 12 | 32 | 6 | 64 | 24 / 12 |
+| 1280 | 12 | 24 | 6 | 56 | 24 / 12 |
+| 768 | 8 | 24 | 8 | 40 | 20 / 16 |
+| 360 | 4 | 16 | 4 | 32 | 16 / 16 |
+
+In Figma, apply device and color modes to the parent frame. Insert children into Content. Select Tone on Box, Direction and Gap on Flex, or Span on Grid Item. For Adaptive on desktop and laptop, resize each item to half the inner width after subtracting one gutter. Below 1024 px, use the full inner width. The React grid handles this automatically.
+
+```tsx
+<Box>
+  <Grid>
+    <GridItem><Signup /></GridItem>
+    <GridItem><CalendarExample /></GridItem>
+  </Grid>
+</Box>
+```
+
+The playground uses a plain Box by default. Switch to Surface to see the inset and radius. In this example the surface drops side padding below 392 px, keeping room for Calendar's seven 44 px targets. Use the Full span for a single row at every width. Test interaction in React and use the Figma examples for alignment.

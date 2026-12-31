@@ -54,6 +54,16 @@
     {
       "componentVersion": "0.1.0",
       "fileIds": [],
+      "id": "box",
+      "installable": false,
+      "kind": "layout",
+      "name": "Box",
+      "status": "unavailable",
+      "summary": "Group content with an optional padded surface."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
       "id": "button",
       "installable": false,
       "kind": "control",
@@ -100,6 +110,36 @@
       "name": "Container",
       "status": "unavailable",
       "summary": "Constrain and center page or reading content."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "flex",
+      "installable": false,
+      "kind": "layout",
+      "name": "Flex",
+      "status": "unavailable",
+      "summary": "Arrange children along one axis with semantic gaps."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "grid",
+      "installable": false,
+      "kind": "layout",
+      "name": "Grid",
+      "status": "unavailable",
+      "summary": "Align Grid Items on responsive columns."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "grid-item",
+      "installable": false,
+      "kind": "layout",
+      "name": "Grid Item",
+      "status": "unavailable",
+      "summary": "Span half or all of a responsive Grid row."
     },
     {
       "componentVersion": "0.1.0",
@@ -164,23 +204,23 @@
   ],
   "files": {
     "components.md": {
-      "href": "/registry/v0.1.0/components.md",
+      "href": "/registry/v0.2.0/components.md",
       "kind": "index",
       "mediaType": "text/markdown",
-      "sha256": "ada5cae9eaf1f7aec075d7cd644c3d627fc583305863515e971eedb33b365937",
-      "size": 1442,
+      "sha256": "d6c70ed34b2b92e31ef89cfa6d8d1e17a68719ecee7718913772e681ce9cc65b",
+      "size": 1716,
       "target": "components.md"
     },
     "llms.txt": {
-      "href": "/registry/v0.1.0/llms.txt",
+      "href": "/registry/v0.2.0/llms.txt",
       "kind": "index",
       "mediaType": "text/plain",
-      "sha256": "57421bd3157d32430016bd66d2ee442fd0fd0879b7681ea16a2d5be4ebf2c2c3",
+      "sha256": "dc5d78432d8b99801bc192ecac626399bcaa38aeead5898f0ffc2368011c8464",
       "size": 297,
       "target": "llms.txt"
     },
     "schemas/component.crd.schema.json": {
-      "href": "/registry/v0.1.0/schemas/component.crd.schema.json",
+      "href": "/registry/v0.2.0/schemas/component.crd.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
       "sha256": "7296fe4ea8e8b3a226dc382bd361b63fe9488a016e8a4b254b558cbf92a9ecec",
@@ -188,21 +228,21 @@
       "target": "schemas/component.crd.schema.json"
     },
     "schemas/manifest.schema.json": {
-      "href": "/registry/v0.1.0/schemas/manifest.schema.json",
+      "href": "/registry/v0.2.0/schemas/manifest.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
-      "sha256": "0b197d78650b380ca0e22f9a772f448f9252afe84f769eac704c5edfa9924295",
+      "sha256": "987bd7abd46c002c942de1d05995258fd996ca2e0221961e04f45ef9deeab474",
       "size": 3009,
       "target": "schemas/manifest.schema.json"
     }
   },
   "releaseStatus": "discovery-preview",
-  "releaseVersion": "0.1.0",
+  "releaseVersion": "0.2.0",
   "resources": {
-    "componentIndex": "/registry/v0.1.0/components.md",
-    "crdSchema": "/registry/v0.1.0/schemas/component.crd.schema.json",
-    "llms": "/registry/v0.1.0/llms.txt",
-    "manifestSchema": "/registry/v0.1.0/schemas/manifest.schema.json"
+    "componentIndex": "/registry/v0.2.0/components.md",
+    "crdSchema": "/registry/v0.2.0/schemas/component.crd.schema.json",
+    "llms": "/registry/v0.2.0/llms.txt",
+    "manifestSchema": "/registry/v0.2.0/schemas/manifest.schema.json"
   },
   "schemaVersion": "0.1.0"
 }

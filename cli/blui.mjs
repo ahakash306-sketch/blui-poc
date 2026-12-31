@@ -6,12 +6,13 @@ import {pathToFileURL} from 'node:url';
 const fail=m=>{throw new Error(m)};
 const safe=p=>typeof p==='string' && /^[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)*$/.test(p) && p.split('/').every(x=>x!=='.'&&x!=='..');
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const catalogueSizes = new Map([["0.1.0", 16], ["0.2.0", 20]]);
 export function validateManifest(m){
- if(!object(m)||m.schemaVersion!=='0.1.0'||m.releaseVersion!=='0.1.0'||m.releaseStatus!=='discovery-preview'||m.baseUrl!=='https://blui.itssky.co.in')fail('Unsupported manifest or release');
- if(!Array.isArray(m.components)||m.components.length!==16||!object(m.files)||Object.keys(m.files).length!==4||!object(m.resources))fail('Malformed manifest');
+ if(!object(m)||m.schemaVersion!=='0.1.0'||!catalogueSizes.has(m.releaseVersion)||m.releaseStatus!=='discovery-preview'||m.baseUrl!=='https://blui.itssky.co.in')fail('Unsupported manifest or release');
+ if(!Array.isArray(m.components)||m.components.length!==catalogueSizes.get(m.releaseVersion)||!object(m.files)||Object.keys(m.files).length!==4||!object(m.resources))fail('Malformed manifest');
  const ids=new Set();
  for(const c of m.components){if(!object(c)||typeof c.id!=='string'||!/^[a-z][a-z-]*$/.test(c.id)||ids.has(c.id)||!['name','kind','summary','componentVersion'].every(k=>typeof c[k]==='string'&&c[k].length)||c.installable!==false||c.status!=='unavailable'||!Array.isArray(c.fileIds)||c.fileIds.length)fail('Invalid preview component');ids.add(c.id)}
- for(const [id,f] of Object.entries(m.files)){if(!safe(id)||!object(f)||f.target!==id||f.href!==`/registry/v0.1.0/${id}`||!Number.isSafeInteger(f.size)||f.size<0||f.size>10000000||typeof f.sha256!=='string'||!/^[a-f0-9]{64}$/.test(f.sha256)||!['schema','index'].includes(f.kind)||typeof f.mediaType!=='string')fail('Invalid registry file: '+id)}
+ for(const [id,f] of Object.entries(m.files)){if(!safe(id)||!object(f)||f.target!==id||f.href!==`/registry/v${m.releaseVersion}/${id}`||!Number.isSafeInteger(f.size)||f.size<0||f.size>10000000||typeof f.sha256!=='string'||!/^[a-f0-9]{64}$/.test(f.sha256)||!['schema','index'].includes(f.kind)||typeof f.mediaType!=='string')fail('Invalid registry file: '+id)}
  for(const [k,id] of Object.entries({manifestSchema:'schemas/manifest.schema.json',crdSchema:'schemas/component.crd.schema.json',componentIndex:'components.md',llms:'llms.txt'})){if(!Object.hasOwn(m.files,id)||m.resources[k]!==m.files[id].href)fail('Invalid resource: '+k)}
  return m;
 }
@@ -20,7 +21,7 @@ async function remote(relative){const url=new URL(relative,'https://blui.itssky.
 export async function run(args){
  const a=[...args];let root;let json=false;for(let i=0;i<a.length;){if(a[i]==='--registry'){if(root||!a[i+1]||a[i+1].startsWith('--'))fail('Expected one registry directory');root=a[i+1];a.splice(i,2)}else if(a[i]==='--json'){json=true;a.splice(i,1)}else i++}
  const [cmd='help',term,mode,...extra]=a;
- if(cmd==='help'||cmd==='--help')return 'BLUI CLI 0.1.0-preview\nlist | search QUERY | inspect ID | validate | add ID --dry-run | add ID --apply\nOptions: --registry DIRECTORY (offline), --json\nInstallation is disabled for discovery previews.';
+ if(cmd==='help'||cmd==='--help')return 'BLUI CLI 0.2.0-preview\nlist | search QUERY | inspect ID | validate | add ID --dry-run | add ID --apply\nOptions: --registry DIRECTORY (offline), --json\nInstallation is disabled for discovery previews.';
  if(extra.length||!['list','search','inspect','validate','add'].includes(cmd)||(['list','validate'].includes(cmd)&&term!==undefined)||(['search','inspect'].includes(cmd)&&(!term||mode!==undefined))||(cmd==='add'&&(!term||!['--dry-run','--apply'].includes(mode))))fail('Invalid arguments; use --help');
  const load=p=>root?local(root,p.replace(/^\//,'')):remote(p);
  const m=validateManifest(JSON.parse(await load('/manifest.json')));

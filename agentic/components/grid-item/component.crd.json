@@ -1,0 +1,261 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "grid-item",
+  "name": "Grid Item",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Span half or all of a responsive Grid row.",
+  "useWhen": [
+    "Span half or all of a responsive Grid row."
+  ],
+  "avoidWhen": [
+    "Use Grid Item only as a direct Grid child."
+  ],
+  "implementation": {
+    "export": "GridItem",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [
+      "grid"
+    ],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Preserve existing shared CSS and locked toolchain; resolve component dependencies before use."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "166:27",
+        "name": "Grid Item"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Span",
+        "reactProp": "span",
+        "notes": "Use the corresponding lowercase value in React."
+      }
+    ],
+    "notes": [
+      "Verified master and examples. Figma uses manual item widths for responsive spans."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Layout root and child content."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "className": {
+        "typescript": "string",
+        "required": false,
+        "description": "Additional CSS classes.",
+        "default": "",
+        "defaultSource": "wrapper"
+      },
+      "children": {
+        "typescript": "ReactNode",
+        "required": false,
+        "description": "Inherited div children."
+      },
+      "span": {
+        "typescript": "'adaptive' | 'full'",
+        "required": false,
+        "description": "Adaptive spans six columns on wide screens and the full row below 1024 px. Full spans the entire row.",
+        "default": "adaptive",
+        "defaultSource": "wrapper",
+        "values": [
+          "adaptive",
+          "full"
+        ],
+        "valueCoverage": "complete"
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Adaptive spans six columns on wide screens and the full row below 1024 px. Full spans the entire row.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "span-adaptive",
+      "prop": "span",
+      "value": "adaptive",
+      "description": "Adaptive spans six columns on wide screens and the full row below 1024 px. Full spans the entire row."
+    },
+    {
+      "id": "span-full",
+      "prop": "span",
+      "value": "full",
+      "description": "Adaptive spans six columns on wide screens and the full row below 1024 px. Full spans the entire row."
+    }
+  ],
+  "states": [
+    {
+      "id": "adaptive",
+      "description": "Adaptive layout"
+    },
+    {
+      "id": "full",
+      "description": "Full layout"
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-grid-columns",
+      "purpose": "Responsive layout value."
+    },
+    {
+      "id": "--blui-group-gap",
+      "purpose": "Responsive layout value."
+    }
+  ],
+  "behavior": [
+    "Adaptive spans six columns on wide screens and the full row below 1024 px. Full spans the entire row."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "adaptive": "4",
+          "full": "4"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "adaptive": "8",
+          "full": "8"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "adaptive": "6",
+          "full": "12"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "adaptive": "6",
+          "full": "12"
+        }
+      }
+    ],
+    "notes": [
+      "Both themes checked with sign-up and Calendar. The playground removes surface side padding below 392 px for day targets."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Native div.",
+    "requirements": [
+      "Preserve accessible names and semantic elements; verify both themes."
+    ],
+    "keyboard": [
+      "No keyboard behavior."
+    ],
+    "focus": [
+      "Preserve child focus order."
+    ],
+    "reducedMotion": [
+      "Shared motion tokens become 0ms under prefers-reduced-motion."
+    ],
+    "limitations": [
+      "Keyboard interaction belongs to child controls. Separate accessibility review pending."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Adaptive spans six columns on wide screens and the full row below 1024 px. Full spans the entire row."
+    ],
+    "alternatives": [
+      "Use Grid Item only as a direct Grid child."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Adaptive spans six columns on wide screens and the full row below 1024 px. Full spans the entire row."
+    ],
+    "forbiddenCombinations": [
+      "Do not reorder focusable children visually."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Grid Item example",
+      "path": "agentic/components/grid-item/examples/Example.tsx",
+      "description": "Example using existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Box, Flex, Grid and Grid Item with sign-up and Calendar in ",
+        "coverage": "Both themes, five widths, validation, navigation and time focus return."
+      }
+    ],
+    "evidence": [
+      "GitHub Actions run 52888052885 passed all 36 browser tests."
+    ],
+    "pending": [
+      "Review publication and accessibility requirements."
+    ]
+  },
+  "limitations": [
+    "Use Grid Item only as a direct Grid child."
+  ],
+  "guide": {
+    "href": "/#component/grid-item",
+    "reference": "agentic/components/grid-item/COMPONENT.md"
+  }
+}

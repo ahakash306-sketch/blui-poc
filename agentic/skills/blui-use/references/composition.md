@@ -1,2 +1,4 @@
 # Composition
 Use Container for responsive bounds and Stack for spacing; inspect their CRDs for supported widths and gaps. Use fieldset only for related controls. Use TextField and Select for controlled string values; keep validation and submission in the host. CheckboxGroup supports independent choices; RadioGroup supports exclusive choices; Switch is for immediate settings. Use Alert for inline feedback and AlertDialog for consequential confirmation; its callback is not awaited. Accordion Group is an Accordion composition, not a separate export. Signup is a simulated demonstration, never a real authentication flow. Keep one primary action per task and meaningful accessible labels. Resolve dependencies recursively from the CRD, including styles and shared tokens.
+
+Use Box for a surface, Flex for a wrapping row and Grid with direct GridItem children for responsive columns. Preserve the source order of form and Calendar.

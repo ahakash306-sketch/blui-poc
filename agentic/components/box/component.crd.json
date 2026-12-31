@@ -1,0 +1,263 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "box",
+  "name": "Box",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Group content with an optional padded surface.",
+  "useWhen": [
+    "Group content with an optional padded surface."
+  ],
+  "avoidWhen": [
+    "Use a semantic element inside Box for landmarks."
+  ],
+  "implementation": {
+    "export": "Box",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Preserve existing shared CSS and locked toolchain; resolve component dependencies before use."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "166:7",
+        "name": "Box"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Tone",
+        "reactProp": "tone",
+        "notes": "Use the corresponding lowercase value in React."
+      }
+    ],
+    "notes": [
+      "Verified master and examples. Figma uses manual item widths for responsive spans."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Layout root and child content."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "className": {
+        "typescript": "string",
+        "required": false,
+        "description": "Additional CSS classes.",
+        "default": "",
+        "defaultSource": "wrapper"
+      },
+      "children": {
+        "typescript": "ReactNode",
+        "required": false,
+        "description": "Inherited div children."
+      },
+      "tone": {
+        "typescript": "'plain' | 'surface'",
+        "required": false,
+        "description": "Use Box for a flat surface or a plain wrapper.",
+        "default": "plain",
+        "defaultSource": "wrapper",
+        "values": [
+          "plain",
+          "surface"
+        ],
+        "valueCoverage": "complete"
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use Box for a flat surface or a plain wrapper.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "tone-plain",
+      "prop": "tone",
+      "value": "plain",
+      "description": "Use Box for a flat surface or a plain wrapper."
+    },
+    {
+      "id": "tone-surface",
+      "prop": "tone",
+      "value": "surface",
+      "description": "Use Box for a flat surface or a plain wrapper."
+    }
+  ],
+  "states": [
+    {
+      "id": "plain",
+      "description": "Plain layout"
+    },
+    {
+      "id": "surface",
+      "description": "Surface layout"
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-surface-default",
+      "purpose": "Responsive layout value."
+    },
+    {
+      "id": "--blui-card-padding",
+      "purpose": "Responsive layout value."
+    },
+    {
+      "id": "--blui-card-radius",
+      "purpose": "Responsive layout value."
+    }
+  ],
+  "behavior": [
+    "Use Box for a flat surface or a plain wrapper."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "surface-padding": "16px",
+          "surface-radius": "16px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "surface-padding": "20px",
+          "surface-radius": "16px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "surface-padding": "24px",
+          "surface-radius": "12px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "surface-padding": "24px",
+          "surface-radius": "12px"
+        }
+      }
+    ],
+    "notes": [
+      "Both themes checked with sign-up and Calendar. The playground removes surface side padding below 392 px for day targets."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Native div.",
+    "requirements": [
+      "Preserve accessible names and semantic elements; verify both themes."
+    ],
+    "keyboard": [
+      "No keyboard behavior."
+    ],
+    "focus": [
+      "Preserve child focus order."
+    ],
+    "reducedMotion": [
+      "Shared motion tokens become 0ms under prefers-reduced-motion."
+    ],
+    "limitations": [
+      "Keyboard interaction belongs to child controls. Separate accessibility review pending."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use Box for a flat surface or a plain wrapper."
+    ],
+    "alternatives": [
+      "Use a semantic element inside Box for landmarks."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use Box for a flat surface or a plain wrapper."
+    ],
+    "forbiddenCombinations": [
+      "Do not reorder focusable children visually."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Box example",
+      "path": "agentic/components/box/examples/Example.tsx",
+      "description": "Example using existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Box, Flex, Grid and Grid Item with sign-up and Calendar in ",
+        "coverage": "Both themes, five widths, validation, navigation and time focus return."
+      }
+    ],
+    "evidence": [
+      "GitHub Actions run 52888052885 passed all 36 browser tests."
+    ],
+    "pending": [
+      "Review publication and accessibility requirements."
+    ]
+  },
+  "limitations": [
+    "Use a semantic element inside Box for landmarks."
+  ],
+  "guide": {
+    "href": "/#component/box",
+    "reference": "agentic/components/box/COMPONENT.md"
+  }
+}
