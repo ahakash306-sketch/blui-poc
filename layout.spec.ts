@@ -309,6 +309,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
       expect(Number(await handle.getAttribute('aria-valuenow'))).toBeGreaterThan(50)
       await handle.dblclick()
       await expect(handle).toHaveAttribute('aria-valuenow', '50')
+      await expect.poll(() => second.evaluate(node =>
+        node.tabIndex === (node.scrollHeight > node.clientHeight ? 0 : -1)
+      )).toBe(true)
       await handle.press('Tab')
       const month = calendar.locator('.calendar__header button[aria-expanded]')
       if (await second.evaluate(node => node === document.activeElement)) {
