@@ -1,3 +1,4 @@
+import { Separator } from '@heroui/react'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import './layout.css'
 
@@ -44,4 +45,26 @@ type GridItemProps = ComponentPropsWithoutRef<'div'> & { span?: 'adaptive' | 'fu
 
 export function GridItem({ span = 'adaptive', className = '', ...props }: GridItemProps) {
   return <div {...props} className={'blui-grid-item ' + className} data-span={span} />
+}
+
+type Orientation = 'horizontal' | 'vertical'
+
+type DividerProps = {
+  orientation?: Orientation
+  decorative?: boolean
+  className?: string
+}
+
+export function Divider({ orientation = 'horizontal', decorative = false, className = '' }: DividerProps) {
+  return <Separator orientation={orientation} isDecorative={decorative}
+    className={'blui-divider ' + className} />
+}
+
+type SpacerProps = {
+  orientation?: Orientation
+  gap?: StackProps['gap']
+}
+
+export function Spacer({ orientation = 'vertical', gap = 'group' }: SpacerProps) {
+  return <div aria-hidden="true" className="blui-spacer" data-orientation={orientation} data-gap={gap} />
 }

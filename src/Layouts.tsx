@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { CalendarExample } from './Calendars'
+import { Button } from './Button'
 import { Signup } from './Signup'
-import { Box, Flex, Grid, GridItem, Stack } from './Layout'
+import { Box, Divider, Flex, Grid, GridItem, Spacer, Stack } from './Layout'
 
 export function Layouts() {
   const [direction, setDirection] = useState<'vertical' | 'horizontal'>('vertical')
@@ -60,5 +61,43 @@ export function GridExamples() {
         <CalendarExample />
       </Flex>}
     </Box>
+  </>
+}
+
+export function SpacingExamples() {
+  const [gap, setGap] = useState<'form' | 'group' | 'section'>('group')
+  const content = useRef<HTMLDivElement>(null)
+  const focus = (selector: string) => content.current?.querySelector<HTMLElement>(selector)?.focus()
+  return <>
+    <div className="controls">
+      <label>Space below divider
+        <select value={gap} onChange={event => setGap(event.target.value as typeof gap)}>
+          <option value="form">Form</option><option value="group">Group</option><option value="section">Section</option>
+        </select>
+      </label>
+    </div>
+    <div ref={content}>
+      <Box className="layout-demo">
+        <Stack>
+          <Flex>
+            <div className="layout-shortcuts">
+              <Button variant="secondary" label="Profile" onPress={() => focus('.signup input[name=name], .signup h2[tabindex]')} />
+              <Spacer orientation="horizontal" gap="form" />
+              <Divider orientation="vertical" decorative />
+              <Spacer orientation="horizontal" gap="form" />
+              <Button variant="secondary" label="Schedule" onPress={() => focus('.blui-calendar button[aria-expanded]')} />
+            </div>
+          </Flex>
+          <Box>
+            <Divider />
+            <Spacer gap={gap} />
+            <Grid>
+              <GridItem><Signup /></GridItem>
+              <GridItem><CalendarExample /></GridItem>
+            </Grid>
+          </Box>
+        </Stack>
+      </Box>
+    </div>
   </>
 }

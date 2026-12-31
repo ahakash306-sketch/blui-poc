@@ -129,6 +129,7 @@
 
 :root {
   --blui-divider: #e5e5e5;
+  --blui-divider-width: 1px;
   --blui-subtle: #fafafa;
   --blui-success-tint: #f0fdf4;
   --blui-warning-tint: #fffbeb;

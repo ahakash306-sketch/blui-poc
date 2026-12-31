@@ -116,3 +116,58 @@ for (const colorScheme of ['light', 'dark'] as const) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   })
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test('Divider and Spacer preserve layout and keyboard order in ' + colorScheme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    await page.goto('/#spacing')
+    const demo = page.locator('.layout-demo')
+    const row = demo.locator('.layout-shortcuts')
+    const rule = demo.getByRole('separator')
+    const vertical = row.locator('.blui-divider')
+    const spacing = page.getByRole('combobox', { name: 'Space below divider' })
+    const profile = row.getByRole('button', { name: 'Profile' })
+    const schedule = row.getByRole('button', { name: 'Schedule' })
+    const form = demo.locator('.signup')
+    const calendar = demo.locator('.blui-calendar')
+    await expect(rule).toHaveCount(1)
+    await expect(vertical).not.toHaveAttribute('role', 'separator')
+    await expect(demo.locator('.blui-spacer[aria-hidden=true]')).toHaveCount(3)
+    for (const size of sizes) {
+      await page.setViewportSize({ width: size.width, height: 900 })
+      const formGap = size.width >= 1024 ? 24 : size.width >= 768 ? 20 : 16
+      const groupGap = size.width >= 1440 ? 32 : size.width >= 768 ? 24 : 16
+      await expect(rule).toHaveCSS('height', '1px')
+      await expect(rule).toHaveCSS('width', size.container - 2 * size.padding + 'px')
+      await expect(vertical).toHaveCSS('width', '1px')
+      const color = colorScheme === 'light' ? 'rgb(229, 229, 229)' : 'rgb(64, 64, 64)'
+      await expect(rule).toHaveCSS('background-color', color)
+      await expect(vertical).toHaveCSS('background-color', color)
+      const left = (await profile.boundingBox())!
+      const right = (await schedule.boundingBox())!
+      const line = (await vertical.boundingBox())!
+      expect(line.x - left.x - left.width).toBeCloseTo(formGap)
+      expect(right.x - line.x - line.width).toBeCloseTo(formGap)
+      expect(line.height).toBeGreaterThanOrEqual(44)
+      for (const [gap, value] of [['form', formGap], ['section', size.gap], ['group', groupGap]] as const) {
+        await spacing.selectOption(gap)
+        const divider = (await rule.boundingBox())!
+        const signup = (await form.boundingBox())!
+        const dates = (await calendar.boundingBox())!
+        expect(signup.y - divider.y - divider.height).toBeCloseTo(value)
+        expect(signup.width).toBe(size.form)
+        expect(dates.width).toBe(size.calendar)
+        if (size.width >= 1024) expect(dates.y).toBeCloseTo(signup.y)
+        else expect(dates.y - signup.y - signup.height).toBeCloseTo(groupGap)
+      }
+      await profile.press('Tab')
+      await expect(schedule).toBeFocused()
+      await schedule.press('Enter')
+      await expect(calendar.locator('button[aria-expanded]')).toBeFocused()
+      await profile.press('Enter')
+      await expect(page.getByLabel('Full name')).toBeFocused()
+      await expect(calendar.locator('.calendar__cell').first()).toHaveCSS('width', '44px')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(size.width)
+    }
+  })
+}

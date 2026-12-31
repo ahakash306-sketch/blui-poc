@@ -78,3 +78,29 @@
 @media (max-width: 391px) {
   .layout-demo.blui-box[data-tone=surface] { padding-inline: 0; }
 }
+
+.blui-divider.separator {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--blui-divider);
+}
+.blui-divider.separator--horizontal { width: 100%; height: var(--blui-divider-width); }
+.blui-divider.separator--vertical { width: var(--blui-divider-width); height: auto; align-self: stretch; }
+
+.blui-spacer {
+  --spacer-size: var(--blui-group-gap);
+  flex: none;
+  width: 0;
+  height: var(--spacer-size);
+}
+.blui-spacer[data-gap=form] { --spacer-size: var(--blui-form-gap); }
+.blui-spacer[data-gap=section] { --spacer-size: var(--blui-section-gap); }
+.blui-spacer[data-orientation=horizontal] { width: var(--spacer-size); height: 0; }
+
+.layout-shortcuts {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
