@@ -311,7 +311,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await expect(handle).toHaveAttribute('aria-valuenow', '50')
       await handle.press('Tab')
       const month = calendar.locator('.calendar__header button[aria-expanded]')
-      if (await second.getAttribute('tabindex') === '0') await second.press('Tab')
+      if (await second.evaluate(node => node === document.activeElement)) {
+        await expect(second).toHaveAttribute('tabindex', '0')
+        await page.keyboard.press('Tab')
+      }
       await expect(month).toBeFocused()
       await expect(input).toHaveValue('Alex')
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(size.width)
