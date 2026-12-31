@@ -240,3 +240,16 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+test.describe('Scroll Area on a touch screen', () => {
+  test.use({ hasTouch: true, viewport: { width: 360, height: 800 } })
+  test('touch shortcuts reveal the destination and keep the form usable', async ({ page }) => {
+    await page.goto('/#scroll')
+    const rail = page.getByRole('region', { name: 'Section shortcuts' })
+    const panel = page.getByRole('region', { name: 'Sign-up form and Calendar' })
+    await rail.getByRole('button', { name: 'Schedule' }).tap()
+    await expect(panel.locator('.calendar__header button[aria-expanded]')).toBeInViewport({ ratio: 1 })
+    await rail.getByRole('button', { name: 'Profile' }).tap()
+    await expect(panel.getByLabel('Full name')).toBeInViewport({ ratio: 1 })
+  })
+})

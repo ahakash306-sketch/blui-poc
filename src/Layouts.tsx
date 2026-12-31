@@ -113,11 +113,18 @@ const shortcuts = [
 
 export function ScrollExamples() {
   const content = useRef<HTMLDivElement>(null)
+  function showSection(selector: string) {
+    const target = content.current?.querySelector<HTMLElement>(selector)
+    if (!target) return
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+
   return <div className="layout-demo" ref={content}>
     <Stack>
       <ScrollArea orientation="horizontal" label="Section shortcuts" className="scroll-shortcuts">
         {shortcuts.map(([label, selector]) => <Button key={label} variant="secondary" label={label}
-          onPress={() => content.current?.querySelector<HTMLElement>(selector)?.focus()} />)}
+          onPress={() => showSection(selector)} />)}
       </ScrollArea>
       <ScrollArea label="Sign-up form and Calendar" className="scroll-layout">
         <Grid>
