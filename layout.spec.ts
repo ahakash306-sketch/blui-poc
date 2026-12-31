@@ -163,7 +163,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await profile.press('Tab')
       await expect(schedule).toBeFocused()
       await schedule.press('Enter')
-      await expect(calendar.locator('button[aria-expanded]')).toBeFocused()
+      await expect(calendar.locator('.calendar__header button[aria-expanded]')).toBeFocused()
       await profile.press('Enter')
       await expect(page.getByLabel('Full name')).toBeFocused()
       await expect(calendar.locator('.calendar__cell').first()).toHaveCSS('width', '44px')

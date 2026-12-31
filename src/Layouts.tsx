@@ -85,7 +85,7 @@ export function SpacingExamples() {
               <Spacer orientation="horizontal" gap="form" />
               <Divider orientation="vertical" decorative />
               <Spacer orientation="horizontal" gap="form" />
-              <Button variant="secondary" label="Schedule" onPress={() => focus('.blui-calendar button[aria-expanded]')} />
+              <Button variant="secondary" label="Schedule" onPress={() => focus('.blui-calendar .calendar__header button[aria-expanded]')} />
             </div>
           </Flex>
           <Box>

@@ -53,3 +53,24 @@ In Figma, apply device and color modes to the parent frame. Insert children into
 ```
 
 The playground uses a plain Box by default. Switch to Surface to see the inset and radius. In this example the surface drops side padding below 392 px, keeping room for Calendar's seven 44 px targets. Use the Full span for a single row at every width. Test interaction in React and use the Figma examples for alignment.
+
+## Divider and Spacer
+
+[Figma guide](https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Experiment?node-id=169-2197) · React playground `/#spacing`
+
+Use Divider to mark a boundary. Its default horizontal line fills the parent width. A vertical line stretches in a flex row. Both use the 1 px divider token and the theme border color. Set `decorative` for visual separation only. The default exposes separator semantics.
+
+Use Spacer for a single break in an otherwise gapless parent. Set `orientation="horizontal"` for width, or keep the default vertical orientation for height. The default gap is group. Spacer is hidden from assistive technology and takes no focus. Use a parent gap for repeated distances.
+
+```tsx
+<Box>
+  <Divider />
+  <Spacer gap="group" />
+  <Grid>
+    <GridItem><Signup /></GridItem>
+    <GridItem><CalendarExample /></GridItem>
+  </Grid>
+</Box>
+```
+
+The playground uses Form spacing on both sides of the decorative vertical line and a selectable gap below the horizontal rule. Profile focuses the name field and Schedule focuses the month selector. In Figma, choose Orientation and Gap on instances, and set the device and theme modes on the parent frame. The interactive shortcuts run in React.
