@@ -74,3 +74,17 @@ Use Spacer for a single break in an otherwise gapless parent. Set `orientation="
 ```
 
 The playground uses Form spacing on both sides of the decorative vertical line and a selectable gap below the horizontal rule. Profile focuses the name field and Schedule focuses the month selector. In Figma, choose Orientation and Gap on instances, and set the device and theme modes on the parent frame. The interactive shortcuts run in React.
+
+## Scroll Area
+
+[Figma guide](https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Experiment?node-id=176-2224) · React playground `/#scroll`
+
+Use a named region when content needs a bounded viewport. Each region scrolls on one axis. Vertical is the default with a 30 rem maximum height. For a horizontal strip, keep children on one row and constrain the available width.
+
+```tsx
+<ScrollArea label="Account settings">
+  <Signup />
+</ScrollArea>
+```
+
+Tab enters the region when it overflows. Use arrows to scroll and Home or End to reach either edge. Tab continues into the controls. The shortcuts focus the corresponding fields and Calendar header. Child controls retain their keyboard behavior. In Figma, select Orientation, insert items into Content and use Present to scroll.

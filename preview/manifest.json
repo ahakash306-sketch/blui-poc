@@ -174,6 +174,16 @@
     {
       "componentVersion": "0.1.0",
       "fileIds": [],
+      "id": "scroll-area",
+      "installable": false,
+      "kind": "layout",
+      "name": "Scroll Area",
+      "status": "unavailable",
+      "summary": "Keep overflowing content accessible within a named region."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
       "id": "select",
       "installable": false,
       "kind": "control",
@@ -224,23 +234,23 @@
   ],
   "files": {
     "components.md": {
-      "href": "/registry/v0.3.0/components.md",
+      "href": "/registry/v0.4.0/components.md",
       "kind": "index",
       "mediaType": "text/markdown",
-      "sha256": "3e2e2d2bb1c5b331accba94c23d05b6f454f8d5e75fcae04fa69d591b00c61a0",
-      "size": 1862,
+      "sha256": "96daf77cab73ec2acc351aeb30c6ca77f662a42950fd7acc5db4d0538c4471b1",
+      "size": 1956,
       "target": "components.md"
     },
     "llms.txt": {
-      "href": "/registry/v0.3.0/llms.txt",
+      "href": "/registry/v0.4.0/llms.txt",
       "kind": "index",
       "mediaType": "text/plain",
-      "sha256": "e41c6be7339175592f156231dde61b6d9c90a5e704a9b150c32ba7979c6e4dc4",
+      "sha256": "fb5f124f874cf5a611862f01a93e1806067b7560b51adbbd8537b0638d9ef49c",
       "size": 297,
       "target": "llms.txt"
     },
     "schemas/component.crd.schema.json": {
-      "href": "/registry/v0.3.0/schemas/component.crd.schema.json",
+      "href": "/registry/v0.4.0/schemas/component.crd.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
       "sha256": "7296fe4ea8e8b3a226dc382bd361b63fe9488a016e8a4b254b558cbf92a9ecec",
@@ -248,21 +258,21 @@
       "target": "schemas/component.crd.schema.json"
     },
     "schemas/manifest.schema.json": {
-      "href": "/registry/v0.3.0/schemas/manifest.schema.json",
+      "href": "/registry/v0.4.0/schemas/manifest.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
-      "sha256": "b272d6b2c855422d53010db3fc9613f47dc7328198286cfbde857e47df1afe7b",
+      "sha256": "5b917483cd10b57420a9e2dee5e2f7252ad5d5dcb607ed09277b4e392eb4c924",
       "size": 3009,
       "target": "schemas/manifest.schema.json"
     }
   },
   "releaseStatus": "discovery-preview",
-  "releaseVersion": "0.3.0",
+  "releaseVersion": "0.4.0",
   "resources": {
-    "componentIndex": "/registry/v0.3.0/components.md",
-    "crdSchema": "/registry/v0.3.0/schemas/component.crd.schema.json",
-    "llms": "/registry/v0.3.0/llms.txt",
-    "manifestSchema": "/registry/v0.3.0/schemas/manifest.schema.json"
+    "componentIndex": "/registry/v0.4.0/components.md",
+    "crdSchema": "/registry/v0.4.0/schemas/component.crd.schema.json",
+    "llms": "/registry/v0.4.0/llms.txt",
+    "manifestSchema": "/registry/v0.4.0/schemas/manifest.schema.json"
   },
   "schemaVersion": "0.1.0"
 }

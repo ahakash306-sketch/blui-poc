@@ -4,3 +4,5 @@ Use only approved public Figma references from the selected release. If a CRD ma
 The draft layout masters use Content slots. Select Tone, Direction, Gap or Span on the matching instance. Apply device and theme modes to the parent frame, then resize Grid Items for the chosen span.
 
 Divider and Spacer have Orientation variants. Spacer also has a Gap variant. Use parent modes for responsive values. The decorative flag controls React semantics only.
+
+Use the Scroll Area Orientation variant, place items in Content and confirm overflow in Present. The React label supplies the accessible name.

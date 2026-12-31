@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "scroll-area",
+  "name": "Scroll Area",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Keep overflowing content accessible within a named region.",
+  "useWhen": [
+    "Keep overflowing content accessible within a named region."
+  ],
+  "avoidWhen": [
+    "Prefer ordinary page scrolling for long, uninterrupted text."
+  ],
+  "implementation": {
+    "export": "ScrollArea",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Preserve existing shared CSS and locked toolchain; resolve component dependencies before use."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "176:7",
+        "name": "Scroll Area"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Orientation",
+        "reactProp": "orientation",
+        "notes": "Use the corresponding lowercase value in React."
+      }
+    ],
+    "notes": [
+      "Orientation and the editable Content slot match the design. Figma uses prototype overflow."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Named viewport with an inner content wrapper."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "orientation": {
+        "typescript": "'vertical' | 'horizontal'",
+        "required": false,
+        "description": "Scroll on one axis.",
+        "default": "vertical",
+        "defaultSource": "wrapper",
+        "values": [
+          "vertical",
+          "horizontal"
+        ],
+        "valueCoverage": "complete"
+      },
+      "label": {
+        "typescript": "string",
+        "required": true,
+        "description": "Accessible region name."
+      },
+      "children": {
+        "typescript": "ReactNode",
+        "required": true,
+        "description": "Scrollable content."
+      },
+      "className": {
+        "typescript": "string",
+        "required": false,
+        "default": "",
+        "defaultSource": "wrapper",
+        "description": "Additional sizing classes."
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Provide a descriptive label. Constrain height for vertical scrolling and width for horizontal scrolling. Keep focusable children in reading order.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "orientation-vertical",
+      "prop": "orientation",
+      "value": "vertical",
+      "description": "Scroll on one axis."
+    },
+    {
+      "id": "orientation-horizontal",
+      "prop": "orientation",
+      "value": "horizontal",
+      "description": "Scroll on one axis."
+    }
+  ],
+  "states": [
+    {
+      "id": "vertical",
+      "description": "Vertical orientation."
+    },
+    {
+      "id": "horizontal",
+      "description": "Horizontal orientation."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-focus-ring",
+      "purpose": "Focus styling and content clearance."
+    },
+    {
+      "id": "--blui-icon-gap",
+      "purpose": "Focus styling and content clearance."
+    }
+  ],
+  "behavior": [
+    "Provide a descriptive label. Constrain height for vertical scrolling and width for horizontal scrolling. Keep focusable children in reading order."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "vertical-limit": "480px",
+          "horizontal-inset": "8px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "vertical-limit": "480px",
+          "horizontal-inset": "8px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "vertical-limit": "480px",
+          "horizontal-inset": "8px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "vertical-limit": "480px",
+          "horizontal-inset": "8px"
+        }
+      }
+    ],
+    "notes": [
+      "The playground uses a 440 px maximum for shortcuts and allows the form and Calendar to reflow."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Named region with native scrollbars.",
+    "requirements": [
+      "Preserve accessible names and semantic elements; verify both themes."
+    ],
+    "keyboard": [
+      "Tab to a scrollable region. Use arrow keys, Home and End."
+    ],
+    "focus": [
+      "Only overflowing regions enter the tab order. Child controls keep their own keys."
+    ],
+    "reducedMotion": [
+      "No animated scrolling."
+    ],
+    "limitations": [
+      "Use distinct labels for multiple scroll regions."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Provide a descriptive label. Constrain height for vertical scrolling and width for horizontal scrolling. Keep focusable children in reading order."
+    ],
+    "alternatives": [
+      "Prefer ordinary page scrolling for long, uninterrupted text."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Provide a descriptive label. Constrain height for vertical scrolling and width for horizontal scrolling. Keep focusable children in reading order."
+    ],
+    "forbiddenCombinations": [
+      "Avoid nested scroll areas on the same axis."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Scroll Area example",
+      "path": "agentic/components/scroll-area/examples/Example.tsx",
+      "description": "Example using existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Scroll Area keeps both axes accessible in ",
+        "coverage": "Both themes, five widths, wheel scrolling, keyboard focus and overflow."
+      }
+    ],
+    "evidence": [
+      "GitHub Actions run 52971486365 passed 41 browser tests."
+    ],
+    "pending": [
+      "Public distribution and independent accessibility review."
+    ]
+  },
+  "limitations": [
+    "Prefer ordinary page scrolling for long, uninterrupted text."
+  ],
+  "guide": {
+    "href": "/#component/scroll-area",
+    "reference": "agentic/components/scroll-area/COMPONENT.md"
+  }
+}

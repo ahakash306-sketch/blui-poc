@@ -1,5 +1,5 @@
 # Component selection
-Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 22 records in the audited packages are currently publication-ineligible.
+Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 23 records in the audited packages are currently publication-ineligible.
 
 ## Accordion (`accordion`)
 Export: `Accordion`.
@@ -204,3 +204,9 @@ Export: `Spacer`.
 Avoid:
 - Use parent gaps for repeated spacing.
 Fallback: Report unsupported requirements instead of inventing props.
+
+## Scroll Area (`scroll-area`)
+Export: `ScrollArea`.
+- Provide a descriptive label. Constrain height for vertical scrolling and width for horizontal scrolling. Keep focusable children in reading order.
+Avoid:
+- Prefer ordinary page scrolling for long, uninterrupted text.

@@ -4,3 +4,5 @@ Use Container for responsive bounds and Stack for spacing; inspect their CRDs fo
 Use Box for a surface, Flex for a wrapping row and Grid with direct GridItem children for responsive columns. Preserve the source order of form and Calendar.
 
 Use Divider for a boundary and Spacer for a single gap. Keep repeated spacing on the parent.
+
+Use a named ScrollArea for overflow. Choose one axis per region and keep child actions reachable.
