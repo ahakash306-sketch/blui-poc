@@ -93,18 +93,25 @@ export function ScrollArea({ label, children, orientation = 'vertical', classNam
     return () => observer.disconnect()
   }, [horizontal])
 
-  function moveToEdge(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.target !== event.currentTarget || event.ctrlKey || event.metaKey || event.altKey ||
-        (event.key !== 'Home' && event.key !== 'End')) return
-    event.preventDefault()
+  function scrollByKey(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.target !== event.currentTarget || event.ctrlKey || event.metaKey || event.altKey) return
     const node = event.currentTarget
-    const end = event.key === 'End'
-    if (horizontal) node.scrollLeft = end ? node.scrollWidth : 0
-    else node.scrollTop = end ? node.scrollHeight : 0
+    const start = horizontal ? 'ArrowLeft' : 'ArrowUp'
+    const end = horizontal ? 'ArrowRight' : 'ArrowDown'
+    const step = parseFloat(getComputedStyle(node).lineHeight) || 24
+    const current = horizontal ? node.scrollLeft : node.scrollTop
+    let position: number
+    if (event.key === 'Home') position = 0
+    else if (event.key === 'End') position = horizontal ? node.scrollWidth : node.scrollHeight
+    else if (event.key === start) position = current - step
+    else if (event.key === end) position = current + step
+    else return
+    event.preventDefault()
+    node.scrollTo(horizontal ? { left: position, behavior: 'instant' } : { top: position, behavior: 'instant' })
   }
 
   return <div ref={viewport} role="region" aria-label={label} tabIndex={overflow ? 0 : -1}
-    data-orientation={orientation} className={'blui-scroll-area ' + className} onKeyDown={moveToEdge}>
+    data-orientation={orientation} className={'blui-scroll-area ' + className} onKeyDown={scrollByKey}>
     <div className="blui-scroll-content">{children}</div>
   </div>
 }
