@@ -13,6 +13,7 @@ Discovery preview only. No installable agentic components are released. Existing
 - **Checkbox** (`checkbox`): Toggle an independent choice or represent partial selection.
 - **CheckboxGroup** (`checkbox-group`): Select multiple independent options.
 - **Container** (`container`): Constrain and center page or reading content.
+- **Divider** (`divider`): Separate content groups with a theme-aware rule.
 - **Flex** (`flex`): Arrange children along one axis with semantic gaps.
 - **Grid** (`grid`): Align Grid Items on responsive columns.
 - **Grid Item** (`grid-item`): Span half or all of a responsive Grid row.
@@ -20,5 +21,6 @@ Discovery preview only. No installable agentic components are released. Existing
 - **RadioGroup** (`radio-group`): Choose exactly one option from a group.
 - **Select** (`select`): Choose one option from a defined local list with a value-bearing field trigger.
 - **Signup** (`signup`): Demonstrate a composed sign-up form with validation and recovery.
+- **Spacer** (`spacer`): Add a single token-sized gap along one axis.
 - **Stack** (`stack`): Arrange content with semantic spacing.
 - **Switch** (`switch`): Toggle an immediate binary setting.

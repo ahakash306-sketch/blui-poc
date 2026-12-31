@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "spacer",
+  "name": "Spacer",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Add a single token-sized gap along one axis.",
+  "useWhen": [
+    "Add a single token-sized gap along one axis."
+  ],
+  "avoidWhen": [
+    "Use parent gaps for repeated spacing."
+  ],
+  "implementation": {
+    "export": "Spacer",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Preserve existing shared CSS and locked toolchain; resolve component dependencies before use."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "169:12",
+        "name": "Spacer"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Orientation",
+        "reactProp": "orientation",
+        "notes": "Use the corresponding lowercase value in React."
+      },
+      {
+        "figmaProperty": "Gap",
+        "reactProp": "gap",
+        "notes": "Use the corresponding lowercase value in React."
+      }
+    ],
+    "notes": [
+      "Orientation verified in the Figma component set. Apply device and theme modes to the parent."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Empty space on one axis."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "orientation": {
+        "typescript": "'vertical' | 'horizontal'",
+        "required": false,
+        "description": "Choose form, group or section spacing in a parent with zero gap. Horizontal sets width and vertical sets height.",
+        "default": "vertical",
+        "defaultSource": "wrapper",
+        "values": [
+          "vertical",
+          "horizontal"
+        ],
+        "valueCoverage": "complete"
+      },
+      "gap": {
+        "typescript": "'group' | 'form' | 'section'",
+        "required": false,
+        "description": "Choose form, group or section spacing in a parent with zero gap. Horizontal sets width and vertical sets height.",
+        "default": "group",
+        "defaultSource": "wrapper",
+        "values": [
+          "group",
+          "form",
+          "section"
+        ],
+        "valueCoverage": "complete"
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Choose form, group or section spacing in a parent with zero gap. Horizontal sets width and vertical sets height.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "orientation-vertical",
+      "prop": "orientation",
+      "value": "vertical",
+      "description": "Choose form, group or section spacing in a parent with zero gap. Horizontal sets width and vertical sets height."
+    },
+    {
+      "id": "orientation-horizontal",
+      "prop": "orientation",
+      "value": "horizontal",
+      "description": "Choose form, group or section spacing in a parent with zero gap. Horizontal sets width and vertical sets height."
+    },
+    {
+      "id": "gap-group",
+      "prop": "gap",
+      "value": "group",
+      "description": "Choose form, group or section spacing in a parent with zero gap. Horizontal sets width and vertical sets height."
+    },
+    {
+      "id": "gap-form",
+      "prop": "gap",
+      "value": "form",
+      "description": "Choose form, group or section spacing in a parent with zero gap. Horizontal sets width and vertical sets height."
+    },
+    {
+      "id": "gap-section",
+      "prop": "gap",
+      "value": "section",
+      "description": "Choose form, group or section spacing in a parent with zero gap. Horizontal sets width and vertical sets height."
+    }
+  ],
+  "states": [
+    {
+      "id": "vertical",
+      "description": "Vertical orientation."
+    },
+    {
+      "id": "horizontal",
+      "description": "Horizontal orientation."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-form-gap",
+      "purpose": "Theme and layout value."
+    },
+    {
+      "id": "--blui-group-gap",
+      "purpose": "Theme and layout value."
+    },
+    {
+      "id": "--blui-section-gap",
+      "purpose": "Theme and layout value."
+    }
+  ],
+  "behavior": [
+    "Choose form, group or section spacing in a parent with zero gap. Horizontal sets width and vertical sets height."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "form": "16px",
+          "group": "16px",
+          "section": "32px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "form": "20px",
+          "group": "24px",
+          "section": "40px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "form": "24px",
+          "group": "24px",
+          "section": "56px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "form": "24px",
+          "group": "32px",
+          "section": "64px"
+        }
+      }
+    ],
+    "notes": [
+      "Checked in both themes with sign-up and Calendar."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Empty div with aria-hidden.",
+    "requirements": [
+      "Preserve accessible names and semantic elements; verify both themes."
+    ],
+    "keyboard": [
+      "No tab stop."
+    ],
+    "focus": [
+      "Keep adjacent controls in their natural focus order."
+    ],
+    "reducedMotion": [
+      "Static across motion preferences."
+    ],
+    "limitations": [
+      "Use adjacent text to convey meaning."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Choose form, group or section spacing in a parent with zero gap. Horizontal sets width and vertical sets height."
+    ],
+    "alternatives": [
+      "Use parent gaps for repeated spacing."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Choose form, group or section spacing in a parent with zero gap. Horizontal sets width and vertical sets height."
+    ],
+    "forbiddenCombinations": [
+      "Avoid adding extra distance through overlapping gap settings."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Spacer example",
+      "path": "agentic/components/spacer/examples/Example.tsx",
+      "description": "Example using existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Divider and Spacer preserve layout and keyboard order in ",
+        "coverage": "Both themes, five widths, semantic separation, spacing and keyboard focus."
+      }
+    ],
+    "evidence": [
+      "GitHub Actions run 52890692588 passed 38 browser tests."
+    ],
+    "pending": [
+      "Review public distribution and accessibility requirements."
+    ]
+  },
+  "limitations": [
+    "Use parent gaps for repeated spacing."
+  ],
+  "guide": {
+    "href": "/#component/spacer",
+    "reference": "agentic/components/spacer/COMPONENT.md"
+  }
+}

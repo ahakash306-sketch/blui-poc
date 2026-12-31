@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "divider",
+  "name": "Divider",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Separate content groups with a theme-aware rule.",
+  "useWhen": [
+    "Separate content groups with a theme-aware rule."
+  ],
+  "avoidWhen": [
+    "Keep headings and accessible labels for each group."
+  ],
+  "implementation": {
+    "export": "Divider",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Separator semantics and orientation."
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Separator base styles."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Preserve existing shared CSS and locked toolchain; resolve component dependencies before use."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "169:5",
+        "name": "Divider"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Orientation",
+        "reactProp": "orientation",
+        "notes": "Use the corresponding lowercase value in React."
+      }
+    ],
+    "notes": [
+      "Orientation verified in the Figma component set. Apply device and theme modes to the parent."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "One flat rule."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "decorative": {
+        "typescript": "boolean",
+        "required": false,
+        "default": false,
+        "defaultSource": "wrapper",
+        "description": "Hide separator semantics for visual rules."
+      },
+      "className": {
+        "typescript": "string",
+        "required": false,
+        "default": "",
+        "defaultSource": "wrapper",
+        "description": "Additional CSS classes."
+      },
+      "orientation": {
+        "typescript": "'horizontal' | 'vertical'",
+        "required": false,
+        "description": "Use a horizontal divider between blocks or a vertical divider in a flex row. Set decorative for a purely visual boundary.",
+        "default": "horizontal",
+        "defaultSource": "wrapper",
+        "values": [
+          "horizontal",
+          "vertical"
+        ],
+        "valueCoverage": "complete"
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use a horizontal divider between blocks or a vertical divider in a flex row. Set decorative for a purely visual boundary.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "orientation-horizontal",
+      "prop": "orientation",
+      "value": "horizontal",
+      "description": "Use a horizontal divider between blocks or a vertical divider in a flex row. Set decorative for a purely visual boundary."
+    },
+    {
+      "id": "orientation-vertical",
+      "prop": "orientation",
+      "value": "vertical",
+      "description": "Use a horizontal divider between blocks or a vertical divider in a flex row. Set decorative for a purely visual boundary."
+    }
+  ],
+  "states": [
+    {
+      "id": "horizontal",
+      "description": "Horizontal orientation."
+    },
+    {
+      "id": "vertical",
+      "description": "Vertical orientation."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-divider",
+      "purpose": "Theme and layout value."
+    },
+    {
+      "id": "--blui-divider-width",
+      "purpose": "Theme and layout value."
+    }
+  ],
+  "behavior": [
+    "Use a horizontal divider between blocks or a vertical divider in a flex row. Set decorative for a purely visual boundary."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "thickness": "1px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "thickness": "1px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "thickness": "1px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "thickness": "1px"
+        }
+      }
+    ],
+    "notes": [
+      "Checked in both themes with sign-up and Calendar."
+    ]
+  },
+  "accessibility": {
+    "semantics": "HeroUI Separator. Decorative rules are hidden.",
+    "requirements": [
+      "Preserve accessible names and semantic elements; verify both themes."
+    ],
+    "keyboard": [
+      "No tab stop."
+    ],
+    "focus": [
+      "Keep adjacent controls in their natural focus order."
+    ],
+    "reducedMotion": [
+      "Static across motion preferences."
+    ],
+    "limitations": [
+      "Use adjacent text to convey meaning."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use a horizontal divider between blocks or a vertical divider in a flex row. Set decorative for a purely visual boundary."
+    ],
+    "alternatives": [
+      "Keep headings and accessible labels for each group."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use a horizontal divider between blocks or a vertical divider in a flex row. Set decorative for a purely visual boundary."
+    ],
+    "forbiddenCombinations": [
+      "Avoid adding extra distance through overlapping gap settings."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Divider example",
+      "path": "agentic/components/divider/examples/Example.tsx",
+      "description": "Example using existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Divider and Spacer preserve layout and keyboard order in ",
+        "coverage": "Both themes, five widths, semantic separation, spacing and keyboard focus."
+      }
+    ],
+    "evidence": [
+      "GitHub Actions run 52890692588 passed 38 browser tests."
+    ],
+    "pending": [
+      "Review public distribution and accessibility requirements."
+    ]
+  },
+  "limitations": [
+    "Keep headings and accessible labels for each group."
+  ],
+  "guide": {
+    "href": "/#component/divider",
+    "reference": "agentic/components/divider/COMPONENT.md"
+  }
+}

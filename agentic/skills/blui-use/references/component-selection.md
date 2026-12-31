@@ -1,5 +1,5 @@
 # Component selection
-Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 20 records in the audited packages are currently publication-ineligible.
+Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 22 records in the audited packages are currently publication-ineligible.
 
 ## Accordion (`accordion`)
 Export: `Accordion`.
@@ -189,4 +189,18 @@ Export: `GridItem`.
 - Adaptive spans six columns on wide screens and the full row below 1024 px. Full spans the entire row.
 Avoid:
 - Use Grid Item only as a direct Grid child.
+Fallback: Report unsupported requirements instead of inventing props.
+
+## Divider (`divider`)
+Export: `Divider`.
+- Use a horizontal divider between blocks or a vertical divider in a flex row. Set decorative for a purely visual boundary.
+Avoid:
+- Keep headings and accessible labels for each group.
+Fallback: Report unsupported requirements instead of inventing props.
+
+## Spacer (`spacer`)
+Export: `Spacer`.
+- Choose form, group or section spacing in a parent with zero gap. Horizontal sets width and vertical sets height.
+Avoid:
+- Use parent gaps for repeated spacing.
 Fallback: Report unsupported requirements instead of inventing props.
