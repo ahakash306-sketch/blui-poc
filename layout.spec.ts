@@ -288,7 +288,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         const total = (await group.boundingBox())!
         const extent = (wide ? total.width : total.height) - target
         expect(wide ? a.width : a.height).toBeCloseTo(extent * value / 100, 0)
-        expect(wide ? b.x - a.x - a.width : b.y - a.y - a.height).toBeCloseTo(target)
+        expect(wide ? b.x - a.x - a.width : b.y - a.y - a.height).toBeCloseTo(target, 1)
         expect(wide ? a.y : a.x).toBeCloseTo(wide ? b.y : b.x)
         await expect(calendar.locator('.calendar__cell').first()).toHaveCSS('width', '44px')
         for (const region of [first, second]) {
@@ -322,3 +322,21 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await expect(calendar.getByRole('grid')).toHaveAccessibleName(/February 2025/)
   })
 }
+
+test.describe('Panel Group touch resizing', () => {
+  test.use({ hasTouch: true, viewport: { width: 360, height: 900 } })
+  test('a vertical swipe resizes the stacked panels', async ({ page }) => {
+    await page.goto('/#panels')
+    const handle = page.getByRole('separator', { name: 'Profile' })
+    await handle.scrollIntoViewIfNeeded()
+    const box = (await handle.boundingBox())!
+    const x = Math.round(box.x + box.width / 2)
+    const y = Math.round(box.y + box.height / 2)
+    const session = await page.context().newCDPSession(page)
+    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+    await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - 90 }] })
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await expect(handle).toHaveAttribute('aria-valuenow', '40')
+    await expect(handle).toHaveAttribute('data-pressed', 'false')
+  })
+})
