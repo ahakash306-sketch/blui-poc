@@ -171,3 +171,72 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test('Scroll Area keeps both axes accessible in ' + colorScheme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    await page.goto('/#scroll')
+    const rail = page.getByRole('region', { name: 'Section shortcuts' })
+    const panel = page.getByRole('region', { name: 'Sign-up form and Calendar' })
+    const first = rail.getByRole('button', { name: 'Profile' })
+    const last = rail.getByRole('button', { name: 'Schedule' })
+    const form = panel.locator('.signup')
+    const calendar = panel.locator('.blui-calendar')
+    const month = calendar.locator('.calendar__header button[aria-expanded]')
+    const name = panel.getByLabel('Full name')
+    for (const size of sizes) {
+      await page.setViewportSize({ width: size.width, height: 900 })
+      await expect(rail).toHaveAttribute('tabindex', '0')
+      await expect(panel).toHaveAttribute('tabindex', '0')
+      await expect(panel).toHaveCSS('scroll-behavior', 'auto')
+      await rail.press('Home')
+      await panel.press('Home')
+      const dimensions = await panel.evaluate(el => ({
+        width: el.clientWidth, content: el.scrollWidth, height: el.clientHeight, total: el.scrollHeight
+      }))
+      expect(dimensions.width).toBe(dimensions.content)
+      expect(dimensions.height).toBe(480)
+      expect(dimensions.total).toBeGreaterThan(dimensions.height)
+      const a = (await form.boundingBox())!
+      const b = (await calendar.boundingBox())!
+      if (size.width >= 1024) {
+        expect(a.y).toBeCloseTo(b.y)
+        expect(a.x + a.width).toBeLessThan(b.x)
+      } else {
+        expect(a.x + a.width / 2).toBeCloseTo(b.x + b.width / 2)
+        expect(b.y).toBeGreaterThan(a.y + a.height)
+      }
+      await expect(calendar.locator('.calendar__cell').first()).toHaveCSS('width', '44px')
+      await rail.press('ArrowRight')
+      await expect.poll(() => rail.evaluate(n => n.scrollLeft)).toBeGreaterThan(0)
+      await rail.press('End')
+      await expect.poll(() => rail.evaluate(n => n.scrollWidth - n.clientWidth - n.scrollLeft)).toBeCloseTo(0)
+      await expect(last).toBeInViewport({ ratio: 1 })
+      await last.press('Tab')
+      await expect(panel).toBeFocused()
+      await expect(panel).toHaveCSS('outline-style', 'solid')
+      await panel.press('ArrowDown')
+      await expect.poll(() => panel.evaluate(n => n.scrollTop)).toBeGreaterThan(0)
+      await panel.press('End')
+      await expect.poll(() => panel.evaluate(n => n.scrollHeight - n.clientHeight - n.scrollTop)).toBeCloseTo(0)
+      await panel.press('Home')
+      await expect.poll(() => panel.evaluate(n => n.scrollTop)).toBe(0)
+      await panel.hover({ position: { x: 40, y: 100 } })
+      await page.mouse.wheel(0, 180)
+      await expect.poll(() => panel.evaluate(n => n.scrollTop)).toBeGreaterThan(0)
+      await last.press('Enter')
+      await expect(month).toBeFocused()
+      await expect(month).toBeInViewport({ ratio: 1 })
+      await first.press('Enter')
+      await expect(name).toBeFocused()
+      await expect(name).toBeInViewport({ ratio: 1 })
+      await name.fill('Alex')
+      await name.press('Home')
+      expect(await name.evaluate(n => (n as HTMLInputElement).selectionStart)).toBe(0)
+      await name.fill('')
+      await rail.press('Home')
+      await expect.poll(() => rail.evaluate(n => n.scrollLeft)).toBe(0)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(size.width)
+    }
+  })
+}

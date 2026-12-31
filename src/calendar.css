@@ -121,3 +121,7 @@
 .time-actions button { min-height: 44px; }
 
 .time-columns [role=option] > * { text-align: center; }
+
+@media (max-width: 391px) {
+  .scroll-layout .blui-calendar .calendar__grid { width: min(308px, calc(100% + 30px)); }
+}

@@ -1,5 +1,5 @@
 import { Separator } from '@heroui/react'
-import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type ReactNode } from 'react'
 import './layout.css'
 
 type ContainerProps = ComponentPropsWithoutRef<'div'> & {
@@ -67,4 +67,44 @@ type SpacerProps = {
 
 export function Spacer({ orientation = 'vertical', gap = 'group' }: SpacerProps) {
   return <div aria-hidden="true" className="blui-spacer" data-orientation={orientation} data-gap={gap} />
+}
+
+type ScrollAreaProps = {
+  label: string
+  children: ReactNode
+  orientation?: Orientation
+  className?: string
+}
+
+export function ScrollArea({ label, children, orientation = 'vertical', className = '' }: ScrollAreaProps) {
+  const viewport = useRef<HTMLDivElement>(null)
+  const [overflow, setOverflow] = useState(false)
+  const horizontal = orientation === 'horizontal'
+
+  useEffect(() => {
+    const node = viewport.current!
+    const measure = () => setOverflow(horizontal
+      ? node.scrollWidth > node.clientWidth
+      : node.scrollHeight > node.clientHeight)
+    const observer = new ResizeObserver(measure)
+    observer.observe(node)
+    observer.observe(node.firstElementChild!)
+    measure()
+    return () => observer.disconnect()
+  }, [horizontal])
+
+  function moveToEdge(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.target !== event.currentTarget || event.ctrlKey || event.metaKey || event.altKey ||
+        (event.key !== 'Home' && event.key !== 'End')) return
+    event.preventDefault()
+    const node = event.currentTarget
+    const end = event.key === 'End'
+    if (horizontal) node.scrollLeft = end ? node.scrollWidth : 0
+    else node.scrollTop = end ? node.scrollHeight : 0
+  }
+
+  return <div ref={viewport} role="region" aria-label={label} tabIndex={overflow ? 0 : -1}
+    data-orientation={orientation} className={'blui-scroll-area ' + className} onKeyDown={moveToEdge}>
+    <div className="blui-scroll-content">{children}</div>
+  </div>
 }

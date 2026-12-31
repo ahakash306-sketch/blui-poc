@@ -104,3 +104,41 @@
   align-items: center;
   justify-content: center;
 }
+
+.blui-scroll-area {
+  min-width: 0;
+  max-width: 100%;
+  max-height: 30rem;
+  overflow: hidden auto;
+  scroll-padding: var(--blui-icon-gap);
+  scrollbar-width: thin;
+  scroll-behavior: auto;
+}
+.blui-scroll-area:focus-visible {
+  outline: 2px solid var(--blui-focus-ring);
+  outline-offset: -2px;
+}
+.blui-scroll-content { padding-block: var(--blui-icon-gap); }
+.blui-scroll-area[data-orientation=horizontal] {
+  max-height: none;
+  overflow: auto hidden;
+}
+.blui-scroll-area[data-orientation=horizontal] > .blui-scroll-content {
+  display: flex;
+  width: max-content;
+  gap: var(--blui-icon-gap);
+  padding-inline: var(--blui-icon-gap);
+}
+.scroll-shortcuts { width: 100%; max-width: 440px; margin-inline: auto; }
+@media (max-width: 359px) {
+  .layout-demo .scroll-layout {
+    width: calc(100% + 32px);
+    max-width: none;
+    margin-inline: -16px;
+  }
+  .layout-demo .scroll-layout .blui-grid-item > .blui-calendar {
+    width: 100%;
+    margin-inline: 0;
+  }
+  .scroll-layout .signup { padding-inline: var(--blui-page-padding); }
+}
