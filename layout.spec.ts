@@ -253,3 +253,72 @@ test.describe('Scroll Area on a touch screen', () => {
     await expect(panel.getByLabel('Full name')).toBeInViewport({ ratio: 1 })
   })
 })
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test('Panel Group resizes without losing content in ' + colorScheme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    await page.goto('/#panels')
+    const group = page.locator('.blui-panel-group')
+    const handle = group.getByRole('separator', { name: 'Profile' })
+    const first = group.getByRole('region', { name: 'Profile' })
+    const second = group.getByRole('region', { name: 'Schedule' })
+    const calendar = second.locator('.blui-calendar')
+    const input = first.getByLabel('Full name')
+    await input.fill('Alex')
+    for (const size of sizes) {
+      await page.setViewportSize({ width: size.width, height: 900 })
+      const wide = size.width >= 1024
+      const target = size.width < 768 ? 48 : 44
+      await expect(handle).toHaveAttribute('aria-orientation', wide ? 'vertical' : 'horizontal')
+      await expect(handle).toHaveAttribute('aria-controls', 'profile-panel')
+      await expect(handle).toHaveCSS('width', target + 'px')
+      await expect(handle).toHaveCSS('height', target + 'px')
+      await expect(handle).toHaveAttribute('aria-valuenow', '50')
+      await handle.press(wide ? 'ArrowRight' : 'ArrowDown')
+      await expect(handle).toHaveAttribute('aria-valuenow', '55')
+      await expect(handle).toHaveCSS('outline-style', 'solid')
+      await handle.press(wide ? 'ArrowLeft' : 'ArrowUp')
+      await expect(handle).toHaveAttribute('aria-valuenow', '50')
+      for (const [key, bound] of [['Home', 'aria-valuemin'], ['End', 'aria-valuemax']] as const) {
+        await handle.press(key)
+        const value = Number(await handle.getAttribute(bound))
+        await expect(handle).toHaveAttribute('aria-valuenow', String(value))
+        const a = (await first.boundingBox())!
+        const b = (await second.boundingBox())!
+        const total = (await group.boundingBox())!
+        const extent = (wide ? total.width : total.height) - target
+        expect(wide ? a.width : a.height).toBeCloseTo(extent * value / 100, 0)
+        expect(wide ? b.x - a.x - a.width : b.y - a.y - a.height).toBeCloseTo(target)
+        expect(wide ? a.y : a.x).toBeCloseTo(wide ? b.y : b.x)
+        await expect(calendar.locator('.calendar__cell').first()).toHaveCSS('width', '44px')
+        for (const region of [first, second]) {
+          expect(await region.evaluate(n => n.scrollWidth - n.clientWidth)).toBe(0)
+        }
+      }
+      await handle.dblclick()
+      await expect(handle).toHaveAttribute('aria-valuenow', '50')
+      const grip = (await handle.boundingBox())!
+      const x = grip.x + grip.width / 2
+      const y = grip.y + grip.height / 2
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await expect(handle).toHaveAttribute('data-pressed', 'true')
+      await page.mouse.move(x + (wide ? 80 : 0), y + (wide ? 0 : 80), { steps: 4 })
+      await page.mouse.up()
+      await expect(handle).toHaveAttribute('data-pressed', 'false')
+      expect(Number(await handle.getAttribute('aria-valuenow'))).toBeGreaterThan(50)
+      await handle.dblclick()
+      await expect(handle).toHaveAttribute('aria-valuenow', '50')
+      await handle.press('Tab')
+      const month = calendar.locator('.calendar__header button[aria-expanded]')
+      if (await second.getAttribute('tabindex') === '0') await second.press('Tab')
+      await expect(month).toBeFocused()
+      await expect(input).toHaveValue('Alex')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(size.width)
+    }
+    await first.getByRole('button', { name: 'Create account' }).click()
+    await expect(first.getByLabel('Email address')).toBeFocused()
+    await calendar.locator('.calendar__nav-button').last().press('Enter')
+    await expect(calendar.getByRole('grid')).toHaveAccessibleName(/February 2025/)
+  })
+}

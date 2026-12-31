@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { CalendarExample } from './Calendars'
 import { Button } from './Button'
 import { Signup } from './Signup'
-import { Box, Divider, Flex, Grid, GridItem, ScrollArea, Spacer, Stack } from './Layout'
+import { Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
 
 export function Layouts() {
   const [direction, setDirection] = useState<'vertical' | 'horizontal'>('vertical')
@@ -134,4 +134,13 @@ export function ScrollExamples() {
       </ScrollArea>
     </Stack>
   </div>
+}
+
+export function PanelExamples() {
+  return <Box className="layout-demo">
+    <PanelGroup>
+      <ResizablePanel id="profile-panel" label="Profile"><Signup /></ResizablePanel>
+      <ResizablePanel id="schedule-panel" label="Schedule"><CalendarExample /></ResizablePanel>
+    </PanelGroup>
+  </Box>
 }

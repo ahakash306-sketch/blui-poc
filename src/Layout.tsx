@@ -1,5 +1,6 @@
 import { Separator } from '@heroui/react'
-import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type ReactNode } from 'react'
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react'
+import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type ReactNode, type ReactElement, type PointerEvent } from 'react'
 import './layout.css'
 
 type ContainerProps = ComponentPropsWithoutRef<'div'> & {
@@ -113,5 +114,99 @@ export function ScrollArea({ label, children, orientation = 'vertical', classNam
   return <div ref={viewport} role="region" aria-label={label} tabIndex={overflow ? 0 : -1}
     data-orientation={orientation} className={'blui-scroll-area ' + className} onKeyDown={scrollByKey}>
     <div className="blui-scroll-content">{children}</div>
+  </div>
+}
+
+type PanelProps = { id: string; label: string; children: ReactNode }
+
+export function ResizablePanel({ id, label, children }: PanelProps) {
+  return <div id={id} className="blui-panel">
+    <ScrollArea label={label}>{children}</ScrollArea>
+  </div>
+}
+
+type HandleProps = {
+  orientation: Orientation
+  controls: string
+  label: string
+  value: number
+  min: number
+  max: number
+  onChange: (value: number) => void
+  onReset: () => void
+}
+
+export function ResizeHandle({ orientation, controls, label, value, min, max, onChange, onReset }: HandleProps) {
+  const drag = useRef<{ pointer: number; start: number; value: number; extent: number } | null>(null)
+  const [pressed, setPressed] = useState(false)
+  const vertical = orientation === 'vertical'
+  const [Before, After] = vertical ? [ChevronLeft, ChevronRight] : [ChevronUp, ChevronDown]
+  const change = (next: number) => onChange(Math.max(min, Math.min(max, Math.round(next))))
+  const coordinate = (event: PointerEvent) => vertical ? event.clientX : event.clientY
+
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0) return
+    const handle = event.currentTarget
+    const parent = handle.parentElement!
+    const extent = vertical ? parent.clientWidth - handle.offsetWidth : parent.clientHeight - handle.offsetHeight
+    if (extent <= 0) return
+    handle.focus({ preventScroll: true })
+    handle.setPointerCapture(event.pointerId)
+    drag.current = { pointer: event.pointerId, start: coordinate(event), value, extent }
+    setPressed(true)
+  }
+
+  function move(event: PointerEvent<HTMLDivElement>) {
+    const active = drag.current
+    if (active?.pointer !== event.pointerId) return
+    change(active.value + 100 * (coordinate(event) - active.start) / active.extent)
+  }
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === 'Home') change(min)
+    else if (event.key === 'End') change(max)
+    else if (event.key === (vertical ? 'ArrowLeft' : 'ArrowUp')) change(value - 5)
+    else if (event.key === (vertical ? 'ArrowRight' : 'ArrowDown')) change(value + 5)
+    else return
+    event.preventDefault()
+  }
+
+  return <div role="separator" tabIndex={0} aria-label={label} aria-controls={controls}
+    aria-orientation={orientation} aria-valuemin={min} aria-valuemax={max} aria-valuenow={value}
+    aria-valuetext={value + '%'} className="blui-resize-handle" data-pressed={pressed}
+    onKeyDown={onKeyDown} onPointerDown={startDrag} onPointerMove={move}
+    onLostPointerCapture={() => { drag.current = null; setPressed(false) }} onDoubleClick={onReset}>
+    <Before size={20} aria-hidden /><After size={20} aria-hidden />
+  </div>
+}
+
+type PanelGroupProps = {
+  children: [ReactElement<PanelProps>, ReactElement<PanelProps>]
+  initialSize?: number
+}
+
+export function PanelGroup({ children: [first, second], initialSize = 50 }: PanelGroupProps) {
+  const group = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(0)
+  const [size, setSize] = useState(initialSize)
+  const wide = width >= 864
+  const min = wide ? Math.ceil(38000 / (width - 44)) : 30
+  const max = 100 - min
+  const value = Math.min(max, Math.max(min, Math.round(size)))
+
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width))
+    observer.observe(group.current!)
+    return () => observer.disconnect()
+  }, [])
+
+  const tracks = 'minmax(0, ' + value + 'fr) auto minmax(0, ' + (100 - value) + 'fr)'
+  return <div ref={group} className="blui-panel-group" data-direction={wide ? 'horizontal' : 'vertical'}
+    style={wide ? { gridTemplateColumns: tracks } : { gridTemplateRows: tracks }}>
+    {first}
+    <ResizeHandle orientation={wide ? 'vertical' : 'horizontal'} controls={first.props.id}
+      label={first.props.label} min={min} max={max} value={value} onChange={setSize}
+      onReset={() => setSize(initialSize)} />
+    {second}
   </div>
 }
