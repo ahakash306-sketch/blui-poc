@@ -6,3 +6,5 @@ Use Box for a surface, Flex for a wrapping row and Grid with direct GridItem chi
 Use Divider for a boundary and Spacer for a single gap. Keep repeated spacing on the parent.
 
 Use a named ScrollArea for overflow. Choose one axis per region and keep child actions reachable.
+
+Use PanelGroup with two ResizablePanel children. The group supplies ResizeHandle. Give each panel a unique id and label.

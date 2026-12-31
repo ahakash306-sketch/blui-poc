@@ -1,0 +1,305 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "resize-handle",
+  "name": "Resize Handle",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Adjust the space allocated to the first panel.",
+  "useWhen": [
+    "Adjust the space allocated to the first panel."
+  ],
+  "avoidWhen": [
+    "Use Stack or Grid for a fixed layout without resizing."
+  ],
+  "implementation": {
+    "export": "ResizeHandle",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Chevron icons for the resize handle."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Preserve existing shared CSS and locked toolchain; resolve component dependencies before use."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "185:66",
+        "name": "Resize Handle"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Orientation",
+        "reactProp": "orientation",
+        "notes": "Use the lowercase orientation."
+      }
+    ],
+    "notes": [
+      "Figma has editable examples at 50% and 60%. React provides live resizing."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Use a vertical separator between columns and a horizontal separator between rows. Pass a controlled percentage and the first panel id."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "orientation": {
+        "typescript": "'horizontal' | 'vertical'",
+        "required": true,
+        "description": "Separator orientation.",
+        "values": [
+          "horizontal",
+          "vertical"
+        ],
+        "valueCoverage": "complete"
+      },
+      "controls": {
+        "typescript": "string",
+        "required": true,
+        "description": "First panel id."
+      },
+      "label": {
+        "typescript": "string",
+        "required": true,
+        "description": "First panel name."
+      },
+      "value": {
+        "typescript": "number",
+        "required": true,
+        "description": "Percentage of usable space."
+      },
+      "min": {
+        "typescript": "number",
+        "required": true,
+        "description": "Percentage of usable space."
+      },
+      "max": {
+        "typescript": "number",
+        "required": true,
+        "description": "Percentage of usable space."
+      },
+      "onChange": {
+        "typescript": "(value: number) => void",
+        "required": true,
+        "description": "Apply the next split."
+      },
+      "onReset": {
+        "typescript": "() => void",
+        "required": true,
+        "description": "Restore the initial split on double-click."
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use a vertical separator between columns and a horizontal separator between rows. Pass a controlled percentage and the first panel id.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "orientation-vertical",
+      "prop": "orientation",
+      "value": "vertical",
+      "description": "Use a vertical separator between columns and a horizontal separator between rows. Pass a controlled percentage and the first panel id."
+    },
+    {
+      "id": "orientation-horizontal",
+      "prop": "orientation",
+      "value": "horizontal",
+      "description": "Use a vertical separator between columns and a horizontal separator between rows. Pass a controlled percentage and the first panel id."
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "description": "Default state."
+    },
+    {
+      "id": "hover",
+      "description": "Hover state."
+    },
+    {
+      "id": "pressed",
+      "description": "Pressed state."
+    },
+    {
+      "id": "focus",
+      "description": "Focus state."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-focus-ring",
+      "purpose": "Layout and focus styling."
+    },
+    {
+      "id": "--blui-choice-height",
+      "purpose": "Layout and focus styling."
+    },
+    {
+      "id": "--blui-control-radius",
+      "purpose": "Layout and focus styling."
+    },
+    {
+      "id": "--blui-divider",
+      "purpose": "Layout and focus styling."
+    },
+    {
+      "id": "--blui-surface-default",
+      "purpose": "Layout and focus styling."
+    }
+  ],
+  "behavior": [
+    "Use a vertical separator between columns and a horizontal separator between rows. Pass a controlled percentage and the first panel id."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "direction": "vertical",
+          "handle": "48px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "direction": "vertical",
+          "handle": "44px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "direction": "horizontal",
+          "handle": "44px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "direction": "horizontal",
+          "handle": "44px"
+        }
+      }
+    ],
+    "notes": [
+      "Layout follows available group width. Sizes refer to the demo inside Container."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Focusable separator with an accessible name and value.",
+    "requirements": [
+      "Preserve accessible names and semantic elements; verify both themes."
+    ],
+    "keyboard": [
+      "Use arrows for five percentage points. Home and End select the limits."
+    ],
+    "focus": [
+      "Tab continues to the next panel."
+    ],
+    "reducedMotion": [
+      "Resizing is immediate."
+    ],
+    "limitations": [
+      "Keep the first panel label meaningful."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use a vertical separator between columns and a horizontal separator between rows. Pass a controlled percentage and the first panel id."
+    ],
+    "alternatives": [
+      "Use Stack or Grid for a fixed layout without resizing."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use a vertical separator between columns and a horizontal separator between rows. Pass a controlled percentage and the first panel id."
+    ],
+    "forbiddenCombinations": [
+      "Do not insert a second handle inside PanelGroup."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Resize Handle example",
+      "path": "agentic/components/resize-handle/examples/Example.tsx",
+      "description": "Example using existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Panel Group resizes without losing content in ",
+        "coverage": "Both themes, five widths, pointer, keyboard, focus and child behavior."
+      }
+    ],
+    "evidence": [
+      "GitHub Actions run 52988784253 passed 44 browser tests."
+    ],
+    "pending": [
+      "Publication review."
+    ]
+  },
+  "limitations": [
+    "Use Stack or Grid for a fixed layout without resizing."
+  ],
+  "guide": {
+    "href": "/#component/resize-handle",
+    "reference": "agentic/components/resize-handle/COMPONENT.md"
+  }
+}

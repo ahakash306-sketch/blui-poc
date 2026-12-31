@@ -88,3 +88,18 @@ Use a named region when content needs a bounded viewport. Each region scrolls on
 ```
 
 Tab enters the region when it overflows. Use arrows to scroll and Home or End to reach either edge. Tab continues into the controls. The shortcuts focus the corresponding fields and Calendar header. Child controls retain their keyboard behavior. In Figma, select Orientation, insert items into Content and use Present to scroll.
+
+## Panel Group, Resizable Panel and Resize Handle
+
+[Figma guide](https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Experiment?node-id=185-2099) · React playground `/#panels`
+
+Use two named panels with unique IDs. The group supplies the handle. The initial split defaults to 50% of the space left after the handle. At 864 px of available width the panels sit side by side. Below that they stack. Each panel scrolls independently.
+
+```tsx
+<PanelGroup initialSize={50}>
+  <ResizablePanel id="profile" label="Profile"><Signup /></ResizablePanel>
+  <ResizablePanel id="schedule" label="Schedule"><CalendarExample /></ResizablePanel>
+</PanelGroup>
+```
+
+Drag the handle, or use Left and Right for columns and Up and Down for rows. Each arrow changes the split by five percentage points. Home and End reach the limits. Double-click resets the split. Keep the form first in reading order. In Figma, select Direction on the group and Orientation and State on the handle. Resize the two panels manually to represent a new split.

@@ -6,3 +6,5 @@ The draft layout masters use Content slots. Select Tone, Direction, Gap or Span 
 Divider and Spacer have Orientation variants. Spacer also has a Gap variant. Use parent modes for responsive values. The decorative flag controls React semantics only.
 
 Use the Scroll Area Orientation variant, place items in Content and confirm overflow in Present. The React label supplies the accessible name.
+
+Panel Group uses Direction, and Resize Handle uses Orientation and State. Set the panel dimensions manually in Figma. React measures the group width.

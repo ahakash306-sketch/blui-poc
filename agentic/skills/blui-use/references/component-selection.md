@@ -1,5 +1,5 @@
 # Component selection
-Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 23 records in the audited packages are currently publication-ineligible.
+Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 26 records in the audited packages are currently publication-ineligible.
 
 ## Accordion (`accordion`)
 Export: `Accordion`.
@@ -210,3 +210,21 @@ Export: `ScrollArea`.
 - Provide a descriptive label. Constrain height for vertical scrolling and width for horizontal scrolling. Keep focusable children in reading order.
 Avoid:
 - Prefer ordinary page scrolling for long, uninterrupted text.
+
+## Panel Group (`panel-group`)
+Export: `PanelGroup`.
+- Provide exactly two ResizablePanel children. The group creates the handle and switches to stacked panels below 864 px.
+Avoid:
+- Use Stack or Grid for a fixed layout without resizing.
+
+## Resizable Panel (`resizable-panel`)
+Export: `ResizablePanel`.
+- Use a unique id and a descriptive label. Place the panel inside PanelGroup. Content scrolls independently.
+Avoid:
+- Use Stack or Grid for a fixed layout without resizing.
+
+## Resize Handle (`resize-handle`)
+Export: `ResizeHandle`.
+- Use a vertical separator between columns and a horizontal separator between rows. Pass a controlled percentage and the first panel id.
+Avoid:
+- Use Stack or Grid for a fixed layout without resizing.

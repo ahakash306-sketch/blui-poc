@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "panel-group",
+  "name": "Panel Group",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Divide a workspace between two resizable panels.",
+  "useWhen": [
+    "Divide a workspace between two resizable panels."
+  ],
+  "avoidWhen": [
+    "Use Stack or Grid for a fixed layout without resizing."
+  ],
+  "implementation": {
+    "export": "PanelGroup",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [
+      "resizable-panel",
+      "resize-handle"
+    ],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Chevron icons for the resize handle."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Preserve existing shared CSS and locked toolchain; resolve component dependencies before use."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "185:9",
+        "name": "Panel Group"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Figma has editable examples at 50% and 60%. React provides live resizing."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Provide exactly two ResizablePanel children. The group creates the handle and switches to stacked panels below 864 px."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "children": {
+        "typescript": "[ReactElement<PanelProps>, ReactElement<PanelProps>]",
+        "required": true,
+        "description": "Two panels in reading order."
+      },
+      "initialSize": {
+        "typescript": "number",
+        "required": false,
+        "description": "Initial percentage of available space for the first panel.",
+        "default": 50,
+        "defaultSource": "wrapper"
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Provide exactly two ResizablePanel children. The group creates the handle and switches to stacked panels below 864 px.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [],
+  "states": [
+    {
+      "id": "horizontal",
+      "description": "Horizontal state."
+    },
+    {
+      "id": "vertical",
+      "description": "Vertical state."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-focus-ring",
+      "purpose": "Layout and focus styling."
+    },
+    {
+      "id": "--blui-choice-height",
+      "purpose": "Layout and focus styling."
+    },
+    {
+      "id": "--blui-control-radius",
+      "purpose": "Layout and focus styling."
+    },
+    {
+      "id": "--blui-divider",
+      "purpose": "Layout and focus styling."
+    },
+    {
+      "id": "--blui-surface-default",
+      "purpose": "Layout and focus styling."
+    }
+  ],
+  "behavior": [
+    "Provide exactly two ResizablePanel children. The group creates the handle and switches to stacked panels below 864 px."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "direction": "vertical",
+          "handle": "48px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "direction": "vertical",
+          "handle": "44px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "direction": "horizontal",
+          "handle": "44px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "direction": "horizontal",
+          "handle": "44px"
+        }
+      }
+    ],
+    "notes": [
+      "Layout follows available group width. Sizes refer to the demo inside Container."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Two named scroll regions in DOM order.",
+    "requirements": [
+      "Preserve accessible names and semantic elements; verify both themes."
+    ],
+    "keyboard": [
+      "Use arrows for five percentage points. Home and End select the limits."
+    ],
+    "focus": [
+      "Tab continues to the next panel."
+    ],
+    "reducedMotion": [
+      "Resizing is immediate."
+    ],
+    "limitations": [
+      "Keep the first panel label meaningful."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Provide exactly two ResizablePanel children. The group creates the handle and switches to stacked panels below 864 px."
+    ],
+    "alternatives": [
+      "Use Stack or Grid for a fixed layout without resizing."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Provide exactly two ResizablePanel children. The group creates the handle and switches to stacked panels below 864 px."
+    ],
+    "forbiddenCombinations": [
+      "Do not insert a second handle inside PanelGroup."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Panel Group example",
+      "path": "agentic/components/panel-group/examples/Example.tsx",
+      "description": "Example using existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Panel Group resizes without losing content in ",
+        "coverage": "Both themes, five widths, pointer, keyboard, focus and child behavior."
+      }
+    ],
+    "evidence": [
+      "GitHub Actions run 52988784253 passed 44 browser tests."
+    ],
+    "pending": [
+      "Publication review."
+    ]
+  },
+  "limitations": [
+    "Use Stack or Grid for a fixed layout without resizing."
+  ],
+  "guide": {
+    "href": "/#component/panel-group",
+    "reference": "agentic/components/panel-group/COMPONENT.md"
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "resizable-panel",
+  "name": "Resizable Panel",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Keep panel content accessible while the available space changes.",
+  "useWhen": [
+    "Keep panel content accessible while the available space changes."
+  ],
+  "avoidWhen": [
+    "Use Stack or Grid for a fixed layout without resizing."
+  ],
+  "implementation": {
+    "export": "ResizablePanel",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [
+      "scroll-area"
+    ],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Chevron icons for the resize handle."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Preserve existing shared CSS and locked toolchain; resolve component dependencies before use."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "185:3",
+        "name": "Resizable Panel"
+      }
+    ],
+    "propertyMap": [],
+    "notes": [
+      "Figma has editable examples at 50% and 60%. React provides live resizing."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Use a unique id and a descriptive label. Place the panel inside PanelGroup. Content scrolls independently."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "id": {
+        "typescript": "string",
+        "required": true,
+        "description": "Unique panel identifier."
+      },
+      "label": {
+        "typescript": "string",
+        "required": true,
+        "description": "Accessible name for the panel."
+      },
+      "children": {
+        "typescript": "ReactNode",
+        "required": true,
+        "description": "Panel content."
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use a unique id and a descriptive label. Place the panel inside PanelGroup. Content scrolls independently.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [],
+  "states": [
+    {
+      "id": "horizontal",
+      "description": "Horizontal state."
+    },
+    {
+      "id": "vertical",
+      "description": "Vertical state."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-focus-ring",
+      "purpose": "Layout and focus styling."
+    },
+    {
+      "id": "--blui-choice-height",
+      "purpose": "Layout and focus styling."
+    },
+    {
+      "id": "--blui-control-radius",
+      "purpose": "Layout and focus styling."
+    },
+    {
+      "id": "--blui-divider",
+      "purpose": "Layout and focus styling."
+    },
+    {
+      "id": "--blui-surface-default",
+      "purpose": "Layout and focus styling."
+    }
+  ],
+  "behavior": [
+    "Use a unique id and a descriptive label. Place the panel inside PanelGroup. Content scrolls independently."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "direction": "vertical",
+          "handle": "48px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "direction": "vertical",
+          "handle": "44px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "direction": "horizontal",
+          "handle": "44px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "direction": "horizontal",
+          "handle": "44px"
+        }
+      }
+    ],
+    "notes": [
+      "Layout follows available group width. Sizes refer to the demo inside Container."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Two named scroll regions in DOM order.",
+    "requirements": [
+      "Preserve accessible names and semantic elements; verify both themes."
+    ],
+    "keyboard": [
+      "Use arrows for five percentage points. Home and End select the limits."
+    ],
+    "focus": [
+      "Tab continues to the next panel."
+    ],
+    "reducedMotion": [
+      "Resizing is immediate."
+    ],
+    "limitations": [
+      "Keep the first panel label meaningful."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use a unique id and a descriptive label. Place the panel inside PanelGroup. Content scrolls independently."
+    ],
+    "alternatives": [
+      "Use Stack or Grid for a fixed layout without resizing."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use a unique id and a descriptive label. Place the panel inside PanelGroup. Content scrolls independently."
+    ],
+    "forbiddenCombinations": [
+      "Do not insert a second handle inside PanelGroup."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Resizable Panel example",
+      "path": "agentic/components/resizable-panel/examples/Example.tsx",
+      "description": "Example using existing export."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Panel Group resizes without losing content in ",
+        "coverage": "Both themes, five widths, pointer, keyboard, focus and child behavior."
+      }
+    ],
+    "evidence": [
+      "GitHub Actions run 52988784253 passed 44 browser tests."
+    ],
+    "pending": [
+      "Publication review."
+    ]
+  },
+  "limitations": [
+    "Use Stack or Grid for a fixed layout without resizing."
+  ],
+  "guide": {
+    "href": "/#component/resizable-panel",
+    "reference": "agentic/components/resizable-panel/COMPONENT.md"
+  }
+}

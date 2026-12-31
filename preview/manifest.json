@@ -164,12 +164,42 @@
     {
       "componentVersion": "0.1.0",
       "fileIds": [],
+      "id": "panel-group",
+      "installable": false,
+      "kind": "layout",
+      "name": "Panel Group",
+      "status": "unavailable",
+      "summary": "Divide a workspace between two resizable panels."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
       "id": "radio-group",
       "installable": false,
       "kind": "composite",
       "name": "RadioGroup",
       "status": "unavailable",
       "summary": "Choose exactly one option from a group."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "resizable-panel",
+      "installable": false,
+      "kind": "layout",
+      "name": "Resizable Panel",
+      "status": "unavailable",
+      "summary": "Keep panel content accessible while the available space changes."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "resize-handle",
+      "installable": false,
+      "kind": "layout",
+      "name": "Resize Handle",
+      "status": "unavailable",
+      "summary": "Adjust the space allocated to the first panel."
     },
     {
       "componentVersion": "0.1.0",
@@ -234,23 +264,23 @@
   ],
   "files": {
     "components.md": {
-      "href": "/registry/v0.4.0/components.md",
+      "href": "/registry/v0.5.0/components.md",
       "kind": "index",
       "mediaType": "text/markdown",
-      "sha256": "96daf77cab73ec2acc351aeb30c6ca77f662a42950fd7acc5db4d0538c4471b1",
-      "size": 1956,
+      "sha256": "c0badce452f592bf23084443913d16ebd3e234169e4c4c84260e21f071583c62",
+      "size": 2234,
       "target": "components.md"
     },
     "llms.txt": {
-      "href": "/registry/v0.4.0/llms.txt",
+      "href": "/registry/v0.5.0/llms.txt",
       "kind": "index",
       "mediaType": "text/plain",
-      "sha256": "fb5f124f874cf5a611862f01a93e1806067b7560b51adbbd8537b0638d9ef49c",
+      "sha256": "edc2f21fd79aa3ae87d41eee548765be8ba427d8d32f560d4b30833c86a402ba",
       "size": 297,
       "target": "llms.txt"
     },
     "schemas/component.crd.schema.json": {
-      "href": "/registry/v0.4.0/schemas/component.crd.schema.json",
+      "href": "/registry/v0.5.0/schemas/component.crd.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
       "sha256": "7296fe4ea8e8b3a226dc382bd361b63fe9488a016e8a4b254b558cbf92a9ecec",
@@ -258,21 +288,21 @@
       "target": "schemas/component.crd.schema.json"
     },
     "schemas/manifest.schema.json": {
-      "href": "/registry/v0.4.0/schemas/manifest.schema.json",
+      "href": "/registry/v0.5.0/schemas/manifest.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
-      "sha256": "5b917483cd10b57420a9e2dee5e2f7252ad5d5dcb607ed09277b4e392eb4c924",
+      "sha256": "3c2b6c7d7ba9953a098d1c98ecfec1ed6b236868702831a8925ae37485d6e288",
       "size": 3009,
       "target": "schemas/manifest.schema.json"
     }
   },
   "releaseStatus": "discovery-preview",
-  "releaseVersion": "0.4.0",
+  "releaseVersion": "0.5.0",
   "resources": {
-    "componentIndex": "/registry/v0.4.0/components.md",
-    "crdSchema": "/registry/v0.4.0/schemas/component.crd.schema.json",
-    "llms": "/registry/v0.4.0/llms.txt",
-    "manifestSchema": "/registry/v0.4.0/schemas/manifest.schema.json"
+    "componentIndex": "/registry/v0.5.0/components.md",
+    "crdSchema": "/registry/v0.5.0/schemas/component.crd.schema.json",
+    "llms": "/registry/v0.5.0/llms.txt",
+    "manifestSchema": "/registry/v0.5.0/schemas/manifest.schema.json"
   },
   "schemaVersion": "0.1.0"
 }
