@@ -18,6 +18,7 @@
 }
 .select-value { display: grid; text-align: left; }
 .select-label { color: var(--blui-field-label); }
+.dark .blui-select .select-label { color: var(--blui-field-text); }
 .select-value[data-open=true] .select-label,
 .blui-select:focus-visible .select-value[data-selected=false] .select-label {
   font-size: 12px;
