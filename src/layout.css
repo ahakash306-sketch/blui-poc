@@ -225,3 +225,68 @@
 
 .media-layout .blui-panel-group { width: 100%; }
 .media-grid-preview { width: 100%; max-width: 40rem; }
+
+.blui-app-shell {
+  --blui-sidebar-padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--blui-surface-canvas);
+  color: var(--blui-text-primary);
+  min-width: 0;
+}
+.blui-shell-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--blui-icon-gap);
+  min-height: 6rem;
+  padding: var(--blui-sidebar-padding);
+  background: var(--blui-surface-default);
+}
+.blui-shell-navigation strong {
+  font-family: "Google Sans Flex Variable", sans-serif;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.blui-shell-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--blui-icon-gap);
+  min-width: 0;
+}
+.blui-shell-links > * { min-height: 44px; }
+.blui-shell-content { min-width: 0; }
+.blui-page-layout > .blui-container {
+  display: grid;
+  gap: var(--blui-group-gap);
+  padding-block: var(--blui-page-padding);
+  grid-template-columns: minmax(0, 1fr);
+}
+.blui-page-layout h2 {
+  font: 600 1.5rem/1.33 "Google Sans Flex Variable", sans-serif;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 64rem) {
+  .blui-app-shell {
+    --blui-sidebar-padding: 20px;
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+  .blui-shell-navigation, .blui-shell-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@media (min-width: 90rem) {
+  .blui-app-shell { --blui-sidebar-padding: 24px; }
+}
+.shell-playground.blui-container { max-width: none; }
+.shell-demo .blui-app-shell {
+  margin-inline: calc(-1 * var(--blui-page-padding));
+  margin-top: var(--blui-group-gap);
+}
+.shell-demo .blui-panel-group { width: 100%; height: 30rem; margin-inline: 0; }
+.shell-details {
+  width: 100%;
+  padding: var(--blui-card-padding);
+  background: var(--blui-surface-default);
+}

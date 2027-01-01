@@ -3,7 +3,7 @@ import portrait from './avatar-sample.jpg'
 import { CalendarExample } from './Calendars'
 import { Button } from './Button'
 import { Signup } from './Signup'
-import { AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
+import { AppShell, PageLayout, AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
 
 export function Layouts() {
   const [direction, setDirection] = useState<'vertical' | 'horizontal'>('vertical')
@@ -182,5 +182,46 @@ export function MediaExamples() {
         </PanelGroup>
       </GridItem>
     </Grid>
+  </div>
+}
+
+export function ShellExamples() {
+  const [section, setSection] = useState('Overview')
+  const [width, setWidth] = useState<'page' | 'reading'>('page')
+  const navigation = ['Overview', 'Schedule'].map(name =>
+    <Button key={name} label={name} aria-current={section === name ? 'page' : undefined}
+      variant={section === name ? 'secondary' : 'ghost'} onPress={() => setSection(name)} />)
+
+  return <div className="layout-demo shell-demo">
+    <label>Page width
+      <select value={width} onChange={event => setWidth(event.target.value as typeof width)}>
+        <option value="page">Page</option>
+        <option value="reading">Reading</option>
+      </select>
+    </label>
+    <AppShell brand="blui." navigation={navigation}>
+      <PageLayout title={section === 'Overview' ? 'Project overview' : 'Project schedule'} width={width}>
+        <Grid>
+          <GridItem span="full">
+            <PanelGroup>
+              <ResizablePanel id="shell-sessions" label="Sessions">
+                <div className="media-sessions">
+                  <StickyContainer label="Schedule" />
+                  {Array.from({ length: 24 }, (_, index) =>
+                    <Button key={index} variant="ghost" label={'Session ' + (index + 1)}
+                      onPress={() => setSection('Schedule')} />)}
+                </div>
+              </ResizablePanel>
+              <ResizablePanel id="shell-details" label="Details">
+                <div className="shell-details">
+                  <h3>Project details</h3>
+                  <p>{section === 'Overview' ? 'Review the selected session.' : 'Choose a session from the schedule.'}</p>
+                </div>
+              </ResizablePanel>
+            </PanelGroup>
+          </GridItem>
+        </Grid>
+      </PageLayout>
+    </AppShell>
   </div>
 }

@@ -1,6 +1,6 @@
 import { Separator } from '@heroui/react'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react'
-import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type FocusEvent, type ReactNode, type ReactElement, type PointerEvent } from 'react'
+import { useEffect, useId, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type FocusEvent, type ReactNode, type ReactElement, type PointerEvent } from 'react'
 import './layout.css'
 
 type ContainerProps = ComponentPropsWithoutRef<'div'> & {
@@ -9,6 +9,40 @@ type ContainerProps = ComponentPropsWithoutRef<'div'> & {
 
 export function Container({ width = 'page', className = '', ...props }: ContainerProps) {
   return <div {...props} data-width={width} className={'blui-container ' + className} />
+}
+
+type AppShellProps = {
+  brand: string
+  navigation: ReactNode
+  children: ReactNode
+  className?: string
+}
+
+export function AppShell({ brand, navigation, children, className = '' }: AppShellProps) {
+  return <div className={'blui-app-shell ' + className}>
+    <nav aria-label="Workspace" className="blui-shell-navigation">
+      <strong>{brand}</strong>
+      <div className="blui-shell-links">{navigation}</div>
+    </nav>
+    <div className="blui-shell-content">{children}</div>
+  </div>
+}
+
+type PageLayoutProps = {
+  title: string
+  width?: 'page' | 'reading'
+  children: ReactNode
+  className?: string
+}
+
+export function PageLayout({ title, width = 'page', children, className = '' }: PageLayoutProps) {
+  const titleId = useId()
+  return <section aria-labelledby={titleId} className={'blui-page-layout ' + className}>
+    <Container width={width}>
+      <h2 id={titleId}>{title}</h2>
+      {children}
+    </Container>
+  </section>
 }
 
 type StackProps = {

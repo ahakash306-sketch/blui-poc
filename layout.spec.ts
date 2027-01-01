@@ -387,3 +387,49 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test('App Shell and Page Layout compose responsive panels in ' + colorScheme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    await page.goto('/#shell')
+    const shell = page.locator('.blui-app-shell')
+    const nav = shell.getByRole('navigation', { name: 'Workspace' })
+    const content = shell.locator('.blui-page-layout')
+    const grid = content.locator('.blui-grid')
+    const region = shell.getByRole('region', { name: 'Sessions' })
+    const sticky = region.locator('.blui-sticky-container')
+    const handle = shell.getByRole('separator', { name: 'Sessions' })
+    const mode = page.getByRole('combobox', { name: 'Page width' })
+    for (const { width, padding } of sizes) {
+      await page.setViewportSize({ width, height: 900 })
+      await mode.selectOption('page')
+      const wide = width >= 1024
+      await expect(handle).toHaveAttribute('aria-orientation', wide ? 'vertical' : 'horizontal')
+      const navigation = (await nav.boundingBox())!
+      const body = (await content.boundingBox())!
+      const items = (await grid.boundingBox())!
+      expect(wide ? navigation.x + navigation.width : navigation.y + navigation.height)
+        .toBeCloseTo(wide ? body.x : body.y)
+      expect(items.x - body.x).toBeCloseTo(padding)
+      expect(body.x + body.width - items.x - items.width).toBeCloseTo(padding)
+      await handle.press('Home')
+      const initial = Number(await handle.getAttribute('aria-valuenow'))
+      await handle.press(wide ? 'ArrowRight' : 'ArrowDown')
+      await expect.poll(async () => Number(await handle.getAttribute('aria-valuenow'))).toBeGreaterThan(initial)
+      await region.press('End')
+      await expect.poll(() => region.evaluate(el => el.scrollTop)).toBeGreaterThan(0)
+      expect((await sticky.boundingBox())!.y).toBeCloseTo((await region.boundingBox())!.y)
+      const first = region.getByRole('button', { name: 'Session 1', exact: true })
+      await first.focus()
+      const header = (await sticky.boundingBox())!
+      expect((await first.boundingBox())!.y).toBeGreaterThanOrEqual(header.y + header.height - 1)
+      await mode.selectOption('reading')
+      expect((await grid.boundingBox())!.width).toBeLessThanOrEqual(720)
+      await nav.getByRole('button', { name: 'Schedule' }).press('Enter')
+      await expect(nav.locator('[aria-current="page"]')).toHaveText('Schedule')
+      await expect(content.getByRole('heading', { name: 'Project schedule' })).toBeVisible()
+      await nav.getByRole('button', { name: 'Overview' }).press('Enter')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
+  })
+}
