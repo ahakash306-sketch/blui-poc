@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "app-shell",
+  "name": "App Shell",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Keep navigation and page content in a consistent workspace.",
+  "useWhen": [
+    "Keep navigation and page content in a consistent workspace."
+  ],
+  "avoidWhen": [
+    "Use a standalone page for a single task without shared navigation."
+  ],
+  "implementation": {
+    "export": "AppShell",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Import the named export from Layout and include the shared layout and foundation styles."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "209:28",
+        "name": "App Shell"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Brand",
+        "reactProp": "brand",
+        "notes": "Use the corresponding text or content slot."
+      },
+      {
+        "figmaProperty": "Navigation items",
+        "reactProp": "navigation",
+        "notes": "Use the corresponding text or content slot."
+      },
+      {
+        "figmaProperty": "Page",
+        "reactProp": "children",
+        "notes": "Use the corresponding text or content slot."
+      }
+    ],
+    "notes": [
+      "Select Sidebar or Top in Figma. React switches at 1024 px."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Brand, navigation and page content."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "className": {
+        "typescript": "string",
+        "required": false,
+        "default": "",
+        "defaultSource": "wrapper",
+        "description": "Additional sizing classes."
+      },
+      "children": {
+        "typescript": "ReactNode",
+        "required": true,
+        "description": "Page content."
+      },
+      "brand": {
+        "typescript": "string",
+        "required": true,
+        "description": "Visible brand name."
+      },
+      "navigation": {
+        "typescript": "ReactNode",
+        "required": true,
+        "description": "Navigation links or buttons."
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Provide a brand, navigation items and one page. Mark the active destination and preserve keyboard order.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [],
+  "states": [
+    {
+      "id": "sidebar",
+      "description": "Sidebar on wide screens."
+    },
+    {
+      "id": "top",
+      "description": "Top navigation on narrow screens."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-surface-default",
+      "purpose": "Navigation surface."
+    },
+    {
+      "id": "--blui-icon-gap",
+      "purpose": "Navigation spacing."
+    }
+  ],
+  "behavior": [
+    "Provide a brand, navigation items and one page. Mark the active destination and preserve keyboard order."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "navigation": "top",
+          "padding": "16px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "navigation": "top",
+          "padding": "16px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "navigation": "sidebar",
+          "padding": "20px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "navigation": "sidebar",
+          "padding": "24px"
+        }
+      }
+    ],
+    "notes": [
+      "The navigation switches at 1024 px."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Named navigation landmark.",
+    "requirements": [
+      "Mark the active destination."
+    ],
+    "keyboard": [
+      "Keep navigation and content in reading order."
+    ],
+    "focus": [
+      "Keep keyboard focus visible across panel resizing."
+    ],
+    "reducedMotion": [
+      "No animated scrolling."
+    ],
+    "limitations": [
+      "Use a standalone page for a single task without shared navigation."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Provide a brand, navigation items and one page. Mark the active destination and preserve keyboard order."
+    ],
+    "alternatives": [
+      "Use a standalone page for a single task without shared navigation."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Provide a brand, navigation items and one page. Mark the active destination and preserve keyboard order."
+    ],
+    "forbiddenCombinations": [
+      "Use a standalone page for a single task without shared navigation."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "App Shell example",
+      "path": "agentic/components/app-shell/examples/Example.tsx",
+      "description": "Keep navigation and page content in a consistent workspace."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "App Shell and Page Layout compose responsive panels in ",
+        "coverage": "Grid, sticky focus clearance and panel resizing at five widths in both themes."
+      }
+    ],
+    "evidence": [
+      "Local production browser checks at 320, 360, 768, 1280 and 1440 px."
+    ],
+    "pending": [
+      "Public distribution and independent accessibility review."
+    ]
+  },
+  "limitations": [
+    "Use a standalone page for a single task without shared navigation."
+  ],
+  "guide": {
+    "href": "/#component/app-shell",
+    "reference": "agentic/components/app-shell/COMPONENT.md"
+  }
+}

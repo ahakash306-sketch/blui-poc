@@ -6,6 +6,7 @@ Discovery preview only. No installable agentic components are released. Existing
 - **Accordion Group** (`accordion-group`): Organize related expandable content.
 - **Alert** (`alert`): Communicate inline status or feedback.
 - **Alert Dialog** (`alert-dialog`): Request explicit confirmation of a destructive action.
+- **App Shell** (`app-shell`): Keep navigation and page content in a consistent workspace.
 - **Aspect Ratio** (`aspect-ratio`): Preserve media proportions as a grid or panel changes size.
 - **Avatar** (`avatar`): Identify a person visually.
 - **Box** (`box`): Group content with an optional padded surface.
@@ -19,6 +20,7 @@ Discovery preview only. No installable agentic components are released. Existing
 - **Grid** (`grid`): Align Grid Items on responsive columns.
 - **Grid Item** (`grid-item`): Span half or all of a responsive Grid row.
 - **Text Field** (`input`): Collect an editable string with BLUI field-specific label behavior and optional contextual feedback.
+- **Page Layout** (`page-layout`): Give a page a clear title and responsive content margins.
 - **Panel Group** (`panel-group`): Divide a workspace between two resizable panels.
 - **RadioGroup** (`radio-group`): Choose exactly one option from a group.
 - **Resizable Panel** (`resizable-panel`): Keep panel content accessible while the available space changes.

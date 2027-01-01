@@ -1,0 +1,266 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "page-layout",
+  "name": "Page Layout",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Give a page a clear title and responsive content margins.",
+  "useWhen": [
+    "Give a page a clear title and responsive content margins."
+  ],
+  "avoidWhen": [
+    "Use a smaller container for an individual widget."
+  ],
+  "implementation": {
+    "export": "PageLayout",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Import the named export from Layout and include the shared layout and foundation styles."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "209:27",
+        "name": "Page Layout"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Title",
+        "reactProp": "title",
+        "notes": "Use the corresponding text or content slot."
+      },
+      {
+        "figmaProperty": "Width",
+        "reactProp": "width",
+        "notes": "Use the corresponding text or content slot."
+      },
+      {
+        "figmaProperty": "Content",
+        "reactProp": "children",
+        "notes": "Use the corresponding text or content slot."
+      }
+    ],
+    "notes": [
+      "Choose Page or Reading in Figma. React applies the responsive Container widths."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Title and content region."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "className": {
+        "typescript": "string",
+        "required": false,
+        "default": "",
+        "defaultSource": "wrapper",
+        "description": "Additional sizing classes."
+      },
+      "children": {
+        "typescript": "ReactNode",
+        "required": true,
+        "description": "Page content."
+      },
+      "title": {
+        "typescript": "string",
+        "required": true,
+        "description": "Visible page heading."
+      },
+      "width": {
+        "typescript": "'page' | 'reading'",
+        "required": false,
+        "description": "Choose the content width.",
+        "default": "page",
+        "defaultSource": "wrapper",
+        "values": [
+          "page",
+          "reading"
+        ],
+        "valueCoverage": "complete"
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use page width for a workspace and reading width for long text. Compose Grid or panels inside the content area.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "width-page",
+      "prop": "width",
+      "value": "page",
+      "description": "Page width."
+    },
+    {
+      "id": "width-reading",
+      "prop": "width",
+      "value": "reading",
+      "description": "Reading width."
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "description": "Title and content in reading order."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-page-padding",
+      "purpose": "Responsive inset."
+    },
+    {
+      "id": "--blui-group-gap",
+      "purpose": "Title to content spacing."
+    }
+  ],
+  "behavior": [
+    "Use page width for a workspace and reading width for long text. Compose Grid or panels inside the content area."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "page-inset": "16px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "page-inset": "32px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "page-inset": "48px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "page-inset": "64px"
+        }
+      }
+    ],
+    "notes": [
+      "The reading width is capped at 640 px on tablet and 720 px elsewhere."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Section named by its heading.",
+    "requirements": [
+      "Use a descriptive title."
+    ],
+    "keyboard": [
+      "Keep navigation and content in reading order."
+    ],
+    "focus": [
+      "Keep keyboard focus visible across panel resizing."
+    ],
+    "reducedMotion": [
+      "No animated scrolling."
+    ],
+    "limitations": [
+      "Use a smaller container for an individual widget."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use page width for a workspace and reading width for long text. Compose Grid or panels inside the content area."
+    ],
+    "alternatives": [
+      "Use a smaller container for an individual widget."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use page width for a workspace and reading width for long text. Compose Grid or panels inside the content area."
+    ],
+    "forbiddenCombinations": [
+      "Use a smaller container for an individual widget."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Page Layout example",
+      "path": "agentic/components/page-layout/examples/Example.tsx",
+      "description": "Give a page a clear title and responsive content margins."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "App Shell and Page Layout compose responsive panels in ",
+        "coverage": "Grid, sticky focus clearance and panel resizing at five widths in both themes."
+      }
+    ],
+    "evidence": [
+      "Local production browser checks at 320, 360, 768, 1280 and 1440 px."
+    ],
+    "pending": [
+      "Public distribution and independent accessibility review."
+    ]
+  },
+  "limitations": [
+    "Use a smaller container for an individual widget."
+  ],
+  "guide": {
+    "href": "/#component/page-layout",
+    "reference": "agentic/components/page-layout/COMPONENT.md"
+  }
+}

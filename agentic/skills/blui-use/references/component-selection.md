@@ -1,5 +1,5 @@
 # Component selection
-Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 28 records in the audited packages are currently publication-ineligible.
+Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 30 records in the audited packages are currently publication-ineligible.
 
 ## Accordion (`accordion`)
 Export: `Accordion`.
@@ -236,3 +236,11 @@ Use for media that must retain its proportions.
 ## Sticky Container (`sticky-container`)
 
 Use a short label inside a vertical scroll region.
+
+## App Shell (`app-shell`)
+
+Use shared navigation across pages.
+
+## Page Layout (`page-layout`)
+
+Use a named content region with responsive page or reading margins.

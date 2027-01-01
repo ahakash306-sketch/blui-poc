@@ -2,3 +2,5 @@
 Read the exact wrapper source and CRD API. Do not invent imports, props or backend effects. Verify dependencies against the host lockfile. Use the host's existing test scripts; inspect package.json before running commands. Run typecheck, build, relevant interaction tests, keyboard and accessibility checks when available. Check controlled updates, errors, empty states, responsive overflow and both themes. Report actual commands, results and untested cases. For BLUI authoring checkout, the existing scripts are npm run typecheck, npm run build and npm test; the CRD validator is python scripts/validate-agentic.py. These commands are not guaranteed in a consumer project. Never equate a valid JSON record with runtime verification.
 
 Check media proportions after resizing and tab back to the first item after scrolling. Verify the header does not obscure focus.
+
+Verify sidebar and top navigation, reading width, keyboard resizing and sticky focus clearance.

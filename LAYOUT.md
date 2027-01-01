@@ -124,3 +124,23 @@ import { AspectRatio, ScrollArea, StickyContainer } from './Layout'
 ```
 
 The Figma instances illustrate the pinned state and require proportional resizing. React handles live resizing and scrolling. The `fit` prop is specific to React.
+
+## App Shell and Page Layout
+
+[Design examples and guides](https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui?node-id=209-2) · React playground `/#shell`
+
+Use one App Shell for shared navigation. Supply the brand and navigation items, and mark the current destination with `aria-current="page"`. The sidebar moves above the page below 1024 px. Choose the corresponding Sidebar or Top variant in Figma.
+
+Page Layout provides a named section with a heading and responsive insets. Set `width="reading"` for long passages. The default page width accommodates the Grid and resizable panels.
+
+```tsx
+import { AppShell, Grid, GridItem, PageLayout } from './Layout'
+
+<AppShell brand="blui." navigation={<a href="#overview" aria-current="page">Overview</a>}>
+  <PageLayout title="Project overview">
+    <Grid><GridItem span="full"><p id="overview">Project notes</p></GridItem></Grid>
+  </PageLayout>
+</AppShell>
+```
+
+Keep a sticky heading inside its own scroll region. Test the panel divider with arrow keys and return focus to the first item after scrolling. The Figma examples illustrate the layout. React handles navigation, scrolling and resizing.

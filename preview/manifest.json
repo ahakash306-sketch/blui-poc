@@ -44,6 +44,16 @@
     {
       "componentVersion": "0.1.0",
       "fileIds": [],
+      "id": "app-shell",
+      "installable": false,
+      "kind": "layout",
+      "name": "App Shell",
+      "status": "unavailable",
+      "summary": "Keep navigation and page content in a consistent workspace."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
       "id": "aspect-ratio",
       "installable": false,
       "kind": "layout",
@@ -174,6 +184,16 @@
     {
       "componentVersion": "0.1.0",
       "fileIds": [],
+      "id": "page-layout",
+      "installable": false,
+      "kind": "layout",
+      "name": "Page Layout",
+      "status": "unavailable",
+      "summary": "Give a page a clear title and responsive content margins."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
       "id": "panel-group",
       "installable": false,
       "kind": "layout",
@@ -284,23 +304,23 @@
   ],
   "files": {
     "components.md": {
-      "href": "/registry/v0.6.0/components.md",
+      "href": "/registry/v0.7.0/components.md",
       "kind": "index",
       "mediaType": "text/markdown",
-      "sha256": "980ee1594fb9849cca6536c021e8baeed31c2253687f9d243f0d6882eb7ae5d4",
-      "size": 2434,
+      "sha256": "3a1c89f51e397486e9a8ae6daaf6e3855611c9a48ed105f3bdf2ce6e8e7676ac",
+      "size": 2618,
       "target": "components.md"
     },
     "llms.txt": {
-      "href": "/registry/v0.6.0/llms.txt",
+      "href": "/registry/v0.7.0/llms.txt",
       "kind": "index",
       "mediaType": "text/plain",
-      "sha256": "251a2c6659f081a643be8f031c4e1ba93a5478114dcea1f61b23590c441fe94f",
+      "sha256": "edb8e8cb0fd6e3863972f878db56fcb102a33c6f4f61221e92aad764de95a483",
       "size": 297,
       "target": "llms.txt"
     },
     "schemas/component.crd.schema.json": {
-      "href": "/registry/v0.6.0/schemas/component.crd.schema.json",
+      "href": "/registry/v0.7.0/schemas/component.crd.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
       "sha256": "7296fe4ea8e8b3a226dc382bd361b63fe9488a016e8a4b254b558cbf92a9ecec",
@@ -308,21 +328,21 @@
       "target": "schemas/component.crd.schema.json"
     },
     "schemas/manifest.schema.json": {
-      "href": "/registry/v0.6.0/schemas/manifest.schema.json",
+      "href": "/registry/v0.7.0/schemas/manifest.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
-      "sha256": "ca34ebeda91dd7aaf3073752287c35b928b5c1aa41cf5aac793c89032d56a552",
+      "sha256": "65c5056cf4d7cde094f72565a2fe81792d6cb1e86fd59c1d77a48a2e59d08dc5",
       "size": 3009,
       "target": "schemas/manifest.schema.json"
     }
   },
   "releaseStatus": "discovery-preview",
-  "releaseVersion": "0.6.0",
+  "releaseVersion": "0.7.0",
   "resources": {
-    "componentIndex": "/registry/v0.6.0/components.md",
-    "crdSchema": "/registry/v0.6.0/schemas/component.crd.schema.json",
-    "llms": "/registry/v0.6.0/llms.txt",
-    "manifestSchema": "/registry/v0.6.0/schemas/manifest.schema.json"
+    "componentIndex": "/registry/v0.7.0/components.md",
+    "crdSchema": "/registry/v0.7.0/schemas/component.crd.schema.json",
+    "llms": "/registry/v0.7.0/llms.txt",
+    "manifestSchema": "/registry/v0.7.0/schemas/manifest.schema.json"
   },
   "schemaVersion": "0.1.0"
 }
