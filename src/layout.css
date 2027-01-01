@@ -179,3 +179,49 @@
   .layout-demo .blui-panel-group { width: calc(100% + 32px); margin-inline: -16px; }
   .blui-panel .signup { padding-inline: var(--blui-page-padding); }
 }
+
+.blui-aspect-ratio {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  background: var(--blui-surface-default);
+}
+.blui-aspect-ratio[data-ratio="4:3"] { aspect-ratio: 4 / 3; }
+.blui-aspect-ratio[data-ratio="1:1"] { aspect-ratio: 1; }
+.blui-aspect-ratio > :is(img, video, iframe) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.blui-aspect-ratio[data-fit=contain] > :is(img, video) { object-fit: contain; }
+
+.blui-sticky-container {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: var(--blui-field-height, 56px);
+  padding-inline: var(--blui-card-padding);
+  background: var(--blui-surface-default);
+  color: var(--blui-text-primary);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.blui-scroll-area:has(.blui-sticky-container) {
+  scroll-padding-block-start: calc(var(--blui-field-height, 56px) + var(--blui-icon-gap));
+}
+.media-sessions {
+  display: grid;
+  width: 100%;
+  gap: var(--blui-icon-gap);
+  min-width: 0;
+}
+.blui-panel .blui-scroll-content:has(> .blui-aspect-ratio) { align-items: flex-start; }
+
+.media-layout .blui-panel-group { width: 100%; }
+.media-grid-preview { width: 100%; max-width: 40rem; }

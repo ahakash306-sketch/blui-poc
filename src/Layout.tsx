@@ -1,6 +1,6 @@
 import { Separator } from '@heroui/react'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react'
-import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type ReactNode, type ReactElement, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type FocusEvent, type ReactNode, type ReactElement, type PointerEvent } from 'react'
 import './layout.css'
 
 type ContainerProps = ComponentPropsWithoutRef<'div'> & {
@@ -46,6 +46,23 @@ type GridItemProps = ComponentPropsWithoutRef<'div'> & { span?: 'adaptive' | 'fu
 
 export function GridItem({ span = 'adaptive', className = '', ...props }: GridItemProps) {
   return <div {...props} className={'blui-grid-item ' + className} data-span={span} />
+}
+
+type AspectRatioProps = ComponentPropsWithoutRef<'div'> & {
+  ratio?: '16:9' | '4:3' | '1:1'
+  fit?: 'cover' | 'contain'
+}
+
+export function AspectRatio({ ratio = '16:9', fit = 'cover', className = '', ...props }: AspectRatioProps) {
+  return <div {...props} data-ratio={ratio} data-fit={fit} className={'blui-aspect-ratio ' + className} />
+}
+
+type StickyContainerProps = ComponentPropsWithoutRef<'div'> & { label: string }
+
+export function StickyContainer({ label, className = '', ...props }: StickyContainerProps) {
+  return <div {...props} className={'blui-sticky-container ' + className}>
+    {label}
+  </div>
 }
 
 type Orientation = 'horizontal' | 'vertical'
@@ -94,6 +111,14 @@ export function ScrollArea({ label, children, orientation = 'vertical', classNam
     return () => observer.disconnect()
   }, [horizontal])
 
+  function revealFocus(event: FocusEvent<HTMLDivElement>) {
+    const node = event.currentTarget
+    const sticky = node.querySelector<HTMLElement>('.blui-sticky-container')
+    if (!sticky || sticky.contains(event.target) || node === event.target) return
+    const hidden = sticky.getBoundingClientRect().bottom - event.target.getBoundingClientRect().top
+    if (hidden > 0) node.scrollTop -= hidden + parseFloat(getComputedStyle(node).scrollPaddingBottom)
+  }
+
   function scrollByKey(event: KeyboardEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget || event.ctrlKey || event.metaKey || event.altKey) return
     const node = event.currentTarget
@@ -112,7 +137,7 @@ export function ScrollArea({ label, children, orientation = 'vertical', classNam
   }
 
   return <div ref={viewport} role="region" aria-label={label} tabIndex={overflow ? 0 : -1}
-    data-orientation={orientation} className={'blui-scroll-area ' + className} onKeyDown={scrollByKey}>
+    data-orientation={orientation} className={'blui-scroll-area ' + className} onKeyDown={scrollByKey} onFocusCapture={revealFocus}>
     <div className="blui-scroll-content">{children}</div>
   </div>
 }

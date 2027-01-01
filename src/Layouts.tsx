@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
+import portrait from './avatar-sample.jpg'
 import { CalendarExample } from './Calendars'
 import { Button } from './Button'
 import { Signup } from './Signup'
-import { Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
+import { AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
 
 export function Layouts() {
   const [direction, setDirection] = useState<'vertical' | 'horizontal'>('vertical')
@@ -143,4 +144,43 @@ export function PanelExamples() {
       <ResizablePanel id="schedule-panel" label="Schedule"><CalendarExample /></ResizablePanel>
     </PanelGroup>
   </Box>
+}
+
+export function MediaExamples() {
+  const [ratio, setRatio] = useState<'16:9' | '4:3' | '1:1'>('16:9')
+  const [fit, setFit] = useState<'cover' | 'contain'>('cover')
+  const preview = <AspectRatio ratio={ratio} fit={fit}>
+    <img src={portrait} alt="Profile portrait" />
+  </AspectRatio>
+
+  return <div className="layout-demo media-layout">
+    <div className="controls">
+      <label>Ratio
+        <select value={ratio} onChange={event => setRatio(event.target.value as typeof ratio)}>
+          <option>16:9</option><option>4:3</option><option>1:1</option>
+        </select>
+      </label>
+      <label>Fit
+        <select value={fit} onChange={event => setFit(event.target.value as typeof fit)}>
+          <option>cover</option><option>contain</option>
+        </select>
+      </label>
+    </div>
+    <Grid>
+      <GridItem span="full"><div className="media-grid-preview">{preview}</div></GridItem>
+      <GridItem span="full">
+        <PanelGroup>
+          <ResizablePanel id="sessions" label="Sessions">
+            <div className="media-sessions">
+              <StickyContainer label="Schedule" />
+              {Array.from({ length: 24 }, (_, index) =>
+                <Button key={index} variant="ghost" label={'Session ' + (index + 1)}
+                  onPress={() => setRatio(index % 2 ? '4:3' : '16:9')} />)}
+            </div>
+          </ResizablePanel>
+          <ResizablePanel id="media" label="Preview">{preview}</ResizablePanel>
+        </PanelGroup>
+      </GridItem>
+    </Grid>
+  </div>
 }

@@ -346,3 +346,44 @@ test.describe('Panel Group touch resizing', () => {
     await expect(handle).toHaveAttribute('data-pressed', 'false')
   })
 })
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test('Aspect Ratio and Sticky Container stay aligned in ' + colorScheme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    await page.goto('/#media')
+    const media = page.locator('.blui-aspect-ratio')
+    const region = page.getByRole('region', { name: 'Sessions' })
+    const header = region.locator('.blui-sticky-container')
+    const handle = page.getByRole('separator', { name: 'Sessions' })
+    for (const { width } of sizes) {
+      await page.setViewportSize({ width, height: 900 })
+      const wide = width >= 1024
+      await expect(handle).toHaveAttribute('aria-orientation', wide ? 'vertical' : 'horizontal')
+      await handle.press('Home')
+      const start = Number(await handle.getAttribute('aria-valuenow'))
+      await handle.press(wide ? 'ArrowRight' : 'ArrowDown')
+      await expect.poll(async () => Number(await handle.getAttribute('aria-valuenow'))).toBeGreaterThan(start)
+      for (const ratio of ['16:9', '4:3', '1:1']) {
+        await page.getByRole('combobox', { name: 'Ratio' }).selectOption(ratio)
+        const [x, y] = ratio.split(':').map(Number)
+        for (const item of await media.all()) {
+          const box = (await item.boundingBox())!
+          expect(Math.abs(box.height - box.width * y / x)).toBeLessThan(1)
+          expect(box.x).toBeGreaterThanOrEqual(0)
+          expect(box.x + box.width).toBeLessThanOrEqual(width + 1)
+        }
+      }
+      await page.getByRole('combobox', { name: 'Fit' }).selectOption('contain')
+      await expect(media.first().locator('img')).toHaveCSS('object-fit', 'contain')
+      await region.press('End')
+      await expect.poll(() => region.evaluate(node => node.scrollTop)).toBeGreaterThan(0)
+      expect((await header.boundingBox())!.y).toBeCloseTo((await region.boundingBox())!.y)
+      const first = region.getByRole('button', { name: 'Session 1', exact: true })
+      await first.focus()
+      await expect(first).toBeFocused()
+      const sticky = (await header.boundingBox())!
+      expect((await first.boundingBox())!.y).toBeGreaterThanOrEqual(sticky.y + sticky.height - 1)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
+  })
+}
