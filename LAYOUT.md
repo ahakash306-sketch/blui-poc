@@ -103,3 +103,24 @@ Use two named panels with unique IDs. The group supplies the handle. The initial
 ```
 
 Drag the handle, or use Left and Right for columns and Up and Down for rows. Each arrow changes the split by five percentage points. Home and End reach the limits. Double-click resets the split. Keep the form first in reading order. In Figma, select Direction on the group and Orientation and State on the handle. Resize the two panels manually to represent a new split.
+
+## Aspect Ratio and Sticky Container
+
+[Design examples and guides](https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui?node-id=207-2) · React playground `/#media`
+
+Place a single image, video or iframe inside `AspectRatio`. Choose `16:9`, `4:3` or `1:1`. The frame follows its available width. Use `fit="contain"` to preserve the whole image or `cover` to fill the frame. Provide an accessible name for informative media.
+
+Place `StickyContainer` at the start of a vertical scroll region, inside the same content wrapper as its entries. Keep the label short. Check that keyboard focus clears the header when returning to earlier entries.
+
+```tsx
+import { AspectRatio, ScrollArea, StickyContainer } from './Layout'
+
+<ScrollArea label="Project previews">
+  <StickyContainer label="Recent projects" />
+  <AspectRatio ratio="4:3" fit="contain">
+    <img src="/preview.jpg" alt="Project preview" />
+  </AspectRatio>
+</ScrollArea>
+```
+
+The Figma instances illustrate the pinned state and require proportional resizing. React handles live resizing and scrolling. The `fit` prop is specific to React.

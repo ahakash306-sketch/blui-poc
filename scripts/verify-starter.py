@@ -10,8 +10,8 @@ with zipfile.ZipFile(sys.argv[1]) as z:
     for n,d in m['files'].items():
         b=z.read(n)
         if len(b)!=d['size'] or hashlib.sha256(b).hexdigest()!=d['sha256']: raise ValueError('Integrity mismatch: '+n)
-    if len({c['id'] for c in m['components']})!=26: raise ValueError('Catalogue mismatch')
+    if len({c['id'] for c in m['components']})!=28: raise ValueError('Catalogue mismatch')
     for c in m['components']:
         d=json.loads(z.read(c['contract']))
         if c['installable'] or d['publication']['eligible'] or d['id']!=c['id']: raise ValueError('Component gate')
-    print(f"Verified {len(m['files'])} files and 26 non-installable contracts")
+    print(f"Verified {len(m['files'])} files and 28 non-installable contracts")

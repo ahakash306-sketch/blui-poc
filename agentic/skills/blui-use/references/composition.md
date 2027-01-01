@@ -8,3 +8,5 @@ Use Divider for a boundary and Spacer for a single gap. Keep repeated spacing on
 Use a named ScrollArea for overflow. Choose one axis per region and keep child actions reachable.
 
 Use PanelGroup with two ResizablePanel children. The group supplies ResizeHandle. Give each panel a unique id and label.
+
+Place Aspect Ratio in a Grid Item or panel. Place Sticky Container first in a scrolling panel and check focus clearance.

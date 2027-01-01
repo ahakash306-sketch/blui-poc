@@ -8,3 +8,5 @@ Divider and Spacer have Orientation variants. Spacer also has a Gap variant. Use
 Use the Scroll Area Orientation variant, place items in Content and confirm overflow in Present. The React label supplies the accessible name.
 
 Panel Group uses Direction, and Resize Handle uses Orientation and State. Set the panel dimensions manually in Figma. React measures the group width.
+
+Aspect Ratio maps Ratio to ratio. Sticky Container maps Label to label. Figma shows the pinned state and React handles scrolling.

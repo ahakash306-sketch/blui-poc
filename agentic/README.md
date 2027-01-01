@@ -44,4 +44,4 @@ Only run dependency installation with the appropriate development environment an
 4. Mark review status and publication blockers honestly. Only after design, implementation, documentation and tests agree can a separate reviewed release qualify for public distribution.
 5. Regenerate the readable guide and run validation/test commands. Keep internal workflow/provenance out of later public artifacts.
 
-The review branch contains 26 contracts, field label behavior, Motion v2 and a discovery-only registry and CLI. Run the validator after any change. Publication requires separate approval.
+The review branch contains 28 contracts, field label behavior, Motion v2 and a discovery-only registry and CLI. Run the validator after any change. Publication requires separate approval.

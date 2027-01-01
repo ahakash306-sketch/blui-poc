@@ -1,5 +1,5 @@
 # Component selection
-Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 26 records in the audited packages are currently publication-ineligible.
+Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 28 records in the audited packages are currently publication-ineligible.
 
 ## Accordion (`accordion`)
 Export: `Accordion`.
@@ -228,3 +228,11 @@ Export: `ResizeHandle`.
 - Use a vertical separator between columns and a horizontal separator between rows. Pass a controlled percentage and the first panel id.
 Avoid:
 - Use Stack or Grid for a fixed layout without resizing.
+
+## Aspect Ratio (`aspect-ratio`)
+
+Use for media that must retain its proportions.
+
+## Sticky Container (`sticky-container`)
+
+Use a short label inside a vertical scroll region.

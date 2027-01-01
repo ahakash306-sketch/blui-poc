@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "aspect-ratio",
+  "name": "Aspect Ratio",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Preserve media proportions as a grid or panel changes size.",
+  "useWhen": [
+    "Preserve media proportions as a grid or panel changes size."
+  ],
+  "avoidWhen": [
+    "Use natural sizing for text or content that needs to grow."
+  ],
+  "implementation": {
+    "export": "AspectRatio",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Import the named export from Layout and include the shared layout and foundation styles."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "207:12",
+        "name": "Aspect Ratio"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Ratio",
+        "reactProp": "ratio",
+        "notes": "Choose the matching ratio."
+      }
+    ],
+    "notes": [
+      "Fit is a React option. Resize the Figma frame proportionally."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Media frame with a single image, video or iframe."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "children": {
+        "typescript": "ReactNode",
+        "required": false,
+        "description": "Media content."
+      },
+      "className": {
+        "typescript": "string",
+        "required": false,
+        "default": "",
+        "defaultSource": "wrapper",
+        "description": "Additional sizing classes."
+      },
+      "ratio": {
+        "typescript": "'16:9' | '4:3' | '1:1'",
+        "required": false,
+        "description": "Media proportions.",
+        "default": "16:9",
+        "defaultSource": "wrapper",
+        "values": [
+          "16:9",
+          "4:3",
+          "1:1"
+        ],
+        "valueCoverage": "complete"
+      },
+      "fit": {
+        "typescript": "'cover' | 'contain'",
+        "required": false,
+        "description": "How images and videos fit the frame.",
+        "default": "cover",
+        "defaultSource": "wrapper",
+        "values": [
+          "cover",
+          "contain"
+        ],
+        "valueCoverage": "complete"
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Choose a ratio for the media frame. Use contain when cropping loses detail.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "ratio-16-9",
+      "prop": "ratio",
+      "value": "16:9",
+      "description": "Media ratio 16:9"
+    },
+    {
+      "id": "ratio-4-3",
+      "prop": "ratio",
+      "value": "4:3",
+      "description": "Media ratio 4:3"
+    },
+    {
+      "id": "ratio-1-1",
+      "prop": "ratio",
+      "value": "1:1",
+      "description": "Media ratio 1:1"
+    }
+  ],
+  "states": [
+    {
+      "id": "cover",
+      "description": "Media fit cover"
+    },
+    {
+      "id": "contain",
+      "description": "Media fit contain"
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-surface-default",
+      "purpose": "Opaque surface for the media or pinned label."
+    }
+  ],
+  "behavior": [
+    "Choose a ratio for the media frame. Use contain when cropping loses detail."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "ratio": "16:9"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "ratio": "16:9"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "ratio": "16:9"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "ratio": "16:9"
+        }
+      }
+    ],
+    "notes": [
+      "Grid and resizable panels determine the available width."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Preserve the media element semantics.",
+    "requirements": [
+      "Supply meaningful alternative text for informative media."
+    ],
+    "keyboard": [
+      "Preserve media controls."
+    ],
+    "focus": [
+      "Keep focus indicators visible."
+    ],
+    "reducedMotion": [
+      "No animated scrolling."
+    ],
+    "limitations": [
+      "Use natural sizing for text or content that needs to grow."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Choose a ratio for the media frame. Use contain when cropping loses detail."
+    ],
+    "alternatives": [
+      "Use natural sizing for text or content that needs to grow."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Choose a ratio for the media frame. Use contain when cropping loses detail."
+    ],
+    "forbiddenCombinations": [
+      "Use natural sizing for text or content that needs to grow."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Aspect Ratio example",
+      "path": "agentic/components/aspect-ratio/examples/Example.tsx",
+      "description": "Preserve media proportions as a grid or panel changes size."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Aspect Ratio and Sticky Container stay aligned in ",
+        "coverage": "Grid and panel sizing, focus and scroll behavior at five widths in both themes."
+      }
+    ],
+    "evidence": [
+      "Local production browser checks at 320, 360, 768, 1280 and 1440 px."
+    ],
+    "pending": [
+      "Public distribution and independent accessibility review."
+    ]
+  },
+  "limitations": [
+    "Use natural sizing for text or content that needs to grow."
+  ],
+  "guide": {
+    "href": "/#component/aspect-ratio",
+    "reference": "agentic/components/aspect-ratio/COMPONENT.md"
+  }
+}

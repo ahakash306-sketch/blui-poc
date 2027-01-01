@@ -6,6 +6,7 @@ Discovery preview only. No installable agentic components are released. Existing
 - **Accordion Group** (`accordion-group`): Organize related expandable content.
 - **Alert** (`alert`): Communicate inline status or feedback.
 - **Alert Dialog** (`alert-dialog`): Request explicit confirmation of a destructive action.
+- **Aspect Ratio** (`aspect-ratio`): Preserve media proportions as a grid or panel changes size.
 - **Avatar** (`avatar`): Identify a person visually.
 - **Box** (`box`): Group content with an optional padded surface.
 - **Button** (`button`): Trigger a deliberate user action, including explicitly requested form submission.
@@ -27,4 +28,5 @@ Discovery preview only. No installable agentic components are released. Existing
 - **Signup** (`signup`): Demonstrate a composed sign-up form with validation and recovery.
 - **Spacer** (`spacer`): Add a single token-sized gap along one axis.
 - **Stack** (`stack`): Arrange content with semantic spacing.
+- **Sticky Container** (`sticky-container`): Keep a section label visible inside its scrolling region.
 - **Switch** (`switch`): Toggle an immediate binary setting.

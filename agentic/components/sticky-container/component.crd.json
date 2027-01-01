@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "sticky-container",
+  "name": "Sticky Container",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Keep a section label visible inside its scrolling region.",
+  "useWhen": [
+    "Keep a section label visible inside its scrolling region."
+  ],
+  "avoidWhen": [
+    "Use normal flow for short content. Avoid nested scroll regions and overlapping headers."
+  ],
+  "implementation": {
+    "export": "StickyContainer",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Import the named export from Layout and include the shared layout and foundation styles."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "207:13",
+        "name": "Sticky Container"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Label",
+        "reactProp": "label",
+        "notes": "Use the same short heading in both implementations."
+      }
+    ],
+    "notes": [
+      "Figma illustrates the pinned state. React implements sticky positioning."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Pinned label in a vertical scroll region."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "label": {
+        "typescript": "string",
+        "required": true,
+        "description": "Visible header text."
+      },
+      "className": {
+        "typescript": "string",
+        "required": false,
+        "default": "",
+        "defaultSource": "wrapper",
+        "description": "Additional sizing classes."
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Place a short label at the start of a vertical Scroll Area or Resizable Panel.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [],
+  "states": [
+    {
+      "id": "pinned",
+      "description": "Visible at the start of the scroll region."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-surface-default",
+      "purpose": "Opaque surface for the media or pinned label."
+    },
+    {
+      "id": "--blui-icon-gap",
+      "purpose": "Clearance around focused controls."
+    }
+  ],
+  "behavior": [
+    "Place a short label at the start of a vertical Scroll Area or Resizable Panel."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "minimum-height": "56px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "minimum-height": "56px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "minimum-height": "56px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "minimum-height": "56px"
+        }
+      }
+    ],
+    "notes": [
+      "Grid and resizable panels determine the available width."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Keep the section label in reading order.",
+    "requirements": [
+      "Use a short visible heading."
+    ],
+    "keyboard": [
+      "Tab through the scroll region and verify that focused content clears the header."
+    ],
+    "focus": [
+      "Keep focus indicators visible."
+    ],
+    "reducedMotion": [
+      "No animated scrolling."
+    ],
+    "limitations": [
+      "Use normal flow for short content. Avoid nested scroll regions and overlapping headers."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Place a short label at the start of a vertical Scroll Area or Resizable Panel."
+    ],
+    "alternatives": [
+      "Use normal flow for short content. Avoid nested scroll regions and overlapping headers."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Place a short label at the start of a vertical Scroll Area or Resizable Panel."
+    ],
+    "forbiddenCombinations": [
+      "Use normal flow for short content. Avoid nested scroll regions and overlapping headers."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Sticky Container example",
+      "path": "agentic/components/sticky-container/examples/Example.tsx",
+      "description": "Keep a section label visible inside its scrolling region."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Aspect Ratio and Sticky Container stay aligned in ",
+        "coverage": "Grid and panel sizing, focus and scroll behavior at five widths in both themes."
+      }
+    ],
+    "evidence": [
+      "Local production browser checks at 320, 360, 768, 1280 and 1440 px."
+    ],
+    "pending": [
+      "Public distribution and independent accessibility review."
+    ]
+  },
+  "limitations": [
+    "Use normal flow for short content. Avoid nested scroll regions and overlapping headers."
+  ],
+  "guide": {
+    "href": "/#component/sticky-container",
+    "reference": "agentic/components/sticky-container/COMPONENT.md"
+  }
+}

@@ -1,6 +1,6 @@
 # blui next steps
 
-**Current focus — L2 layout.** Container (BLUI-08-002) and Stack (BLUI-08-003, horizontal and vertical variants 004–005) use the existing spacing tokens. See [layout guide](LAYOUT.md) and `layout.spec.ts`. Box, Flex, Grid and Grid Item (001, 006–008) are ready for review at `/#grid`. Divider and Spacer (010–012) are ready for review at `/#spacing`. Scroll Area (013–014) is ready for review at `/#scroll`. Resizable Panel, Panel Group and Resize Handle (015–018) are ready for review at `/#panels`. Next up is Aspect Ratio.
+**Current focus — L2 layout.** Container (BLUI-08-002) and Stack (BLUI-08-003, horizontal and vertical variants 004–005) use the existing spacing tokens. See [layout guide](LAYOUT.md) and `layout.spec.ts`. Box, Flex, Grid and Grid Item (001, 006–008) are ready for review at `/#grid`. Divider and Spacer (010–012) are ready for review at `/#spacing`. Scroll Area (013–014) is ready for review at `/#scroll`. Resizable Panel, Panel Group and Resize Handle (015–018) are ready for review at `/#panels`. Aspect Ratio (019) and Sticky Container (020) are ready for review at `/#media`. Next up is App Shell (022) and Page Layout (023).
 
 **Calendar** is available in the playground with a separate Today action and inline time controls. See [Calendar](CALENDAR.md).
 

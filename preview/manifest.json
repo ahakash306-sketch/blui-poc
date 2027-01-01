@@ -44,6 +44,16 @@
     {
       "componentVersion": "0.1.0",
       "fileIds": [],
+      "id": "aspect-ratio",
+      "installable": false,
+      "kind": "layout",
+      "name": "Aspect Ratio",
+      "status": "unavailable",
+      "summary": "Preserve media proportions as a grid or panel changes size."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
       "id": "avatar",
       "installable": false,
       "kind": "display",
@@ -254,6 +264,16 @@
     {
       "componentVersion": "0.1.0",
       "fileIds": [],
+      "id": "sticky-container",
+      "installable": false,
+      "kind": "layout",
+      "name": "Sticky Container",
+      "status": "unavailable",
+      "summary": "Keep a section label visible inside its scrolling region."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
       "id": "switch",
       "installable": false,
       "kind": "control",
@@ -264,23 +284,23 @@
   ],
   "files": {
     "components.md": {
-      "href": "/registry/v0.5.0/components.md",
+      "href": "/registry/v0.6.0/components.md",
       "kind": "index",
       "mediaType": "text/markdown",
-      "sha256": "c0badce452f592bf23084443913d16ebd3e234169e4c4c84260e21f071583c62",
-      "size": 2234,
+      "sha256": "980ee1594fb9849cca6536c021e8baeed31c2253687f9d243f0d6882eb7ae5d4",
+      "size": 2434,
       "target": "components.md"
     },
     "llms.txt": {
-      "href": "/registry/v0.5.0/llms.txt",
+      "href": "/registry/v0.6.0/llms.txt",
       "kind": "index",
       "mediaType": "text/plain",
-      "sha256": "edc2f21fd79aa3ae87d41eee548765be8ba427d8d32f560d4b30833c86a402ba",
+      "sha256": "251a2c6659f081a643be8f031c4e1ba93a5478114dcea1f61b23590c441fe94f",
       "size": 297,
       "target": "llms.txt"
     },
     "schemas/component.crd.schema.json": {
-      "href": "/registry/v0.5.0/schemas/component.crd.schema.json",
+      "href": "/registry/v0.6.0/schemas/component.crd.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
       "sha256": "7296fe4ea8e8b3a226dc382bd361b63fe9488a016e8a4b254b558cbf92a9ecec",
@@ -288,21 +308,21 @@
       "target": "schemas/component.crd.schema.json"
     },
     "schemas/manifest.schema.json": {
-      "href": "/registry/v0.5.0/schemas/manifest.schema.json",
+      "href": "/registry/v0.6.0/schemas/manifest.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
-      "sha256": "3c2b6c7d7ba9953a098d1c98ecfec1ed6b236868702831a8925ae37485d6e288",
+      "sha256": "ca34ebeda91dd7aaf3073752287c35b928b5c1aa41cf5aac793c89032d56a552",
       "size": 3009,
       "target": "schemas/manifest.schema.json"
     }
   },
   "releaseStatus": "discovery-preview",
-  "releaseVersion": "0.5.0",
+  "releaseVersion": "0.6.0",
   "resources": {
-    "componentIndex": "/registry/v0.5.0/components.md",
-    "crdSchema": "/registry/v0.5.0/schemas/component.crd.schema.json",
-    "llms": "/registry/v0.5.0/llms.txt",
-    "manifestSchema": "/registry/v0.5.0/schemas/manifest.schema.json"
+    "componentIndex": "/registry/v0.6.0/components.md",
+    "crdSchema": "/registry/v0.6.0/schemas/component.crd.schema.json",
+    "llms": "/registry/v0.6.0/llms.txt",
+    "manifestSchema": "/registry/v0.6.0/schemas/manifest.schema.json"
   },
   "schemaVersion": "0.1.0"
 }
