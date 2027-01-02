@@ -469,3 +469,46 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test('Page Footer and Content Section compose with both headers in ' + colorScheme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    await page.goto('/#footer')
+    const layout = page.locator('.blui-page-layout')
+    const section = layout.getByRole('region', { name: 'Sessions' })
+    const footer = layout.locator('footer')
+    const save = footer.getByRole('button', { name: 'Save changes' })
+    const tone = page.getByRole('combobox', { name: 'Section tone' })
+    const mode = page.getByRole('combobox', { name: 'Page width' })
+    for (const { width, padding } of sizes) {
+      await page.setViewportSize({ width, height: 900 })
+      await mode.selectOption('page')
+      await tone.selectOption('surface')
+      await expect(section).toHaveCSS('padding-left', (width >= 1024 ? 24 : width >= 768 ? 20 : 16) + 'px')
+      await expect(layout.getByRole('heading', { level: 2 })).toHaveCount(1)
+      await expect(section.getByRole('heading', { level: 3 })).toHaveText('Sessions')
+      const pageBox = (await layout.boundingBox())!
+      const body = (await section.boundingBox())!
+      const row = (await footer.boundingBox())!
+      const action = (await save.boundingBox())!
+      expect(body.x - pageBox.x).toBeCloseTo(padding)
+      expect(row.x).toBeCloseTo(body.x)
+      expect(row.width).toBeCloseTo(body.width)
+      expect(action.height).toBe(48)
+      expect(action.y >= (await footer.getByRole('status').boundingBox())!.y + 24).toBe(width < 600)
+      await layout.getByRole('button', { name: 'Edit project' }).press('Enter')
+      await page.getByRole('textbox', { name: 'Session notes' }).fill('Review')
+      await save.press('Enter')
+      await expect(footer.getByRole('status')).toHaveText('Changes saved locally.')
+      await expect(save).toBeFocused()
+      await tone.selectOption('plain')
+      await expect(section).toHaveCSS('padding-left', '0px')
+      await mode.selectOption('reading')
+      expect((await section.boundingBox())!.width).toBeLessThanOrEqual(720)
+      await section.getByRole('button', { name: 'View schedule' }).press('Enter')
+      await expect(layout.getByRole('heading', { name: 'Project schedule' })).toBeVisible()
+      await page.getByRole('button', { name: 'Overview', exact: true }).press('Enter')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
+  })
+}

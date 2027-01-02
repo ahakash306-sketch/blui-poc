@@ -53,7 +53,7 @@ export function PageHeader(props: HeaderProps & { id?: string }) {
   return <Header {...props} level="h2" />
 }
 
-export function SectionHeader(props: HeaderProps) {
+export function SectionHeader(props: HeaderProps & { id?: string }) {
   return <Header {...props} level="h3" />
 }
 
@@ -69,6 +69,32 @@ export function PageLayout({ title, description, actions, width = 'page', childr
       <PageHeader id={titleId} title={title} description={description} actions={actions} />
       {children}
     </Container>
+  </section>
+}
+
+type PageFooterProps = {
+  note?: string
+  actions?: ReactNode
+  className?: string
+}
+
+export function PageFooter({ note, actions, className = '' }: PageFooterProps) {
+  return <footer className={'blui-page-footer ' + className}>
+    {note && <p role="status">{note}</p>}
+    {actions && <div className="blui-header-actions">{actions}</div>}
+  </footer>
+}
+
+type ContentSectionProps = HeaderProps & {
+  tone?: 'plain' | 'surface'
+  children: ReactNode
+}
+
+export function ContentSection({ title, description, actions, tone = 'plain', children, className = '' }: ContentSectionProps) {
+  const titleId = useId()
+  return <section aria-labelledby={titleId} className={'blui-content-section ' + className} data-tone={tone}>
+    <SectionHeader id={titleId} title={title} description={description} actions={actions} />
+    {children}
   </section>
 }
 

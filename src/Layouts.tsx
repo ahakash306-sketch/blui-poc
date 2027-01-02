@@ -3,7 +3,7 @@ import portrait from './avatar-sample.jpg'
 import { CalendarExample } from './Calendars'
 import { Button } from './Button'
 import { Signup } from './Signup'
-import { AppShell, PageLayout, SectionHeader, AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
+import { AppShell, PageLayout, PageFooter, ContentSection, SectionHeader, AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
 
 export function Layouts() {
   const [direction, setDirection] = useState<'vertical' | 'horizontal'>('vertical')
@@ -238,6 +238,48 @@ export function ShellExamples({ headers = false }: { headers?: boolean } = {}) {
             </PanelGroup>
           </GridItem>
         </Grid>
+      </PageLayout>
+    </AppShell>
+  </div>
+}
+
+export function FooterExamples() {
+  const [section, setSection] = useState('Overview')
+  const [tone, setTone] = useState<'plain' | 'surface'>('surface')
+  const [width, setWidth] = useState<'page' | 'reading'>('page')
+  const [editing, setEditing] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const navigation = ['Overview', 'Schedule'].map(name =>
+    <Button key={name} label={name} aria-current={section === name ? 'page' : undefined}
+      variant={section === name ? 'secondary' : 'ghost'} onPress={() => setSection(name)} />)
+
+  return <div className="layout-demo shell-demo">
+    <div className="controls">
+      <label>Page width
+        <select value={width} onChange={event => setWidth(event.target.value as typeof width)}>
+          <option value="page">Page</option>
+          <option value="reading">Reading</option>
+        </select>
+      </label>
+      <label>Section tone
+        <select value={tone} onChange={event => setTone(event.target.value as typeof tone)}>
+          <option value="surface">Surface</option>
+          <option value="plain">Plain</option>
+        </select>
+      </label>
+    </div>
+    <AppShell brand="blui." navigation={navigation}>
+      <PageLayout width={width} title={'Project ' + section.toLowerCase()} description="Manage your project."
+        actions={<Button size="lg" label={editing ? 'Done editing' : 'Edit project'}
+          onPress={() => { setEditing(!editing); setSaved(false) }} />}>
+        <ContentSection title="Sessions" description="Review the schedule." tone={tone}
+          actions={<Button size="lg" label="View schedule" isDisabled={section === 'Schedule'}
+            onPress={() => setSection('Schedule')} />}>
+          <div>Session 1 · Project review</div>
+          {editing && <label>Session notes<input type="text" onChange={() => setSaved(false)} /></label>}
+        </ContentSection>
+        <PageFooter note={saved ? 'Changes saved locally.' : 'Save changes to this preview.'}
+          actions={<Button size="lg" label="Save changes" onPress={() => { setSaved(true); setEditing(false) }} />} />
       </PageLayout>
     </AppShell>
   </div>
