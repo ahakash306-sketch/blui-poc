@@ -3,7 +3,7 @@ import portrait from './avatar-sample.jpg'
 import { CalendarExample } from './Calendars'
 import { Button } from './Button'
 import { Signup } from './Signup'
-import { ResponsiveVisibility, AppShell, PageLayout, PageFooter, ContentSection, SectionHeader, AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
+import { VirtualisedList, ResponsiveVisibility, AppShell, PageLayout, PageFooter, ContentSection, SectionHeader, AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
 
 export function Layouts() {
   const [direction, setDirection] = useState<'vertical' | 'horizontal'>('vertical')
@@ -294,5 +294,26 @@ export function FooterExamples({ visibility = false }: { visibility?: boolean } 
           actions={<Button size="lg" label="Save changes" onPress={() => { setSaved(true); setEditing(false) }} />} />
       </PageLayout>
     </AppShell>
+  </div>
+}
+
+const sessions = Array.from({ length: 10000 }, (_, index) => ({
+  id: String(index + 1), label: 'Session ' + (index + 1), disabled: index === 2
+}))
+
+export function ListExamples() {
+  const [selectedId, setSelectedId] = useState('1')
+  return <div className="layout-demo list-demo">
+    <Stack>
+      <VirtualisedList label="All sessions" items={sessions} selectedId={selectedId} onSelect={setSelectedId} />
+      <PanelGroup>
+        <ResizablePanel id="list-sessions" label="Session panel">
+          <VirtualisedList label="Panel sessions" items={sessions} selectedId={selectedId} onSelect={setSelectedId} />
+        </ResizablePanel>
+        <ResizablePanel id="list-details" label="Details">
+          <div className="shell-details" role="status">Session {selectedId}</div>
+        </ResizablePanel>
+      </PanelGroup>
+    </Stack>
   </div>
 }

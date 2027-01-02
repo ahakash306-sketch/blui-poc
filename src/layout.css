@@ -399,3 +399,38 @@
 @media (width >= 90rem) {
   .blui-responsive-visibility[data-show~="desktop"] { display: contents; }
 }
+
+.blui-virtualised-list {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  background: var(--blui-surface-default);
+  font: 400 16px/24px "Figtree Variable", sans-serif;
+  color: var(--blui-text-primary);
+}
+.blui-virtualised-list [role=option] {
+  position: absolute;
+  inset-inline: 0;
+  padding: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+@media (min-width: 48rem) {
+  .blui-virtualised-list [role=option] { padding-inline: 16px; }
+}
+.blui-virtualised-list [role=option]:hover { background: var(--blui-surface-hover); }
+.blui-virtualised-list [aria-selected=true] { background: var(--blui-surface-pressed); }
+.blui-virtualised-list [aria-disabled=true] { color: var(--blui-text-disabled); cursor: not-allowed; }
+.blui-virtualised-list:focus-visible { outline: none; }
+.blui-virtualised-list:focus-visible [data-active=true] {
+  outline: 2px solid var(--blui-focus-ring);
+  outline-offset: -2px;
+}
+.blui-scroll-area:has(.blui-virtualised-list) { overflow-anchor: none; }
+.blui-scroll-content:has(> .blui-virtualised-list) { padding-block: 0; }
+.list-demo .blui-scroll-area { width: 100%; }
+.list-demo .blui-stack > .blui-scroll-area { max-height: 21rem; }
+.list-demo .blui-panel-group { height: 30rem; width: 100%; margin-inline: 0; }
+.list-demo .blui-panel-group[data-direction=horizontal] { height: 21rem; }

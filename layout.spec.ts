@@ -550,3 +550,46 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test('Virtualised List scrolls and retains keyboard focus in ' + colorScheme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    await page.goto('/#list')
+    const handle = page.getByRole('separator', { name: 'Session panel' })
+    for (const { width } of sizes) {
+      await page.setViewportSize({ width, height: 900 })
+      await handle.press('Home')
+      const start = Number(await handle.getAttribute('aria-valuenow'))
+      await handle.press(width >= 1024 ? 'ArrowRight' : 'ArrowDown')
+      await expect.poll(async () => Number(await handle.getAttribute('aria-valuenow'))).toBeGreaterThan(start)
+      for (const name of ['All sessions', 'Panel sessions']) {
+        const list = page.getByRole('listbox', { name })
+        const area = list.locator('xpath=../..')
+        const active = list.locator('[data-active=true]')
+        await list.press('Home')
+        await list.press('ArrowDown')
+        await list.press('ArrowDown')
+        await expect(active).toHaveText('Session 4')
+        await list.press('End')
+        await expect(active).toHaveText('Session 10000')
+        await expect(active).toHaveAttribute('aria-setsize', '10000')
+        await list.press('Enter')
+        await expect(active).toHaveAttribute('aria-selected', 'true')
+        await list.press('PageUp')
+        await expect(list).toBeFocused()
+        const row = (await active.boundingBox())!
+        const viewport = (await area.boundingBox())!
+        expect(row.height).toBe(48)
+        expect(row.x).toBeCloseTo(viewport.x)
+        expect(row.y).toBeGreaterThanOrEqual(viewport.y - 1)
+        expect(row.y + row.height).toBeLessThanOrEqual(viewport.y + viewport.height + 1)
+        await area.evaluate(el => { el.scrollTop = 240000 })
+        await expect(list.locator('[aria-posinset="5001"]')).toBeVisible()
+        expect(await list.getByRole('option').count()).toBeLessThan(25)
+        await list.press('Home')
+        await expect(active).toHaveText('Session 1')
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
+  })
+}

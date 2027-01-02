@@ -1,6 +1,6 @@
 import { Separator } from '@heroui/react'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react'
-import { useEffect, useId, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type FocusEvent, type ReactNode, type ReactElement, type PointerEvent } from 'react'
+import { createContext, useContext, useEffect, useId, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type FocusEvent, type ReactNode, type ReactElement, type RefObject, type PointerEvent } from 'react'
 import './layout.css'
 
 type ContainerProps = ComponentPropsWithoutRef<'div'> & {
@@ -185,6 +185,8 @@ export function Spacer({ orientation = 'vertical', gap = 'group' }: SpacerProps)
   return <div aria-hidden="true" className="blui-spacer" data-orientation={orientation} data-gap={gap} />
 }
 
+const ScrollViewport = createContext<RefObject<HTMLDivElement | null> | null>(null)
+
 type ScrollAreaProps = {
   label: string
   children: ReactNode
@@ -236,7 +238,110 @@ export function ScrollArea({ label, children, orientation = 'vertical', classNam
 
   return <div ref={viewport} role="region" aria-label={label} tabIndex={overflow ? 0 : -1}
     data-orientation={orientation} className={'blui-scroll-area ' + className} onKeyDown={scrollByKey} onFocusCapture={revealFocus}>
-    <div className="blui-scroll-content">{children}</div>
+    <ScrollViewport.Provider value={viewport}>
+      <div className="blui-scroll-content">{children}</div>
+    </ScrollViewport.Provider>
+  </div>
+}
+
+export type VirtualisedItem = { id: string; label: string; disabled?: boolean }
+
+type VirtualisedListProps = {
+  label: string
+  items: readonly VirtualisedItem[]
+  selectedId?: string
+  onSelect: (id: string) => void
+}
+
+const rowHeight = 48
+const overscan = 3
+
+export function VirtualisedList(props: VirtualisedListProps) {
+  const viewport = useContext(ScrollViewport)
+  if (!viewport) return <ScrollArea label={props.label}><VirtualisedList {...props} /></ScrollArea>
+  return <ListRows {...props} viewport={viewport} />
+}
+
+function ListRows({ label, items, selectedId, onSelect, viewport }: VirtualisedListProps & {
+  viewport: RefObject<HTMLDivElement | null>
+}) {
+  const list = useRef<HTMLDivElement>(null)
+  const prefix = useId()
+  const [range, setRange] = useState({ start: 0, end: 12 })
+  const [activeId, setActiveId] = useState(selectedId)
+  const active = items.findIndex(item => item.id === activeId && !item.disabled)
+  const current = active >= 0 ? active : items.findIndex(item => !item.disabled)
+
+  useEffect(() => {
+    const node = viewport.current!
+    const content = list.current!
+    const measure = () => {
+      const offset = node.getBoundingClientRect().top - content.getBoundingClientRect().top
+      const start = Math.max(0, Math.floor(offset / rowHeight) - overscan)
+      const end = Math.min(items.length, Math.ceil((offset + node.clientHeight) / rowHeight) + overscan)
+      setRange(old => old.start === start && old.end === end ? old : { start, end })
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(node)
+    observer.observe(content)
+    node.addEventListener('scroll', measure, { passive: true })
+    measure()
+    return () => {
+      observer.disconnect()
+      node.removeEventListener('scroll', measure)
+    }
+  }, [viewport, items.length])
+
+  function move(index: number) {
+    const node = viewport.current!
+    const item = items[index]
+    if (!item || item.disabled) return
+    setActiveId(item.id)
+    const top = list.current!.getBoundingClientRect().top - node.getBoundingClientRect().top + index * rowHeight
+    if (top < 0) node.scrollTop += top
+    else if (top + rowHeight > node.clientHeight) node.scrollTop += top + rowHeight - node.clientHeight
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (current < 0 || event.altKey || event.ctrlKey || event.metaKey) return
+    const page = Math.max(1, Math.floor(viewport.current!.clientHeight / rowHeight))
+    const steps: Record<string, number> = { ArrowDown: 1, ArrowUp: -1, PageDown: page, PageUp: -page }
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      onSelect(items[current].id)
+      return
+    }
+    if (!(event.key in steps) && event.key !== 'Home' && event.key !== 'End') return
+    event.preventDefault()
+    const direction = event.key === 'Home' || steps[event.key] > 0 ? 1 : -1
+    let index = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
+      : Math.max(0, Math.min(items.length - 1, current + steps[event.key]))
+    while (items[index]?.disabled) index += direction
+    if (items[index]) move(index)
+  }
+
+  const visible = Array.from({ length: Math.max(0, range.end - range.start) }, (_, i) => range.start + i)
+  if (current >= 0 && !visible.includes(current)) visible.push(current)
+  return <div ref={list} role="listbox" aria-label={label} tabIndex={current < 0 ? -1 : 0}
+    aria-activedescendant={current < 0 ? undefined : prefix + '-' + current}
+    className="blui-virtualised-list" style={{ height: items.length * rowHeight }}
+    onKeyDown={onKeyDown} onFocus={() => move(current)}>
+    {visible.map(index => {
+      const item = items[index]
+      if (!item) return null
+      return <div key={item.id} id={prefix + '-' + index} role="option"
+        aria-posinset={index + 1} aria-setsize={items.length} aria-disabled={item.disabled}
+        aria-selected={selectedId === item.id} data-active={current === index}
+        style={{ top: index * rowHeight, height: rowHeight }}
+        onClick={() => {
+          if (item.disabled) return
+          list.current!.focus({ preventScroll: true })
+          move(index)
+          onSelect(item.id)
+        }}>
+        {item.label}
+      </div>
+    })}
   </div>
 }
 
