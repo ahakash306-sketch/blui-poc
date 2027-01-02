@@ -134,6 +134,16 @@
     {
       "componentVersion": "0.1.0",
       "fileIds": [],
+      "id": "content-section",
+      "installable": false,
+      "kind": "layout",
+      "name": "Content Section",
+      "status": "unavailable",
+      "summary": "Keep related content and its heading together."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
       "id": "divider",
       "installable": false,
       "kind": "layout",
@@ -180,6 +190,16 @@
       "name": "Text Field",
       "status": "unavailable",
       "summary": "Collect an editable string with BLUI field-specific label behavior and optional contextual feedback."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "page-footer",
+      "installable": false,
+      "kind": "layout",
+      "name": "Page Footer",
+      "status": "unavailable",
+      "summary": "Group the final page action with its status."
     },
     {
       "componentVersion": "0.1.0",
@@ -324,23 +344,23 @@
   ],
   "files": {
     "components.md": {
-      "href": "/registry/v0.8.0/components.md",
+      "href": "/registry/v0.9.0/components.md",
       "kind": "index",
       "mediaType": "text/markdown",
-      "sha256": "8750fa314788e3bc72ae16a917edf396643d93f1c3a13fd705f6ba9884d6efc0",
-      "size": 2788,
+      "sha256": "d32709a1f4a882bd0cef7775a097306004723e2a55b9bc8832c9e669c73356ef",
+      "size": 2958,
       "target": "components.md"
     },
     "llms.txt": {
-      "href": "/registry/v0.8.0/llms.txt",
+      "href": "/registry/v0.9.0/llms.txt",
       "kind": "index",
       "mediaType": "text/plain",
-      "sha256": "f82689d0d505dc29a5de43afaaa1fd1918456d4a9e4020262a6a1fc43191b9fa",
+      "sha256": "0e89f632c2c2ae7b4bf4632cafc985fafab8973710ab49ff963f6a5808afc6eb",
       "size": 297,
       "target": "llms.txt"
     },
     "schemas/component.crd.schema.json": {
-      "href": "/registry/v0.8.0/schemas/component.crd.schema.json",
+      "href": "/registry/v0.9.0/schemas/component.crd.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
       "sha256": "7296fe4ea8e8b3a226dc382bd361b63fe9488a016e8a4b254b558cbf92a9ecec",
@@ -348,21 +368,21 @@
       "target": "schemas/component.crd.schema.json"
     },
     "schemas/manifest.schema.json": {
-      "href": "/registry/v0.8.0/schemas/manifest.schema.json",
+      "href": "/registry/v0.9.0/schemas/manifest.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
-      "sha256": "5410ec05be86868c5da94966477ddfc2177dc0de578a5879cbf0a2b183b643fc",
+      "sha256": "e420cc78b0967d64c7ceb766215aed747c890199a5b8471ff0c30198c2222e89",
       "size": 3009,
       "target": "schemas/manifest.schema.json"
     }
   },
   "releaseStatus": "discovery-preview",
-  "releaseVersion": "0.8.0",
+  "releaseVersion": "0.9.0",
   "resources": {
-    "componentIndex": "/registry/v0.8.0/components.md",
-    "crdSchema": "/registry/v0.8.0/schemas/component.crd.schema.json",
-    "llms": "/registry/v0.8.0/llms.txt",
-    "manifestSchema": "/registry/v0.8.0/schemas/manifest.schema.json"
+    "componentIndex": "/registry/v0.9.0/components.md",
+    "crdSchema": "/registry/v0.9.0/schemas/component.crd.schema.json",
+    "llms": "/registry/v0.9.0/llms.txt",
+    "manifestSchema": "/registry/v0.9.0/schemas/manifest.schema.json"
   },
   "schemaVersion": "0.1.0"
 }

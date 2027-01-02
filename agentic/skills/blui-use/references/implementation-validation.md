@@ -6,3 +6,5 @@ Check media proportions after resizing and tab back to the first item after scro
 Verify sidebar and top navigation, reading width, keyboard resizing and sticky focus clearance.
 
 Check heading order, long titles and action wrapping at narrow widths.
+
+Check footer wrapping and focus after saving. Compare plain and surface insets.

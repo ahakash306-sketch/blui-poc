@@ -1,0 +1,294 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "content-section",
+  "name": "Content Section",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Keep related content and its heading together.",
+  "useWhen": [
+    "Keep related content and its heading together."
+  ],
+  "avoidWhen": [
+    "Use a plain paragraph for a single line of text."
+  ],
+  "implementation": {
+    "export": "ContentSection",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Import the named export from Layout and include the shared layout and foundation styles."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "214:56",
+        "name": "Content Section"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Tone",
+        "reactProp": "tone",
+        "notes": "Use the matching text, variant or slot."
+      },
+      {
+        "figmaProperty": "Content",
+        "reactProp": "children",
+        "notes": "Use the matching text, variant or slot."
+      },
+      {
+        "figmaProperty": "Section Header / Title",
+        "reactProp": "title",
+        "notes": "Use the matching text, variant or slot."
+      },
+      {
+        "figmaProperty": "Section Header / Description",
+        "reactProp": "description",
+        "notes": "Use the matching text, variant or slot."
+      },
+      {
+        "figmaProperty": "Section Header / Actions",
+        "reactProp": "actions",
+        "notes": "Use the matching text, variant or slot."
+      }
+    ],
+    "notes": [
+      "React always renders the named Section Header. Use Show header in Figma only when a separate heading is supplied."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Named section with a heading and content."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "className": {
+        "typescript": "string",
+        "required": false,
+        "default": "",
+        "defaultSource": "wrapper",
+        "description": "Additional sizing classes."
+      },
+      "title": {
+        "typescript": "string",
+        "required": true,
+        "description": "Visible page heading."
+      },
+      "description": {
+        "typescript": "string",
+        "required": false,
+        "description": "Supporting copy below the title."
+      },
+      "actions": {
+        "typescript": "ReactNode",
+        "required": false,
+        "description": "Controls associated with the heading."
+      },
+      "children": {
+        "typescript": "ReactNode",
+        "required": true,
+        "description": "Related content."
+      },
+      "tone": {
+        "typescript": "'plain' | 'surface'",
+        "required": false,
+        "description": "Section surface.",
+        "default": "plain",
+        "defaultSource": "wrapper",
+        "values": [
+          "plain",
+          "surface"
+        ],
+        "valueCoverage": "complete"
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use a descriptive title and choose a plain or padded surface.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "tone-plain",
+      "prop": "tone",
+      "value": "plain",
+      "description": "Plain section."
+    },
+    {
+      "id": "tone-surface",
+      "prop": "tone",
+      "value": "surface",
+      "description": "Surface section."
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "description": "Section heading followed by its content."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-card-padding",
+      "purpose": "Surface inset."
+    },
+    {
+      "id": "--blui-card-radius",
+      "purpose": "Surface corner radius."
+    },
+    {
+      "id": "--blui-group-gap",
+      "purpose": "Heading to content spacing."
+    }
+  ],
+  "behavior": [
+    "Use a descriptive title and choose a plain or padded surface."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "padding": "16px",
+          "radius": "16px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "padding": "20px",
+          "radius": "16px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "padding": "24px",
+          "radius": "12px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "padding": "24px",
+          "radius": "12px"
+        }
+      }
+    ],
+    "notes": [
+      "The surface uses responsive card padding. Plain sections have no inset."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Section named by its heading.",
+    "requirements": [
+      "Use a descriptive section title."
+    ],
+    "keyboard": [
+      "Keep actions in reading order."
+    ],
+    "focus": [
+      "Keep focus visible when actions wrap."
+    ],
+    "reducedMotion": [
+      "No animated scrolling."
+    ],
+    "limitations": [
+      "Use a plain paragraph for a single line of text."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use a descriptive title and choose a plain or padded surface."
+    ],
+    "alternatives": [
+      "Use a plain paragraph for a single line of text."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use a descriptive title and choose a plain or padded surface."
+    ],
+    "forbiddenCombinations": [
+      "Use a plain paragraph for a single line of text."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Content Section example",
+      "path": "agentic/components/content-section/examples/Example.tsx",
+      "description": "Keep related content and its heading together."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Page Footer and Content Section compose with both headers in ",
+        "coverage": "Section padding, heading order, footer alignment and action focus at five widths in both themes."
+      }
+    ],
+    "evidence": [
+      "Production browser checks at 320, 360, 768, 1280 and 1440 px."
+    ],
+    "pending": [
+      "Public distribution and independent accessibility review."
+    ]
+  },
+  "limitations": [
+    "Use a plain paragraph for a single line of text."
+  ],
+  "guide": {
+    "href": "/#component/content-section",
+    "reference": "agentic/components/content-section/COMPONENT.md"
+  }
+}

@@ -14,3 +14,5 @@ Aspect Ratio maps Ratio to ratio. Sticky Container maps Label to label. Figma sh
 App Shell uses Brand, Navigation items and Page. React switches the navigation at 1024 px. Page Layout maps Title, Width and Content to title, width and children.
 
 Both headers map Title, Description and Actions to title, description and actions. React wraps automatically instead of requiring a Layout choice.
+
+Page Footer maps Note and Actions to note and actions. Content Section maps Tone and Content to tone and children. The nested header supplies title, description and actions.

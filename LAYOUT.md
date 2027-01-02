@@ -161,3 +161,24 @@ import { PageLayout, SectionHeader } from './Layout'
 ```
 
 Choose Inline or Stacked in Figma. Hide the original Page Layout title when using a Page Header instance in the content slot. React selects the arrangement from the available space.
+
+## Page Footer and Content Section
+
+[Design examples and guides](https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui?node-id=214-2) · React playground `/#footer`
+
+Use Content Section for a named group within Page Layout. It renders Section Header and accepts the same title, description and actions. Choose `tone="surface"` for a padded background or keep the default plain layout.
+
+Place Page Footer after the last section. Supply a short status note and the final actions. The footer stays in normal flow and wraps controls below the note when space is limited.
+
+```tsx
+import { ContentSection, PageFooter, PageLayout } from './Layout'
+
+<PageLayout title="Project overview">
+  <ContentSection title="Sessions" tone="surface">
+    <p>Session 1 · Project review</p>
+  </ContentSection>
+  <PageFooter note="Changes saved locally." />
+</PageLayout>
+```
+
+In Figma, choose Inline or Stacked for the footer and edit the nested Section Header. React wraps automatically and requires a section title.

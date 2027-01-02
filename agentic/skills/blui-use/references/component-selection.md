@@ -1,5 +1,5 @@
 # Component selection
-Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 32 records in the audited packages are currently publication-ineligible.
+Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 34 records in the audited packages are currently publication-ineligible.
 
 ## Accordion (`accordion`)
 Export: `Accordion`.
@@ -252,3 +252,11 @@ Use a single page title. Page Layout already renders it.
 ## Section Header (`section-header`)
 
 Use for a named group inside a page.
+
+## Page Footer (`page-footer`)
+
+Use for a final status and page actions.
+
+## Content Section (`content-section`)
+
+Use for a named group with a plain or padded surface.

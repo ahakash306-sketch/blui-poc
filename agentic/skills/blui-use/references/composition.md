@@ -14,3 +14,5 @@ Place Aspect Ratio in a Grid Item or panel. Place Sticky Container first in a sc
 Place Page Layout inside App Shell. Put Grid and Panel Group inside the page. Keep Sticky Container inside its scroll region.
 
 Supply Page Layout with title, description and actions. Place Section Header before its related content.
+
+Place Content Section inside Page Layout and follow the last section with Page Footer. The section already supplies its heading.

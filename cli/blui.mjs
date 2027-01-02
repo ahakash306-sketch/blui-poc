@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 const fail=m=>{throw new Error(m)};
 const safe=p=>typeof p==='string' && /^[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)*$/.test(p) && p.split('/').every(x=>x!=='.'&&x!=='..');
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
-const catalogueSizes = new Map([["0.1.0", 16], ["0.2.0", 20], ["0.3.0", 22], ["0.4.0", 23], ["0.5.0", 26], ["0.6.0", 28], ["0.7.0", 30], ["0.8.0", 32]]);
+const catalogueSizes = new Map([["0.1.0", 16], ["0.2.0", 20], ["0.3.0", 22], ["0.4.0", 23], ["0.5.0", 26], ["0.6.0", 28], ["0.7.0", 30], ["0.8.0", 32], ["0.9.0", 34]]);
 export function validateManifest(m){
  if(!object(m)||m.schemaVersion!=='0.1.0'||!catalogueSizes.has(m.releaseVersion)||m.releaseStatus!=='discovery-preview'||m.baseUrl!=='https://blui.itssky.co.in')fail('Unsupported manifest or release');
  if(!Array.isArray(m.components)||m.components.length!==catalogueSizes.get(m.releaseVersion)||!object(m.files)||Object.keys(m.files).length!==4||!object(m.resources))fail('Malformed manifest');
@@ -21,7 +21,7 @@ async function remote(relative){const url=new URL(relative,'https://blui.itssky.
 export async function run(args){
  const a=[...args];let root;let json=false;for(let i=0;i<a.length;){if(a[i]==='--registry'){if(root||!a[i+1]||a[i+1].startsWith('--'))fail('Expected one registry directory');root=a[i+1];a.splice(i,2)}else if(a[i]==='--json'){json=true;a.splice(i,1)}else i++}
  const [cmd='help',term,mode,...extra]=a;
- if(cmd==='help'||cmd==='--help')return 'BLUI CLI 0.8.0-preview\nlist | search QUERY | inspect ID | validate | add ID --dry-run | add ID --apply\nOptions: --registry DIRECTORY (offline), --json\nInstallation is disabled for discovery previews.';
+ if(cmd==='help'||cmd==='--help')return 'BLUI CLI 0.9.0-preview\nlist | search QUERY | inspect ID | validate | add ID --dry-run | add ID --apply\nOptions: --registry DIRECTORY (offline), --json\nInstallation is disabled for discovery previews.';
  if(extra.length||!['list','search','inspect','validate','add'].includes(cmd)||(['list','validate'].includes(cmd)&&term!==undefined)||(['search','inspect'].includes(cmd)&&(!term||mode!==undefined))||(cmd==='add'&&(!term||!['--dry-run','--apply'].includes(mode))))fail('Invalid arguments; use --help');
  const load=p=>root?local(root,p.replace(/^\//,'')):remote(p);
  const m=validateManifest(JSON.parse(await load('/manifest.json')));

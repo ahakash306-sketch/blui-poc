@@ -15,11 +15,13 @@ Discovery preview only. No installable agentic components are released. Existing
 - **Checkbox** (`checkbox`): Toggle an independent choice or represent partial selection.
 - **CheckboxGroup** (`checkbox-group`): Select multiple independent options.
 - **Container** (`container`): Constrain and center page or reading content.
+- **Content Section** (`content-section`): Keep related content and its heading together.
 - **Divider** (`divider`): Separate content groups with a theme-aware rule.
 - **Flex** (`flex`): Arrange children along one axis with semantic gaps.
 - **Grid** (`grid`): Align Grid Items on responsive columns.
 - **Grid Item** (`grid-item`): Span half or all of a responsive Grid row.
 - **Text Field** (`input`): Collect an editable string with BLUI field-specific label behavior and optional contextual feedback.
+- **Page Footer** (`page-footer`): Group the final page action with its status.
 - **Page Header** (`page-header`): Identify the page and its primary action.
 - **Page Layout** (`page-layout`): Give a page a clear title and responsive content margins.
 - **Panel Group** (`panel-group`): Divide a workspace between two resizable panels.
