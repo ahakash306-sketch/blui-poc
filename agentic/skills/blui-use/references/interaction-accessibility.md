@@ -16,3 +16,7 @@ Keep focus on the listbox and expose the active option and total count.
 ## Infinite Scroll (`infinite-scroll`)
 
 Keep focus on the active row during a load. Provide a keyboard action with a live status and an explicit Retry.
+
+## Drag & Drop (`drag-drop`)
+
+Use Space to pick up, arrows to move, Enter to drop and Escape to cancel. Announce the destination.

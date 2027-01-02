@@ -17,6 +17,7 @@ Discovery preview only. No installable agentic components are released. Existing
 - **Container** (`container`): Constrain and center page or reading content.
 - **Content Section** (`content-section`): Keep related content and its heading together.
 - **Divider** (`divider`): Separate content groups with a theme-aware rule.
+- **Drag & Drop** (`drag-drop`): Reorder items within a virtualised list while retaining focus and selection.
 - **Flex** (`flex`): Arrange children along one axis with semantic gaps.
 - **Grid** (`grid`): Align Grid Items on responsive columns.
 - **Grid Item** (`grid-item`): Span half or all of a responsive Grid row.

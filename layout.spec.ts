@@ -694,3 +694,26 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+test('Drag & Drop supports touch on the grip', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, hasTouch: true, viewport: { width: 360, height: 800 } })
+  try {
+    await page.goto('/#drag')
+    const list = page.getByRole('listbox', { name: 'Reorder sessions' })
+    const grip = list.locator('[data-grip]').first()
+    await grip.scrollIntoViewIfNeeded()
+    const box = (await grip.boundingBox())!
+    const client = await page.context().newCDPSession(page)
+    const start = { x: box.x + 22, y: box.y + 24 }
+    await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [start] })
+    await client.send('Input.dispatchTouchEvent', {
+      type: 'touchMove', touchPoints: [{ ...start, y: start.y + 144 }]
+    })
+    await expect(list.locator('[data-drag=target]')).toHaveText('Session 4')
+    await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await expect(list.locator('[aria-posinset="4"]')).toHaveText('Session 1')
+    await expect(list.locator('[aria-posinset="3"]')).toHaveText('Session 3')
+  } finally {
+    await page.close()
+  }
+})

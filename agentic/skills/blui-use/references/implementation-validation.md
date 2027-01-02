@@ -16,3 +16,7 @@ Check first and last rows, panel resizing, disabled options and the rendered row
 ## Infinite Scroll (`infinite-scroll`)
 
 Check that a failed page keeps prior rows and that Retry appends exactly one page.
+
+## Drag & Drop (`drag-drop`)
+
+Check pointer and keyboard moves, cancellation, edge scrolling and append while the source is offscreen.

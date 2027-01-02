@@ -1,0 +1,312 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "drag-drop",
+  "name": "Drag & Drop",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Reorder items within a virtualised list while retaining focus and selection.",
+  "useWhen": [
+    "Reorder items within a virtualised list while retaining focus and selection."
+  ],
+  "avoidWhen": [
+    "Use a different pattern for transfers between lists or uploading files."
+  ],
+  "implementation": {
+    "export": "DragDrop",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css",
+      "src/Button.tsx",
+      "src/iconMotion.js",
+      "src/iconMotion.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Underlying action primitive, focus and disabled/pending interaction"
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Base styling imported by button.css"
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Typed icon and pending LoaderCircle"
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.3.5",
+        "purpose": "CSS import used by the existing Vite/Tailwind setup"
+      },
+      {
+        "name": "@fontsource-variable/figtree",
+        "version": "6.0.0",
+        "purpose": "Control font imported by button.css"
+      },
+      {
+        "name": "@fontsource-variable/google-sans-flex",
+        "version": "6.0.1",
+        "purpose": "Shared typography import in button.css"
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Import the named export from Layout and include the shared layout and foundation styles."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "221:2472",
+        "name": "Drag & Drop"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Label",
+        "reactProp": "items",
+        "notes": "Use each item label."
+      },
+      {
+        "figmaProperty": "State",
+        "reactProp": "items",
+        "notes": "Use disabled for locked rows. Focus, pickup and destination follow interaction."
+      }
+    ],
+    "notes": [
+      "Use the grip on touch screens. The illustrations show a single list."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Virtualised listbox, grip, active row, target and live status."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "label": {
+        "typescript": "string",
+        "required": true,
+        "description": "Accessible list name."
+      },
+      "items": {
+        "typescript": "readonly { id: string; label: string; disabled?: boolean }[]",
+        "required": true,
+        "description": "Rows in reading order."
+      },
+      "selectedId": {
+        "typescript": "string",
+        "required": false,
+        "description": "Selected row ID."
+      },
+      "onSelect": {
+        "typescript": "(id: string) => void",
+        "required": true,
+        "description": "Called when a row is selected."
+      },
+      "onReorder": {
+        "typescript": "(id: string, targetId: string) => void",
+        "required": true,
+        "description": "Move the source ID to the current position of the target ID."
+      }
+    },
+    "events": [
+      {
+        "prop": "onSelect",
+        "typescript": "(id: string) => void",
+        "description": "Select a row by mouse or keyboard.",
+        "sideEffects": "Caller updates selectedId."
+      },
+      {
+        "prop": "onReorder",
+        "typescript": "(id: string, targetId: string) => void",
+        "description": "Commit an accepted move.",
+        "sideEffects": "The caller updates the order and retains stable IDs."
+      }
+    ],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use stable IDs and move the source to the target position once on drop. Keep disabled rows in their slots.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [],
+  "states": [
+    {
+      "id": "ready",
+      "description": "Select with Enter or pick up with Space."
+    },
+    {
+      "id": "focus",
+      "description": "The active row has a focus outline."
+    },
+    {
+      "id": "picked-up",
+      "description": "The source stays mounted during scrolling."
+    },
+    {
+      "id": "target",
+      "description": "The destination follows the pointer or keyboard."
+    },
+    {
+      "id": "disabled",
+      "description": "Skip locked items."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-focus-ring",
+      "purpose": "Active row outline."
+    },
+    {
+      "id": "--blui-surface-default",
+      "purpose": "List surface."
+    }
+  ],
+  "behavior": [
+    "Use stable IDs and move the source to the target position once on drop. Keep disabled rows in their slots.",
+    "Place DragDrop inside InfiniteScroll to append pages during the move. The viewport scrolls near either edge."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "row-height": "48px",
+          "inline-padding": "12px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "row-height": "48px",
+          "inline-padding": "16px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "row-height": "48px",
+          "inline-padding": "16px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "row-height": "48px",
+          "inline-padding": "16px"
+        }
+      }
+    ],
+    "notes": [
+      "Rows are 48px tall. The 44px grip provides a touch target."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Listbox with active descendant and a polite live region for moves.",
+    "requirements": [
+      "Keep the source and destination identifiable."
+    ],
+    "keyboard": [
+      "Use Space to pick up, arrows or Home and End to move, Enter or Space to drop and Escape to cancel."
+    ],
+    "focus": [
+      "Keep the list focused and restore the source on cancellation."
+    ],
+    "reducedMotion": [
+      "No animated scrolling."
+    ],
+    "limitations": [
+      "Use a different pattern for transfers between lists or uploading files."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use stable IDs and move the source to the target position once on drop. Keep disabled rows in their slots.",
+      "Wrap with InfiniteScroll for paging."
+    ],
+    "alternatives": [
+      "Use a different pattern for transfers between lists or uploading files."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use stable IDs and move the source to the target position once on drop. Keep disabled rows in their slots."
+    ],
+    "forbiddenCombinations": [
+      "Avoid nested scroll regions and cross-list drops."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Drag & Drop example",
+      "path": "agentic/components/drag-drop/examples/Example.tsx",
+      "description": "Reorder items within a virtualised list while retaining focus and selection."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Drag & Drop reorders across pages in ",
+        "coverage": "Pointer, keyboard, scrolling, cancellation and append across five widths in both themes."
+      }
+    ],
+    "evidence": [
+      "See layout.spec.ts for the reorder and paging example."
+    ],
+    "pending": [
+      "Public distribution and independent accessibility review."
+    ]
+  },
+  "limitations": [
+    "Use a different pattern for transfers between lists or uploading files."
+  ],
+  "guide": {
+    "href": "/#component/drag-drop",
+    "reference": "agentic/components/drag-drop/COMPONENT.md"
+  }
+}

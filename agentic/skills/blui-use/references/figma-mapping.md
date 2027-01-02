@@ -24,3 +24,7 @@ Map Rows to items, Selected to selectedId and Disabled to each item’s disabled
 ## Infinite Scroll (`infinite-scroll`)
 
 Use the State variants of 218:35. End and Empty map to hasMore={false}. Loading and Error follow onLoadMore.
+
+## Drag & Drop (`drag-drop`)
+
+Use State and Label on 221:2472. Map disabled rows to items[].disabled.

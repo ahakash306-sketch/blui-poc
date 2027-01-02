@@ -24,3 +24,7 @@ Use Virtualised List alone or inside a vertical Scroll Area or Resizable Panel. 
 ## Infinite Scroll (`infinite-scroll`)
 
 Use one vertical Scroll Area or Resizable Panel. Append stable IDs and set hasMore to false on the final page.
+
+## Drag & Drop (`drag-drop`)
+
+Use stable IDs and move the source to the target position once on drop. Keep disabled rows in their slots. Wrap with InfiniteScroll for paging.

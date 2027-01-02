@@ -226,3 +226,9 @@ Open `/#infinite` to compare a standalone Scroll Area with a resizable panel. Pr
 Pass `label`, `hasMore`, `onLoadMore` and the content to `InfiniteScroll`. Use `itemName` for the plural noun in status messages and `empty` for an empty final result. Append stable IDs, respect the supplied abort signal and set `hasMore` to false at the end. Reject a failed request to show Retry. A successful request must add content or signal completion.
 
 The wrapper uses its nearest Scroll Area or creates one when used alone. Keep it inside the panel when resizing. Use Virtualised List for fixed-height rows and ordinary children for variable-height content. See the [example](agentic/components/infinite-scroll/examples/Example.tsx).
+
+## Drag & Drop
+
+Open `/#drag` to reorder sessions in a single list. Drag a row by its grip, or focus the list and press Space to pick up the active row. Use the arrows, Home or End to move. Press Enter or Space to commit, or Escape to cancel. Disabled rows keep their positions.
+
+Use `DragDrop` with the Virtualised List props and `onReorder(id, targetId)`. Update the order using stable IDs and preserve the selected ID. The callback runs on a completed move. Wrap the list in `InfiniteScroll` to append pages while moving. The source stays mounted when it moves outside the viewport. See the [typed example](agentic/components/drag-drop/examples/Example.tsx).
