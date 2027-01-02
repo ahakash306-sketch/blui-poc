@@ -3,7 +3,7 @@ import portrait from './avatar-sample.jpg'
 import { CalendarExample } from './Calendars'
 import { Button } from './Button'
 import { Signup } from './Signup'
-import { AppShell, PageLayout, PageFooter, ContentSection, SectionHeader, AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
+import { ResponsiveVisibility, AppShell, PageLayout, PageFooter, ContentSection, SectionHeader, AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
 
 export function Layouts() {
   const [direction, setDirection] = useState<'vertical' | 'horizontal'>('vertical')
@@ -243,7 +243,12 @@ export function ShellExamples({ headers = false }: { headers?: boolean } = {}) {
   </div>
 }
 
-export function FooterExamples() {
+export function VisibilityExamples() {
+  return <FooterExamples visibility />
+}
+
+export function FooterExamples({ visibility = false }: { visibility?: boolean } = {}) {
+  const [details, setDetails] = useState(false)
   const [section, setSection] = useState('Overview')
   const [tone, setTone] = useState<'plain' | 'surface'>('surface')
   const [width, setWidth] = useState<'page' | 'reading'>('page')
@@ -276,6 +281,13 @@ export function FooterExamples() {
           actions={<Button size="lg" label="View schedule" isDisabled={section === 'Schedule'}
             onPress={() => setSection('Schedule')} />}>
           <div>Session 1 · Project review</div>
+          {visibility && <ResponsiveVisibility show={['laptop', 'desktop']}>
+            <div>
+              <Button size="lg" label={details ? 'Hide details' : 'View details'}
+                onPress={() => setDetails(!details)} />
+              {details && <p>Review the project notes before the session.</p>}
+            </div>
+          </ResponsiveVisibility>}
           {editing && <label>Session notes<input type="text" onChange={() => setSaved(false)} /></label>}
         </ContentSection>
         <PageFooter note={saved ? 'Changes saved locally.' : 'Save changes to this preview.'}

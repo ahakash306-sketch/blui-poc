@@ -384,3 +384,18 @@
   border-radius: var(--blui-control-radius);
   padding-inline: var(--blui-icon-gap);
 }
+
+/* Hidden children take no layout space and leave the focus and accessibility trees. */
+.blui-responsive-visibility { display: none; }
+@media (width < 48rem) {
+  .blui-responsive-visibility[data-show~="mobile"] { display: contents; }
+}
+@media (48rem <= width < 64rem) {
+  .blui-responsive-visibility[data-show~="tablet"] { display: contents; }
+}
+@media (64rem <= width < 90rem) {
+  .blui-responsive-visibility[data-show~="laptop"] { display: contents; }
+}
+@media (width >= 90rem) {
+  .blui-responsive-visibility[data-show~="desktop"] { display: contents; }
+}

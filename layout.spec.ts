@@ -512,3 +512,41 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test('Responsive Visibility preserves page flow and keyboard order in ' + colorScheme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    await page.goto('/#visibility')
+    const layout = page.getByRole('region', { name: 'Project overview' })
+    const section = layout.getByRole('region', { name: 'Sessions' })
+    const shortcut = section.getByRole('button', { name: 'View details' })
+    const save = layout.getByRole('button', { name: 'Save changes' })
+    const schedule = section.getByRole('button', { name: 'View schedule' })
+    const visibility = section.locator('.blui-responsive-visibility')
+    for (const width of [320, 360, 767, 768, 1023, 1024, 1280, 1439, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      await expect(layout.getByRole('heading', { level: 2 })).toHaveCount(1)
+      await expect(section.getByRole('heading', { level: 3 })).toHaveText('Sessions')
+      await expect(page.getByRole('navigation', { name: 'Workspace' })).toBeVisible()
+      await expect(save).toBeVisible()
+      await schedule.focus()
+      await page.keyboard.press('Tab')
+      if (width >= 1024) {
+        await expect(shortcut).toBeFocused()
+        await shortcut.press('Enter')
+        await expect(section.getByText('Review the project notes before the session.')).toBeVisible()
+        await page.getByRole('button', { name: 'Hide details' }).press('Enter')
+        await page.keyboard.press('Tab')
+      } else {
+        await expect(shortcut).toHaveCount(0)
+        await expect(visibility).toHaveCSS('display', 'none')
+      }
+      await expect(save).toBeFocused()
+      const body = (await section.boundingBox())!
+      const footer = (await layout.locator('footer').boundingBox())!
+      expect(body.x).toBeCloseTo(footer.x)
+      expect(body.width).toBeCloseTo(footer.width)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
+  })
+}

@@ -98,6 +98,17 @@ export function ContentSection({ title, description, actions, tone = 'plain', ch
   </section>
 }
 
+export type VisibilityDevice = 'mobile' | 'tablet' | 'laptop' | 'desktop'
+
+type ResponsiveVisibilityProps = {
+  show: readonly VisibilityDevice[]
+  children: ReactNode
+}
+
+export function ResponsiveVisibility({ show, children }: ResponsiveVisibilityProps) {
+  return <div className="blui-responsive-visibility" data-show={show.join(' ')}>{children}</div>
+}
+
 type StackProps = {
   children: ReactNode
   direction?: 'vertical' | 'horizontal'
