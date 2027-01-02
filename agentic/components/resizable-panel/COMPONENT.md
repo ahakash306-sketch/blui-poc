@@ -23,6 +23,9 @@ Files:
 - `src/field-tokens.css`
 - `src/motion.css`
 - `src/button.css`
+- `src/Button.tsx`
+- `src/iconMotion.js`
+- `src/iconMotion.css`
 
 Setup:
 - Preserve existing shared CSS and locked toolchain; resolve component dependencies before use.
@@ -33,6 +36,11 @@ Required external dependencies:
 | react | 19.3.1 | Existing locked runtime or styling dependency. |
 | react-dom | 19.3.1 | Existing locked runtime or styling dependency. |
 | lucide-react | 1.96.0 | Chevron icons for the resize handle. |
+| @heroui/react | 3.2.9 | Underlying action primitive, focus and disabled/pending interaction |
+| @heroui/styles | 3.2.9 | Base styling imported by button.css |
+| tailwindcss | 4.3.5 | CSS import used by the existing Vite/Tailwind setup |
+| @fontsource-variable/figtree | 6.0.0 | Control font imported by button.css |
+| @fontsource-variable/google-sans-flex | 6.0.1 | Shared typography import in button.css |
 
 Component dependencies: scroll-area
 Canonical parent: None

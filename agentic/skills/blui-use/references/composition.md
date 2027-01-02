@@ -20,3 +20,7 @@ Place Content Section inside Page Layout and follow the last section with Page F
 Keep the main page actions outside Responsive Visibility. Wrap optional shortcuts inside the section.
 
 Use Virtualised List alone or inside a vertical Scroll Area or Resizable Panel. Avoid nested scroll regions.
+
+## Infinite Scroll (`infinite-scroll`)
+
+Use one vertical Scroll Area or Resizable Panel. Append stable IDs and set hasMore to false on the final page.

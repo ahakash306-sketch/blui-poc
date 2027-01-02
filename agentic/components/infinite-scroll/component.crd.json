@@ -1,0 +1,305 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "infinite-scroll",
+  "name": "Infinite Scroll",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Load the next page near the end of a scroll region while keeping earlier rows available.",
+  "useWhen": [
+    "Load the next page near the end of a scroll region while keeping earlier rows available."
+  ],
+  "avoidWhen": [
+    "Use pagination when people need to jump directly to a numbered page."
+  ],
+  "implementation": {
+    "export": "InfiniteScroll",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css",
+      "src/Button.tsx",
+      "src/iconMotion.js",
+      "src/iconMotion.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Underlying action primitive, focus and disabled/pending interaction"
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Base styling imported by button.css"
+      },
+      {
+        "name": "lucide-react",
+        "version": "1.96.0",
+        "purpose": "Typed icon and pending LoaderCircle"
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.3.5",
+        "purpose": "CSS import used by the existing Vite/Tailwind setup"
+      },
+      {
+        "name": "@fontsource-variable/figtree",
+        "version": "6.0.0",
+        "purpose": "Control font imported by button.css"
+      },
+      {
+        "name": "@fontsource-variable/google-sans-flex",
+        "version": "6.0.1",
+        "purpose": "Shared typography import in button.css"
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Import the named export from Layout and include the shared layout and foundation styles."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "218:35",
+        "name": "Infinite Scroll"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "State",
+        "reactProp": "hasMore",
+        "notes": "End and Empty use false. Loading and Error follow the request outcome."
+      }
+    ],
+    "notes": [
+      "Use the illustrated states to review loading and retry. The React example handles actual requests."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Scroll region with content, a loading boundary and a status message."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "label": {
+        "typescript": "string",
+        "required": true,
+        "description": "Name of the standalone scroll region."
+      },
+      "children": {
+        "typescript": "ReactNode",
+        "required": true,
+        "description": "Content including previously loaded pages."
+      },
+      "hasMore": {
+        "typescript": "boolean",
+        "required": true,
+        "description": "Whether another page exists."
+      },
+      "empty": {
+        "typescript": "boolean",
+        "required": false,
+        "description": "Show an empty message when there are no results and no more pages."
+      },
+      "itemName": {
+        "typescript": "string",
+        "required": false,
+        "description": "Plural noun used in status messages. Defaults to items."
+      },
+      "onLoadMore": {
+        "typescript": "(signal: AbortSignal) => Promise<void>",
+        "required": true,
+        "description": "Append the next page or reject to show Retry."
+      }
+    },
+    "events": [
+      {
+        "prop": "onLoadMore",
+        "typescript": "(signal: AbortSignal) => Promise<void>",
+        "description": "Request one page at a time.",
+        "sideEffects": "The caller appends results and honours cancellation on unmount."
+      }
+    ],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use one vertical Scroll Area or Resizable Panel. Append stable IDs and set hasMore to false on the final page.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [],
+  "states": [
+    {
+      "id": "ready",
+      "description": "More results available."
+    },
+    {
+      "id": "loading",
+      "description": "One request is pending."
+    },
+    {
+      "id": "error",
+      "description": "Retry retains existing content."
+    },
+    {
+      "id": "end",
+      "description": "All pages loaded."
+    },
+    {
+      "id": "empty",
+      "description": "No results."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-focus-ring",
+      "purpose": "Active row outline."
+    },
+    {
+      "id": "--blui-surface-default",
+      "purpose": "List surface."
+    }
+  ],
+  "behavior": [
+    "Use one vertical Scroll Area or Resizable Panel. Append stable IDs and set hasMore to false on the final page.",
+    "The observer starts loading within 48px of the end. A failed request waits for Retry."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "row-height": "48px",
+          "inline-padding": "12px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "row-height": "48px",
+          "inline-padding": "16px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "row-height": "48px",
+          "inline-padding": "16px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "row-height": "48px",
+          "inline-padding": "16px"
+        }
+      }
+    ],
+    "notes": [
+      "The example uses 48px virtualised rows. The viewport follows the panel size."
+    ]
+  },
+  "accessibility": {
+    "semantics": "A polite status announces loading, errors and completion.",
+    "requirements": [
+      "Keep the load action reachable by keyboard."
+    ],
+    "keyboard": [
+      "Use End in the list or activate Load more and Retry with Enter or Space."
+    ],
+    "focus": [
+      "Keep the active row mounted during append."
+    ],
+    "reducedMotion": [
+      "No animated scrolling."
+    ],
+    "limitations": [
+      "Use pagination when people need to jump directly to a numbered page."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use one vertical Scroll Area or Resizable Panel. Append stable IDs and set hasMore to false on the final page."
+    ],
+    "alternatives": [
+      "Use pagination when people need to jump directly to a numbered page."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use one vertical Scroll Area or Resizable Panel. Append stable IDs and set hasMore to false on the final page."
+    ],
+    "forbiddenCombinations": [
+      "Avoid nested vertical scroll regions."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Infinite Scroll example",
+      "path": "agentic/components/infinite-scroll/examples/Example.tsx",
+      "description": "Load the next page near the end of a scroll region while keeping earlier rows available."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Infinite Scroll loads and recovers in ",
+        "coverage": "Loading, retry, keyboard navigation, scroll and resize across five widths in both themes."
+      }
+    ],
+    "evidence": [
+      "See layout.spec.ts for the standalone and resizable panel examples."
+    ],
+    "pending": [
+      "Public distribution and independent accessibility review."
+    ]
+  },
+  "limitations": [
+    "Use pagination when people need to jump directly to a numbered page."
+  ],
+  "guide": {
+    "href": "/#component/infinite-scroll",
+    "reference": "agentic/components/infinite-scroll/COMPONENT.md"
+  }
+}

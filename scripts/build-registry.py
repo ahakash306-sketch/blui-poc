@@ -4,8 +4,8 @@ import argparse, hashlib, json, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from jsonschema import Draft202012Validator
 BASE='https://blui.itssky.co.in'
-VERSION='0.11.0'
-IDS='accordion accordion-group alert alert-dialog app-shell aspect-ratio avatar box button calendar checkbox checkbox-group container content-section divider flex grid grid-item input page-footer page-header page-layout panel-group radio-group resizable-panel resize-handle responsive-visibility scroll-area section-header select signup spacer stack sticky-container switch virtualised-list'.split()
+VERSION='0.12.0'
+IDS='accordion accordion-group alert alert-dialog app-shell aspect-ratio avatar box button calendar checkbox checkbox-group container content-section divider flex grid grid-item infinite-scroll input page-footer page-header page-layout panel-group radio-group resizable-panel resize-handle responsive-visibility scroll-area section-header select signup spacer stack sticky-container switch virtualised-list'.split()
 def dump(p,obj):
     p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps(obj,indent=2,sort_keys=True)+'\n')
 def build(root,out):

@@ -27,7 +27,10 @@
       "src/tokens.css",
       "src/field-tokens.css",
       "src/motion.css",
-      "src/button.css"
+      "src/button.css",
+      "src/Button.tsx",
+      "src/iconMotion.js",
+      "src/iconMotion.css"
     ],
     "componentDependencies": [
       "scroll-area"
@@ -47,6 +50,31 @@
         "name": "lucide-react",
         "version": "1.96.0",
         "purpose": "Chevron icons for the resize handle."
+      },
+      {
+        "name": "@heroui/react",
+        "version": "3.2.9",
+        "purpose": "Underlying action primitive, focus and disabled/pending interaction"
+      },
+      {
+        "name": "@heroui/styles",
+        "version": "3.2.9",
+        "purpose": "Base styling imported by button.css"
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.3.5",
+        "purpose": "CSS import used by the existing Vite/Tailwind setup"
+      },
+      {
+        "name": "@fontsource-variable/figtree",
+        "version": "6.0.0",
+        "purpose": "Control font imported by button.css"
+      },
+      {
+        "name": "@fontsource-variable/google-sans-flex",
+        "version": "6.0.1",
+        "purpose": "Shared typography import in button.css"
       }
     ],
     "canonicalParent": null,

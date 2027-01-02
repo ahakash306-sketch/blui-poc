@@ -1,5 +1,5 @@
 # Component selection
-Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 36 records in the audited packages are currently publication-ineligible.
+Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 37 records in the audited packages are currently publication-ineligible.
 
 ## Accordion (`accordion`)
 Export: `Accordion`.
@@ -268,3 +268,7 @@ Use for optional content that only helps at selected viewport widths.
 ## Virtualised List (`virtualised-list`)
 
 Use for long lists of selectable options with fixed-height rows.
+
+## Infinite Scroll (`infinite-scroll`)
+
+Load the next page near the end of a scroll region while keeping earlier rows available. Use pagination when people need to jump directly to a numbered page.

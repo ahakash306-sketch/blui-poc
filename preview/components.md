@@ -20,6 +20,7 @@ Discovery preview only. No installable agentic components are released. Existing
 - **Flex** (`flex`): Arrange children along one axis with semantic gaps.
 - **Grid** (`grid`): Align Grid Items on responsive columns.
 - **Grid Item** (`grid-item`): Span half or all of a responsive Grid row.
+- **Infinite Scroll** (`infinite-scroll`): Load the next page near the end of a scroll region while keeping earlier rows available.
 - **Text Field** (`input`): Collect an editable string with BLUI field-specific label behavior and optional contextual feedback.
 - **Page Footer** (`page-footer`): Group the final page action with its status.
 - **Page Header** (`page-header`): Identify the page and its primary action.

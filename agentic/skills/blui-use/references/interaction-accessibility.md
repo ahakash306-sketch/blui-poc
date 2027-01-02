@@ -12,3 +12,7 @@ Keep the status available to assistive technology and use a distinct section tit
 Verify that Tab skips hidden controls and essential actions remain available.
 
 Keep focus on the listbox and expose the active option and total count.
+
+## Infinite Scroll (`infinite-scroll`)
+
+Keep focus on the active row during a load. Provide a keyboard action with a live status and an explicit Retry.

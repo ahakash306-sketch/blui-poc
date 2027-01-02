@@ -20,3 +20,7 @@ Page Footer maps Note and Actions to note and actions. Content Section maps Tone
 Choose Device and Visible in Figma. Map the visible device ranges to show and Content to children.
 
 Map Rows to items, Selected to selectedId and Disabled to each item’s disabled flag. Figma illustrates the visible rows.
+
+## Infinite Scroll (`infinite-scroll`)
+
+Use the State variants of 218:35. End and Empty map to hasMore={false}. Loading and Error follow onLoadMore.

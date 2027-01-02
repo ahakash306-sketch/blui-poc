@@ -218,3 +218,11 @@ function Sessions() {
 ```
 
 Use arrows, Home, End, Page Up and Page Down to move. Enter or Space selects the active option. The Figma examples show eight rows. Use a regular list for variable-height content.
+
+## Infinite Scroll
+
+Open `/#infinite` to compare a standalone Scroll Area with a resizable panel. Press End to reach the last loaded session. The panel simulates one failed request. Activate Retry to append the next 12 sessions and keep the previous selection.
+
+Pass `label`, `hasMore`, `onLoadMore` and the content to `InfiniteScroll`. Use `itemName` for the plural noun in status messages and `empty` for an empty final result. Append stable IDs, respect the supplied abort signal and set `hasMore` to false at the end. Reject a failed request to show Retry. A successful request must add content or signal completion.
+
+The wrapper uses its nearest Scroll Area or creates one when used alone. Keep it inside the panel when resizing. Use Virtualised List for fixed-height rows and ordinary children for variable-height content. See the [example](agentic/components/infinite-scroll/examples/Example.tsx).

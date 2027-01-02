@@ -23,6 +23,9 @@ Files:
 - `src/field-tokens.css`
 - `src/motion.css`
 - `src/button.css`
+- `src/Button.tsx`
+- `src/iconMotion.js`
+- `src/iconMotion.css`
 
 Setup:
 - Import the named export from Layout and include the shared layout and foundation styles.
@@ -32,6 +35,12 @@ Required external dependencies:
 | --- | --- | --- |
 | react | 19.3.1 | Existing locked runtime or styling dependency. |
 | react-dom | 19.3.1 | Existing locked runtime or styling dependency. |
+| @heroui/react | 3.2.9 | Underlying action primitive, focus and disabled/pending interaction |
+| @heroui/styles | 3.2.9 | Base styling imported by button.css |
+| lucide-react | 1.96.0 | Typed icon and pending LoaderCircle |
+| tailwindcss | 4.3.5 | CSS import used by the existing Vite/Tailwind setup |
+| @fontsource-variable/figtree | 6.0.0 | Control font imported by button.css |
+| @fontsource-variable/google-sans-flex | 6.0.1 | Shared typography import in button.css |
 
 Component dependencies: None
 Canonical parent: None
