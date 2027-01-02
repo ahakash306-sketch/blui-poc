@@ -182,3 +182,19 @@ import { ContentSection, PageFooter, PageLayout } from './Layout'
 ```
 
 In Figma, choose Inline or Stacked for the footer and edit the nested Section Header. React wraps automatically and requires a section title.
+
+## Responsive Visibility
+
+[Design examples and guides](https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui?node-id=215-2) · React playground `/#visibility`
+
+Use `show` to list the viewport ranges where optional content should appear. Mobile is below 768 px, tablet starts at 768 px, laptop at 1024 px and desktop at 1440 px with a 16 px base font. The CSS uses rem units.
+
+```tsx
+import { ResponsiveVisibility } from './Layout'
+
+<ResponsiveVisibility show={['laptop', 'desktop']}>
+  <p>Optional project notes</p>
+</ResponsiveVisibility>
+```
+
+Hidden children remain mounted but leave the layout, tab order and accessibility tree. Keep required controls outside the wrapper. In Figma choose the Device variant and Visible property and hide the instance to reclaim its space.

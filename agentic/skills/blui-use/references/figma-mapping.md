@@ -16,3 +16,5 @@ App Shell uses Brand, Navigation items and Page. React switches the navigation a
 Both headers map Title, Description and Actions to title, description and actions. React wraps automatically instead of requiring a Layout choice.
 
 Page Footer maps Note and Actions to note and actions. Content Section maps Tone and Content to tone and children. The nested header supplies title, description and actions.
+
+Choose Device and Visible in Figma. Map the visible device ranges to show and Content to children.

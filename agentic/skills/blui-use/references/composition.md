@@ -16,3 +16,5 @@ Place Page Layout inside App Shell. Put Grid and Panel Group inside the page. Ke
 Supply Page Layout with title, description and actions. Place Section Header before its related content.
 
 Place Content Section inside Page Layout and follow the last section with Page Footer. The section already supplies its heading.
+
+Keep the main page actions outside Responsive Visibility. Wrap optional shortcuts inside the section.

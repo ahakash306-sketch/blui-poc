@@ -28,6 +28,7 @@ Discovery preview only. No installable agentic components are released. Existing
 - **RadioGroup** (`radio-group`): Choose exactly one option from a group.
 - **Resizable Panel** (`resizable-panel`): Keep panel content accessible while the available space changes.
 - **Resize Handle** (`resize-handle`): Adjust the space allocated to the first panel.
+- **Responsive Visibility** (`responsive-visibility`): Show optional content only on the selected device ranges.
 - **Scroll Area** (`scroll-area`): Keep overflowing content accessible within a named region.
 - **Section Header** (`section-header`): Identify a section and keep related actions nearby.
 - **Select** (`select`): Choose one option from a defined local list with a value-bearing field trigger.

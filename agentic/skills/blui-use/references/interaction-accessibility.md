@@ -8,3 +8,5 @@ Mark the active destination and keep the heading associated with its region.
 Keep controls keyboard accessible and preserve the heading hierarchy.
 
 Keep the status available to assistive technology and use a distinct section title.
+
+Verify that Tab skips hidden controls and essential actions remain available.

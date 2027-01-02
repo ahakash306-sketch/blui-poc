@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "responsive-visibility",
+  "name": "Responsive Visibility",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Show optional content only on the selected device ranges.",
+  "useWhen": [
+    "Show optional content only on the selected device ranges."
+  ],
+  "avoidWhen": [
+    "Do not hide required controls, validation feedback or the only path to a task."
+  ],
+  "implementation": {
+    "export": "ResponsiveVisibility",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Import the named export from Layout and include the shared layout and foundation styles."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "215:49",
+        "name": "Responsive Visibility"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Content",
+        "reactProp": "children",
+        "notes": "Place optional content in the slot."
+      },
+      {
+        "figmaProperty": "Device and Visible",
+        "reactProp": "show",
+        "notes": "Include each device where the content should appear."
+      }
+    ],
+    "notes": [
+      "Figma requires manual device and visibility choices. Hide the instance to reclaim its space. React uses viewport media queries."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Optional content with a device visibility rule."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "show": {
+        "typescript": "readonly ('mobile' | 'tablet' | 'laptop' | 'desktop')[]",
+        "required": true,
+        "description": "Device ranges where content is visible. An empty list hides all content."
+      },
+      "children": {
+        "typescript": "ReactNode",
+        "required": true,
+        "description": "Optional content."
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Pass device names in show. Keep essential actions visible on every device.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [],
+  "states": [
+    {
+      "id": "visible",
+      "description": "Children participate in the parent layout."
+    },
+    {
+      "id": "hidden",
+      "description": "Children take no space and leave the tab order."
+    }
+  ],
+  "transitions": [],
+  "tokens": [],
+  "behavior": [
+    "Pass device names in show. Keep essential actions visible on every device."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "device": "mobile",
+          "minimum": "0px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "device": "tablet",
+          "minimum": "768px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "device": "laptop",
+          "minimum": "1024px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "device": "desktop",
+          "minimum": "1440px"
+        }
+      }
+    ],
+    "notes": [
+      "The viewport drives visibility. Breakpoints use 48, 64 and 90 rem."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Visible children retain their original semantics.",
+    "requirements": [
+      "Keep essential actions available on every device."
+    ],
+    "keyboard": [
+      "Hidden controls leave the tab order."
+    ],
+    "focus": [
+      "Check the next visible target after resizing."
+    ],
+    "reducedMotion": [
+      "No animated scrolling."
+    ],
+    "limitations": [
+      "Do not hide required controls, validation feedback or the only path to a task."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Pass device names in show. Keep essential actions visible on every device."
+    ],
+    "alternatives": [
+      "Do not hide required controls, validation feedback or the only path to a task."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Pass device names in show. Keep essential actions visible on every device."
+    ],
+    "forbiddenCombinations": [
+      "Do not hide required controls, validation feedback or the only path to a task."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Responsive Visibility example",
+      "path": "agentic/components/responsive-visibility/examples/Example.tsx",
+      "description": "Show optional content only on the selected device ranges."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Responsive Visibility preserves page flow and keyboard order in ",
+        "coverage": "Nine viewport widths in both themes, including the edges of each breakpoint."
+      }
+    ],
+    "evidence": [
+      "Production browser checks covered all four device ranges, optional shortcuts and focus exclusion."
+    ],
+    "pending": [
+      "Public distribution and independent accessibility review."
+    ]
+  },
+  "limitations": [
+    "Do not hide required controls, validation feedback or the only path to a task."
+  ],
+  "guide": {
+    "href": "/#component/responsive-visibility",
+    "reference": "agentic/components/responsive-visibility/COMPONENT.md"
+  }
+}
