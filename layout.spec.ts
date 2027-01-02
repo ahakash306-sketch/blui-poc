@@ -433,3 +433,39 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test('Page Header and Section Header align inside App Shell in ' + colorScheme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    await page.goto('/#headers')
+    const layout = page.getByRole('region', { name: 'Project overview' })
+    const headers = page.locator('.blui-layout-header')
+    const edit = page.getByRole('button', { name: 'Edit project' })
+    const schedule = page.getByRole('button', { name: 'View schedule' })
+    const long = page.getByRole('checkbox', { name: 'Long title' })
+    for (const { width } of sizes) {
+      await page.setViewportSize({ width, height: 900 })
+      await expect(layout.getByRole('heading', { level: 2 })).toHaveCount(1)
+      await expect(layout.getByRole('heading', { name: 'Sessions', level: 3 })).toBeVisible()
+      const grid = (await layout.locator('.blui-grid').boundingBox())!
+      for (const header of await headers.all()) {
+        const copy = (await header.locator('.blui-header-copy').boundingBox())!
+        const action = (await header.getByRole('button').boundingBox())!
+        expect(copy.x).toBeCloseTo(grid.x)
+        expect(action.height).toBe(48)
+        expect(action.x + action.width).toBeLessThanOrEqual(grid.x + grid.width + 1)
+        expect(action.y >= copy.y + copy.height).toBe(width < 600)
+      }
+      await long.check()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+      await long.uncheck()
+      await edit.press('Enter')
+      await expect(page.getByRole('heading', { name: 'Editing project' })).toBeVisible()
+      await page.getByRole('button', { name: 'Done editing' }).press('Enter')
+      await schedule.press('Enter')
+      await expect(schedule).toBeDisabled()
+      await expect(page.getByRole('region', { name: 'Project schedule' })).toBeVisible()
+      await page.getByRole('button', { name: 'Overview', exact: true }).press('Enter')
+    }
+  })
+}

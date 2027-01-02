@@ -1,3 +1,5 @@
+@import "./field-tokens.css";
+
 :root {
   --blui-page-padding: 16px;
   --blui-grid-columns: 4;
@@ -262,9 +264,64 @@
   padding-block: var(--blui-page-padding);
   grid-template-columns: minmax(0, 1fr);
 }
-.blui-page-layout h2 {
-  font: 600 1.5rem/1.33 "Google Sans Flex Variable", sans-serif;
+.blui-layout-header {
+  --blui-page-title-size: 20px;
+  --blui-page-title-line: 28px;
+  --blui-section-title-size: 18px;
+  --blui-section-title-line: 26px;
+  --blui-toolbar-gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--blui-toolbar-gap);
+  min-width: 0;
+}
+.blui-header-copy {
+  flex: 1 1 16rem;
+  min-width: 0;
   overflow-wrap: anywhere;
+}
+.blui-header-copy :is(h2, h3) {
+  font-family: "Google Sans Flex Variable", sans-serif;
+  font-weight: 600;
+  margin: 0;
+}
+.blui-header-copy h2 {
+  font-size: var(--blui-page-title-size);
+  line-height: var(--blui-page-title-line);
+  letter-spacing: -.2px;
+}
+.blui-header-copy h3 {
+  font-size: var(--blui-section-title-size);
+  line-height: var(--blui-section-title-line);
+}
+.blui-header-copy p {
+  margin: 4px 0 0;
+  font: 400 16px/24px "Figtree Variable", sans-serif;
+  color: var(--blui-field-label);
+}
+.blui-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--blui-icon-gap);
+  max-width: 100%;
+  min-width: 0;
+}
+.blui-header-actions > * { min-height: max(44px, var(--height, 44px)); max-width: 100%; }
+@media (min-width: 48rem) {
+  .blui-layout-header { --blui-toolbar-gap: 12px; }
+}
+@media (min-width: 64rem) {
+  .blui-layout-header {
+    --blui-page-title-size: 22px;
+    --blui-page-title-line: 30px;
+    --blui-section-title-size: 20px;
+    --blui-section-title-line: 28px;
+  }
+}
+@media (min-width: 90rem) {
+  .blui-layout-header { --blui-page-title-size: 24px; --blui-page-title-line: 32px; }
 }
 @media (min-width: 64rem) {
   .blui-app-shell {

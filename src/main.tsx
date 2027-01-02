@@ -6,7 +6,7 @@ import { Fields } from './Fields'
 import { Signup } from './Signup'
 import { Accordions, Alerts, Avatars } from './Examples'
 import { Container } from './Layout'
-import { Layouts, GridExamples, SpacingExamples, ScrollExamples, PanelExamples, MediaExamples, ShellExamples } from './Layouts'
+import { Layouts, GridExamples, SpacingExamples, ScrollExamples, PanelExamples, MediaExamples, ShellExamples, HeaderExamples } from './Layouts'
 import { Calendars } from './Calendars'
 import { Choices } from './Choices'
 import './playground.css'
@@ -19,9 +19,9 @@ function Playground() {
   const fields = page === 'fields'
   const signup = page === 'signup'
   const choices = page === 'choices'
-  const examples: Partial<Record<string, typeof Accordions>> = { accordion: Accordions, alerts: Alerts, avatars: Avatars, calendar: Calendars, layout: Layouts, grid: GridExamples, spacing: SpacingExamples, scroll: ScrollExamples, panels: PanelExamples, media: MediaExamples, shell: ShellExamples }
+  const examples: Partial<Record<string, typeof Accordions>> = { accordion: Accordions, alerts: Alerts, avatars: Avatars, calendar: Calendars, layout: Layouts, grid: GridExamples, spacing: SpacingExamples, scroll: ScrollExamples, panels: PanelExamples, media: MediaExamples, shell: ShellExamples, headers: HeaderExamples }
   const Example = examples[page]
-  const title = page === 'shell' ? 'App Shell and Page Layout' : page === 'media' ? 'Aspect Ratio and Sticky Container' : page === 'panels' ? 'Panel Group' : page === 'scroll' ? 'Scroll Area' : Example ? page[0].toUpperCase() + page.slice(1) :
+  const title = page === 'headers' ? 'Page Header and Section Header' : page === 'shell' ? 'App Shell and Page Layout' : page === 'media' ? 'Aspect Ratio and Sticky Container' : page === 'panels' ? 'Panel Group' : page === 'scroll' ? 'Scroll Area' : Example ? page[0].toUpperCase() + page.slice(1) :
     signup ? 'Sign up' : choices ? 'Choice controls' : fields ? 'Text fields' : 'Buttons'
   const [dark, setDark] = useState(matchMedia('(prefers-color-scheme: dark)').matches)
   const [content, setContent] = useState('Text')
@@ -30,8 +30,8 @@ function Playground() {
 
   return (
     <main className={dark ? 'dark' : 'light'} data-theme={dark ? 'dark' : 'light'}>
-      <Container className={page === 'shell' ? 'shell-playground' : undefined}>
-        <div className={page === 'layout' || page === 'grid' || page === 'spacing' || page === 'scroll' || page === 'panels' || page === 'media' || page === 'shell' ? undefined : 'sheet'}>
+      <Container className={page === 'shell' || page === 'headers' ? 'shell-playground' : undefined}>
+        <div className={page === 'layout' || page === 'grid' || page === 'spacing' || page === 'scroll' || page === 'panels' || page === 'media' || page === 'shell' || page === 'headers' ? undefined : 'sheet'}>
           <header>
             <h1>blui. <span>{title}</span></h1>
             <Button variant="outline" icon={dark ? Sun : Moon} label={dark ? 'Light mode' : 'Dark mode'}
@@ -42,7 +42,7 @@ function Playground() {
             <Button label="Text fields" variant={fields ? 'secondary' : 'ghost'} onPress={() => setPage('fields')} />
             <Button label="Choices" variant={choices ? 'secondary' : 'ghost'} onPress={() => setPage('choices')} />
             <Button label="Sign up" variant={signup ? 'secondary' : 'ghost'} onPress={() => setPage('signup')} />
-            {Object.keys(examples).map(key => <Button key={key} label={key === 'shell' ? 'App Shell and Page Layout' : key === 'media' ? 'Aspect Ratio and Sticky Container' : key === 'panels' ? 'Panel Group' : key === 'scroll' ? 'Scroll Area' : key[0].toUpperCase() + key.slice(1)}
+            {Object.keys(examples).map(key => <Button key={key} label={key === 'headers' ? 'Page Header and Section Header' : key === 'shell' ? 'App Shell and Page Layout' : key === 'media' ? 'Aspect Ratio and Sticky Container' : key === 'panels' ? 'Panel Group' : key === 'scroll' ? 'Scroll Area' : key[0].toUpperCase() + key.slice(1)}
               variant={page === key ? 'secondary' : 'ghost'} onPress={() => setPage(key)} />)}
           </nav>
           {Example ? <Example /> : signup ? <Signup /> : choices ? <Choices /> : fields ? <Fields /> : <>

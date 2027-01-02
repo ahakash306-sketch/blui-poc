@@ -3,7 +3,7 @@ import portrait from './avatar-sample.jpg'
 import { CalendarExample } from './Calendars'
 import { Button } from './Button'
 import { Signup } from './Signup'
-import { AppShell, PageLayout, AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
+import { AppShell, PageLayout, SectionHeader, AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
 
 export function Layouts() {
   const [direction, setDirection] = useState<'vertical' | 'horizontal'>('vertical')
@@ -185,7 +185,13 @@ export function MediaExamples() {
   </div>
 }
 
-export function ShellExamples() {
+export function HeaderExamples() {
+  return <ShellExamples headers />
+}
+
+export function ShellExamples({ headers = false }: { headers?: boolean } = {}) {
+  const [editing, setEditing] = useState(false)
+  const [longTitle, setLongTitle] = useState(false)
   const [section, setSection] = useState('Overview')
   const [width, setWidth] = useState<'page' | 'reading'>('page')
   const navigation = ['Overview', 'Schedule'].map(name =>
@@ -199,8 +205,19 @@ export function ShellExamples() {
         <option value="reading">Reading</option>
       </select>
     </label>
+    {headers && <label>
+      <input type="checkbox" checked={longTitle} onChange={event => setLongTitle(event.target.checked)} />
+      Long title
+    </label>}
     <AppShell brand="blui." navigation={navigation}>
-      <PageLayout title={section === 'Overview' ? 'Project overview' : 'Project schedule'} width={width}>
+      <PageLayout width={width}
+        title={longTitle ? 'Project ' + section.toLowerCase() + ' and upcoming team appointments' : 'Project ' + section.toLowerCase()}
+        description={headers ? 'Manage your project.' : undefined}
+        actions={headers && <Button size="lg" label={editing ? 'Done editing' : 'Edit project'}
+          onPress={() => setEditing(!editing)} />}>
+        {headers && <SectionHeader title="Sessions" description="Review the schedule."
+          actions={<Button size="lg" label="View schedule" isDisabled={section === 'Schedule'}
+            onPress={() => setSection('Schedule')} />} />}
         <Grid>
           <GridItem span="full">
             <PanelGroup>
@@ -214,7 +231,7 @@ export function ShellExamples() {
               </ResizablePanel>
               <ResizablePanel id="shell-details" label="Details">
                 <div className="shell-details">
-                  <h3>Project details</h3>
+                  <h3>{editing ? 'Editing project' : 'Project details'}</h3>
                   <p>{section === 'Overview' ? 'Review the selected session.' : 'Choose a session from the schedule.'}</p>
                 </div>
               </ResizablePanel>

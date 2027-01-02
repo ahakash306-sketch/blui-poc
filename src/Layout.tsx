@@ -28,18 +28,45 @@ export function AppShell({ brand, navigation, children, className = '' }: AppShe
   </div>
 }
 
-type PageLayoutProps = {
+type HeaderProps = {
   title: string
-  width?: 'page' | 'reading'
-  children: ReactNode
+  description?: string
+  actions?: ReactNode
   className?: string
 }
 
-export function PageLayout({ title, width = 'page', children, className = '' }: PageLayoutProps) {
+function Header({ title, description, actions, className = '', level, id }: HeaderProps & {
+  level: 'h2' | 'h3'
+  id?: string
+}) {
+  const Heading = level
+  return <header className={'blui-layout-header ' + className} data-level={level}>
+    <div className="blui-header-copy">
+      <Heading id={id}>{title}</Heading>
+      {description && <p>{description}</p>}
+    </div>
+    {actions && <div className="blui-header-actions">{actions}</div>}
+  </header>
+}
+
+export function PageHeader(props: HeaderProps & { id?: string }) {
+  return <Header {...props} level="h2" />
+}
+
+export function SectionHeader(props: HeaderProps) {
+  return <Header {...props} level="h3" />
+}
+
+type PageLayoutProps = HeaderProps & {
+  width?: 'page' | 'reading'
+  children: ReactNode
+}
+
+export function PageLayout({ title, description, actions, width = 'page', children, className = '' }: PageLayoutProps) {
   const titleId = useId()
   return <section aria-labelledby={titleId} className={'blui-page-layout ' + className}>
     <Container width={width}>
-      <h2 id={titleId}>{title}</h2>
+      <PageHeader id={titleId} title={title} description={description} actions={actions} />
       {children}
     </Container>
   </section>
