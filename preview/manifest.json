@@ -184,6 +184,16 @@
     {
       "componentVersion": "0.1.0",
       "fileIds": [],
+      "id": "page-header",
+      "installable": false,
+      "kind": "layout",
+      "name": "Page Header",
+      "status": "unavailable",
+      "summary": "Identify the page and its primary action."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
       "id": "page-layout",
       "installable": false,
       "kind": "layout",
@@ -240,6 +250,16 @@
       "name": "Scroll Area",
       "status": "unavailable",
       "summary": "Keep overflowing content accessible within a named region."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "section-header",
+      "installable": false,
+      "kind": "layout",
+      "name": "Section Header",
+      "status": "unavailable",
+      "summary": "Identify a section and keep related actions nearby."
     },
     {
       "componentVersion": "0.1.0",
@@ -304,23 +324,23 @@
   ],
   "files": {
     "components.md": {
-      "href": "/registry/v0.7.0/components.md",
+      "href": "/registry/v0.8.0/components.md",
       "kind": "index",
       "mediaType": "text/markdown",
-      "sha256": "3a1c89f51e397486e9a8ae6daaf6e3855611c9a48ed105f3bdf2ce6e8e7676ac",
-      "size": 2618,
+      "sha256": "8750fa314788e3bc72ae16a917edf396643d93f1c3a13fd705f6ba9884d6efc0",
+      "size": 2788,
       "target": "components.md"
     },
     "llms.txt": {
-      "href": "/registry/v0.7.0/llms.txt",
+      "href": "/registry/v0.8.0/llms.txt",
       "kind": "index",
       "mediaType": "text/plain",
-      "sha256": "edb8e8cb0fd6e3863972f878db56fcb102a33c6f4f61221e92aad764de95a483",
+      "sha256": "f82689d0d505dc29a5de43afaaa1fd1918456d4a9e4020262a6a1fc43191b9fa",
       "size": 297,
       "target": "llms.txt"
     },
     "schemas/component.crd.schema.json": {
-      "href": "/registry/v0.7.0/schemas/component.crd.schema.json",
+      "href": "/registry/v0.8.0/schemas/component.crd.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
       "sha256": "7296fe4ea8e8b3a226dc382bd361b63fe9488a016e8a4b254b558cbf92a9ecec",
@@ -328,21 +348,21 @@
       "target": "schemas/component.crd.schema.json"
     },
     "schemas/manifest.schema.json": {
-      "href": "/registry/v0.7.0/schemas/manifest.schema.json",
+      "href": "/registry/v0.8.0/schemas/manifest.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
-      "sha256": "65c5056cf4d7cde094f72565a2fe81792d6cb1e86fd59c1d77a48a2e59d08dc5",
+      "sha256": "5410ec05be86868c5da94966477ddfc2177dc0de578a5879cbf0a2b183b643fc",
       "size": 3009,
       "target": "schemas/manifest.schema.json"
     }
   },
   "releaseStatus": "discovery-preview",
-  "releaseVersion": "0.7.0",
+  "releaseVersion": "0.8.0",
   "resources": {
-    "componentIndex": "/registry/v0.7.0/components.md",
-    "crdSchema": "/registry/v0.7.0/schemas/component.crd.schema.json",
-    "llms": "/registry/v0.7.0/llms.txt",
-    "manifestSchema": "/registry/v0.7.0/schemas/manifest.schema.json"
+    "componentIndex": "/registry/v0.8.0/components.md",
+    "crdSchema": "/registry/v0.8.0/schemas/component.crd.schema.json",
+    "llms": "/registry/v0.8.0/llms.txt",
+    "manifestSchema": "/registry/v0.8.0/schemas/manifest.schema.json"
   },
   "schemaVersion": "0.1.0"
 }

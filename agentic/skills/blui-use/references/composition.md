@@ -12,3 +12,5 @@ Use PanelGroup with two ResizablePanel children. The group supplies ResizeHandle
 Place Aspect Ratio in a Grid Item or panel. Place Sticky Container first in a scrolling panel and check focus clearance.
 
 Place Page Layout inside App Shell. Put Grid and Panel Group inside the page. Keep Sticky Container inside its scroll region.
+
+Supply Page Layout with title, description and actions. Place Section Header before its related content.

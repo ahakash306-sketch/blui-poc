@@ -12,3 +12,5 @@ Panel Group uses Direction, and Resize Handle uses Orientation and State. Set th
 Aspect Ratio maps Ratio to ratio. Sticky Container maps Label to label. Figma shows the pinned state and React handles scrolling.
 
 App Shell uses Brand, Navigation items and Page. React switches the navigation at 1024 px. Page Layout maps Title, Width and Content to title, width and children.
+
+Both headers map Title, Description and Actions to title, description and actions. React wraps automatically instead of requiring a Layout choice.

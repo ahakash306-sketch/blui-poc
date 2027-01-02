@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "page-header",
+  "name": "Page Header",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Identify the page and its primary action.",
+  "useWhen": [
+    "Identify the page and its primary action."
+  ],
+  "avoidWhen": [
+    "Avoid duplicating a title supplied by Page Layout."
+  ],
+  "implementation": {
+    "export": "PageHeader",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Import the named export from Layout and include the shared layout and foundation styles."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "211:28",
+        "name": "Page Header"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Title",
+        "reactProp": "title",
+        "notes": "Use the matching text or slot."
+      },
+      {
+        "figmaProperty": "Description",
+        "reactProp": "description",
+        "notes": "Use the matching text or slot."
+      },
+      {
+        "figmaProperty": "Actions",
+        "reactProp": "actions",
+        "notes": "Use the matching text or slot."
+      }
+    ],
+    "notes": [
+      "Choose Inline or Stacked in Figma. React wraps automatically. Omit description to hide it."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Heading with optional supporting copy and controls."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "className": {
+        "typescript": "string",
+        "required": false,
+        "default": "",
+        "defaultSource": "wrapper",
+        "description": "Additional sizing classes."
+      },
+      "title": {
+        "typescript": "string",
+        "required": true,
+        "description": "Visible page heading."
+      },
+      "description": {
+        "typescript": "string",
+        "required": false,
+        "description": "Supporting copy below the title."
+      },
+      "actions": {
+        "typescript": "ReactNode",
+        "required": false,
+        "description": "Controls associated with the heading."
+      },
+      "id": {
+        "typescript": "string",
+        "required": false,
+        "description": "Identifier for the heading."
+      }
+    },
+    "events": [],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use the title alone or add a short description and related actions. Allow actions to wrap below the text.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [],
+  "states": [
+    {
+      "id": "inline",
+      "description": "Actions beside the text."
+    },
+    {
+      "id": "stacked",
+      "description": "Actions below the text."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-toolbar-gap",
+      "purpose": "Header spacing."
+    },
+    {
+      "id": "--blui-icon-gap",
+      "purpose": "Action spacing."
+    }
+  ],
+  "behavior": [
+    "Use the title alone or add a short description and related actions. Allow actions to wrap below the text."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "title-size": "20px",
+          "toolbar-gap": "8px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "title-size": "20px",
+          "toolbar-gap": "12px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "title-size": "22px",
+          "toolbar-gap": "12px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "title-size": "24px",
+          "toolbar-gap": "12px"
+        }
+      }
+    ],
+    "notes": [
+      "The available width determines wrapping."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Heading level 2.",
+    "requirements": [
+      "Give each action an accessible name."
+    ],
+    "keyboard": [
+      "Keep actions in reading order."
+    ],
+    "focus": [
+      "Check focus visibility when actions wrap."
+    ],
+    "reducedMotion": [
+      "No animated scrolling."
+    ],
+    "limitations": [
+      "Avoid duplicating a title supplied by Page Layout."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use the title alone or add a short description and related actions. Allow actions to wrap below the text."
+    ],
+    "alternatives": [
+      "Avoid duplicating a title supplied by Page Layout."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use the title alone or add a short description and related actions. Allow actions to wrap below the text."
+    ],
+    "forbiddenCombinations": [
+      "Avoid duplicating a title supplied by Page Layout."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Page Header example",
+      "path": "agentic/components/page-header/examples/Example.tsx",
+      "description": "Identify the page and its primary action."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Page Header and Section Header align inside App Shell in ",
+        "coverage": "Heading levels, action wrapping, keyboard interaction and alignment in both themes."
+      }
+    ],
+    "evidence": [
+      "Production browser checks at 320, 360, 768, 1280 and 1440 px."
+    ],
+    "pending": [
+      "Public distribution and independent accessibility review."
+    ]
+  },
+  "limitations": [
+    "Avoid duplicating a title supplied by Page Layout."
+  ],
+  "guide": {
+    "href": "/#component/page-header",
+    "reference": "agentic/components/page-header/COMPONENT.md"
+  }
+}

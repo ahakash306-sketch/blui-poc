@@ -39,6 +39,7 @@ Canonical parent: None
 ## Design mapping
 Status: unverified
 - Choose Page or Reading in Figma. React applies the responsive Container widths.
+- React uses Page Header for its title. Add the optional description and actions in React or place the header instance in the Figma content slot and hide the original title.
 
 ## Anatomy
 Required:
@@ -53,6 +54,8 @@ Optional:
 | `children` | `ReactNode` | Yes | Not set by wrapper | See type | Page content. |
 | `title` | `string` | Yes | Not set by wrapper | See type | Visible page heading. |
 | `width` | `'page' \| 'reading'` | No | "page" | page, reading (complete) | Choose the content width. |
+| `description` | `string` | No | Not set by wrapper | See type | Supporting copy below the title. |
+| `actions` | `ReactNode` | No | Not set by wrapper | See type | Controls associated with the heading. |
 
 ### Constraints
 - **supported-api** (usage-rule): Use page width for a workspace and reading width for long text. Compose Grid or panels inside the content area.

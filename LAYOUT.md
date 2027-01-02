@@ -144,3 +144,20 @@ import { AppShell, Grid, GridItem, PageLayout } from './Layout'
 ```
 
 Keep a sticky heading inside its own scroll region. Test the panel divider with arrow keys and return focus to the first item after scrolling. The Figma examples illustrate the layout. React handles navigation, scrolling and resizing.
+
+## Page Header and Section Header
+
+[Design examples and guides](https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui?node-id=211-2) · React playground `/#headers`
+
+Page Layout renders Page Header as its level-two heading. Pass `title`, `description` and `actions` to Page Layout. Use Section Header for a level-three heading inside the page. Both components wrap actions below the text when space is tight.
+
+```tsx
+import { PageLayout, SectionHeader } from './Layout'
+
+<PageLayout title="Project overview" description="Manage your project.">
+  <SectionHeader title="Sessions" actions={<a href="#schedule">View schedule</a>} />
+  <p id="schedule">Upcoming sessions</p>
+</PageLayout>
+```
+
+Choose Inline or Stacked in Figma. Hide the original Page Layout title when using a Page Header instance in the content slot. React selects the arrangement from the available space.

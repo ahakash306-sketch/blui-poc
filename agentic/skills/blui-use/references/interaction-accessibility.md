@@ -4,3 +4,5 @@ Keep accessible names independent of visual labels. Approved field behavior: emp
 Preserve media alternatives and keep sticky content clear of keyboard focus.
 
 Mark the active destination and keep the heading associated with its region.
+
+Keep controls keyboard accessible and preserve the heading hierarchy.

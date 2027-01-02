@@ -73,7 +73,8 @@
       }
     ],
     "notes": [
-      "Choose Page or Reading in Figma. React applies the responsive Container widths."
+      "Choose Page or Reading in Figma. React applies the responsive Container widths.",
+      "React uses Page Header for its title. Add the optional description and actions in React or place the header instance in the Figma content slot and hide the original title."
     ]
   },
   "anatomy": {
@@ -115,6 +116,16 @@
           "reading"
         ],
         "valueCoverage": "complete"
+      },
+      "description": {
+        "typescript": "string",
+        "required": false,
+        "description": "Supporting copy below the title."
+      },
+      "actions": {
+        "typescript": "ReactNode",
+        "required": false,
+        "description": "Controls associated with the heading."
       }
     },
     "events": [],

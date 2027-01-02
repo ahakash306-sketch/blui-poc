@@ -4,3 +4,5 @@ Read the exact wrapper source and CRD API. Do not invent imports, props or backe
 Check media proportions after resizing and tab back to the first item after scrolling. Verify the header does not obscure focus.
 
 Verify sidebar and top navigation, reading width, keyboard resizing and sticky focus clearance.
+
+Check heading order, long titles and action wrapping at narrow widths.

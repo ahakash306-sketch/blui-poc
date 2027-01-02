@@ -5,7 +5,7 @@
       "const": "0.1.0"
     },
     "releaseVersion": {
-      "const": "0.7.0"
+      "const": "0.8.0"
     },
     "baseUrl": {
       "const": "https://blui.itssky.co.in"
@@ -39,8 +39,8 @@
     },
     "components": {
       "type": "array",
-      "minItems": 30,
-      "maxItems": 30,
+      "minItems": 32,
+      "maxItems": 32,
       "items": {
         "type": "object",
         "properties": {
@@ -93,7 +93,7 @@
         "properties": {
           "href": {
             "type": "string",
-            "pattern": "^/registry/v0\\.7\\.0/"
+            "pattern": "^/registry/v0\\.8\\.0/"
           },
           "target": {
             "type": "string"
