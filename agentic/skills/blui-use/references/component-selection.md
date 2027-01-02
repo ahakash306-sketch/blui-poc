@@ -1,5 +1,5 @@
 # Component selection
-Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 35 records in the audited packages are currently publication-ineligible.
+Draft catalogue reference only. Check the pinned release manifest and individual CRD before using any entry. All 36 records in the audited packages are currently publication-ineligible.
 
 ## Accordion (`accordion`)
 Export: `Accordion`.
@@ -264,3 +264,7 @@ Use for a named group with a plain or padded surface.
 ## Responsive Visibility (`responsive-visibility`)
 
 Use for optional content that only helps at selected viewport widths.
+
+## Virtualised List (`virtualised-list`)
+
+Use for long lists of selectable options with fixed-height rows.

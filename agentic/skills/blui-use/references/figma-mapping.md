@@ -18,3 +18,5 @@ Both headers map Title, Description and Actions to title, description and action
 Page Footer maps Note and Actions to note and actions. Content Section maps Tone and Content to tone and children. The nested header supplies title, description and actions.
 
 Choose Device and Visible in Figma. Map the visible device ranges to show and Content to children.
+
+Map Rows to items, Selected to selectedId and Disabled to each item’s disabled flag. Figma illustrates the visible rows.

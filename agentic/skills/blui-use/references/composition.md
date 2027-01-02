@@ -18,3 +18,5 @@ Supply Page Layout with title, description and actions. Place Section Header bef
 Place Content Section inside Page Layout and follow the last section with Page Footer. The section already supplies its heading.
 
 Keep the main page actions outside Responsive Visibility. Wrap optional shortcuts inside the section.
+
+Use Virtualised List alone or inside a vertical Scroll Area or Resizable Panel. Avoid nested scroll regions.

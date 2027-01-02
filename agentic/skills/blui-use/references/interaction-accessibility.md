@@ -10,3 +10,5 @@ Keep controls keyboard accessible and preserve the heading hierarchy.
 Keep the status available to assistive technology and use a distinct section title.
 
 Verify that Tab skips hidden controls and essential actions remain available.
+
+Keep focus on the listbox and expose the active option and total count.

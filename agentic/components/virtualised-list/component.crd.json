@@ -1,0 +1,266 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "virtualised-list",
+  "name": "Virtualised List",
+  "category": "layout",
+  "kind": "layout",
+  "status": "draft",
+  "componentVersion": "0.1.0",
+  "publication": {
+    "eligible": false,
+    "blockers": [
+      "Review the public Figma mapping and release dependency closure before publication."
+    ]
+  },
+  "purpose": "Browse and select an item in a long, fixed-height list.",
+  "useWhen": [
+    "Browse and select an item in a long, fixed-height list."
+  ],
+  "avoidWhen": [
+    "Use a regular list for variable-height content or a small collection."
+  ],
+  "implementation": {
+    "export": "VirtualisedList",
+    "files": [
+      "src/Layout.tsx",
+      "src/layout.css",
+      "src/tokens.css",
+      "src/field-tokens.css",
+      "src/motion.css",
+      "src/button.css"
+    ],
+    "componentDependencies": [],
+    "externalDependencies": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "purpose": "Existing locked runtime or styling dependency."
+      }
+    ],
+    "canonicalParent": null,
+    "setup": [
+      "Import the named export from Layout and include the shared layout and foundation styles."
+    ]
+  },
+  "design": {
+    "status": "unverified",
+    "figmaNodes": [
+      {
+        "nodeId": "216:12",
+        "name": "Virtualised List"
+      },
+      {
+        "nodeId": "216:11",
+        "name": "Virtualised List row"
+      }
+    ],
+    "propertyMap": [
+      {
+        "figmaProperty": "Rows",
+        "reactProp": "items",
+        "notes": "Each row has a stable ID and label."
+      },
+      {
+        "figmaProperty": "State",
+        "reactProp": "selectedId",
+        "notes": "Set the selected row by ID. Disabled rows use items[].disabled."
+      }
+    ],
+    "notes": [
+      "Figma uses eight illustrative rows. React renders a moving window and keeps the active option mounted."
+    ]
+  },
+  "anatomy": {
+    "required": [
+      {
+        "id": "root",
+        "description": "Named listbox with fixed-height options in a vertical scroll region."
+      }
+    ],
+    "optional": []
+  },
+  "api": {
+    "props": {
+      "label": {
+        "typescript": "string",
+        "required": true,
+        "description": "Accessible list name."
+      },
+      "items": {
+        "typescript": "readonly { id: string; label: string; disabled?: boolean }[]",
+        "required": true,
+        "description": "Rows in reading order."
+      },
+      "selectedId": {
+        "typescript": "string",
+        "required": false,
+        "description": "Selected row ID."
+      },
+      "onSelect": {
+        "typescript": "(id: string) => void",
+        "required": true,
+        "description": "Called when a row is selected."
+      }
+    },
+    "events": [
+      {
+        "prop": "onSelect",
+        "typescript": "(id: string) => void",
+        "description": "Select a row by mouse or keyboard.",
+        "sideEffects": "Caller updates selectedId."
+      }
+    ],
+    "constraints": [
+      {
+        "id": "supported-api",
+        "description": "Use unique stable IDs and short labels. Place the list in a vertical Scroll Area or Resizable Panel, or use its standalone viewport.",
+        "enforcement": "usage-rule"
+      }
+    ]
+  },
+  "variants": [],
+  "states": [
+    {
+      "id": "default",
+      "description": "Available option."
+    },
+    {
+      "id": "focus",
+      "description": "Current keyboard target."
+    },
+    {
+      "id": "selected",
+      "description": "Selected option."
+    },
+    {
+      "id": "disabled",
+      "description": "Skipped during keyboard movement."
+    }
+  ],
+  "transitions": [],
+  "tokens": [
+    {
+      "id": "--blui-focus-ring",
+      "purpose": "Active row outline."
+    },
+    {
+      "id": "--blui-surface-default",
+      "purpose": "List surface."
+    }
+  ],
+  "behavior": [
+    "Use unique stable IDs and short labels. Place the list in a vertical Scroll Area or Resizable Panel, or use its standalone viewport."
+  ],
+  "responsive": {
+    "referenceWidths": [
+      360,
+      768,
+      1280,
+      1440
+    ],
+    "measurements": [
+      {
+        "width": 360,
+        "values": {
+          "row-height": "48px",
+          "inline-padding": "12px"
+        }
+      },
+      {
+        "width": 768,
+        "values": {
+          "row-height": "48px",
+          "inline-padding": "16px"
+        }
+      },
+      {
+        "width": 1280,
+        "values": {
+          "row-height": "48px",
+          "inline-padding": "16px"
+        }
+      },
+      {
+        "width": 1440,
+        "values": {
+          "row-height": "48px",
+          "inline-padding": "16px"
+        }
+      }
+    ],
+    "notes": [
+      "The visible row count follows the height of the viewport."
+    ]
+  },
+  "accessibility": {
+    "semantics": "Listbox with options, position and total count.",
+    "requirements": [
+      "Preserve unique option IDs and meaningful labels."
+    ],
+    "keyboard": [
+      "Use arrow keys, Home, End, Page Up and Page Down. Select with Enter or Space."
+    ],
+    "focus": [
+      "Keep the list focused while moving between rows."
+    ],
+    "reducedMotion": [
+      "No animated scrolling."
+    ],
+    "limitations": [
+      "Use a regular list for variable-height content or a small collection."
+    ]
+  },
+  "composition": {
+    "rules": [
+      "Use unique stable IDs and short labels. Place the list in a vertical Scroll Area or Resizable Panel, or use its standalone viewport."
+    ],
+    "alternatives": [
+      "Use a regular list for variable-height content or a small collection."
+    ]
+  },
+  "agent": {
+    "selectionRules": [
+      "Use unique stable IDs and short labels. Place the list in a vertical Scroll Area or Resizable Panel, or use its standalone viewport."
+    ],
+    "forbiddenCombinations": [
+      "Use a regular list for variable-height content or a small collection."
+    ],
+    "fallback": "Report unsupported requirements instead of inventing props."
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Virtualised List example",
+      "path": "agentic/components/virtualised-list/examples/Example.tsx",
+      "description": "Browse and select an item in a long, fixed-height list."
+    }
+  ],
+  "verification": {
+    "status": "review-required",
+    "tests": [
+      {
+        "path": "layout.spec.ts",
+        "case": "Virtualised List scrolls and retains keyboard focus in ",
+        "coverage": "Scroll Area and panel resizing, disabled rows and keyboard selection at five widths in both themes."
+      }
+    ],
+    "evidence": [
+      "Production browser checks covered a 10,000-row list and both panel orientations."
+    ],
+    "pending": [
+      "Public distribution and independent accessibility review."
+    ]
+  },
+  "limitations": [
+    "Use a regular list for variable-height content or a small collection."
+  ],
+  "guide": {
+    "href": "/#component/virtualised-list",
+    "reference": "agentic/components/virtualised-list/COMPONENT.md"
+  }
+}

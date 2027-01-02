@@ -37,3 +37,4 @@ Discovery preview only. No installable agentic components are released. Existing
 - **Stack** (`stack`): Arrange content with semantic spacing.
 - **Sticky Container** (`sticky-container`): Keep a section label visible inside its scrolling region.
 - **Switch** (`switch`): Toggle an immediate binary setting.
+- **Virtualised List** (`virtualised-list`): Browse and select an item in a long, fixed-height list.

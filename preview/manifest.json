@@ -350,27 +350,37 @@
       "name": "Switch",
       "status": "unavailable",
       "summary": "Toggle an immediate binary setting."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "virtualised-list",
+      "installable": false,
+      "kind": "layout",
+      "name": "Virtualised List",
+      "status": "unavailable",
+      "summary": "Browse and select an item in a long, fixed-height list."
     }
   ],
   "files": {
     "components.md": {
-      "href": "/registry/v0.10.0/components.md",
+      "href": "/registry/v0.11.0/components.md",
       "kind": "index",
       "mediaType": "text/markdown",
-      "sha256": "04e144a65d7c8ba4663ee93e4394e5c68046e79630332c2a1988fea722773c9d",
-      "size": 3071,
+      "sha256": "48fef90f86aad5c585f7746131f16a834d134cdaab97b3e9804d2f6dbaf3ff32",
+      "size": 3172,
       "target": "components.md"
     },
     "llms.txt": {
-      "href": "/registry/v0.10.0/llms.txt",
+      "href": "/registry/v0.11.0/llms.txt",
       "kind": "index",
       "mediaType": "text/plain",
-      "sha256": "c81266c219e2630ebdbd11e684eb1af47f02e9fe1ce24fc1947e3c2d20b3635d",
+      "sha256": "7054ede1945918f38a34a9ffc843f922b1d56d92ed62d8757f6a7d31e0e22ccf",
       "size": 300,
       "target": "llms.txt"
     },
     "schemas/component.crd.schema.json": {
-      "href": "/registry/v0.10.0/schemas/component.crd.schema.json",
+      "href": "/registry/v0.11.0/schemas/component.crd.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
       "sha256": "7296fe4ea8e8b3a226dc382bd361b63fe9488a016e8a4b254b558cbf92a9ecec",
@@ -378,21 +388,21 @@
       "target": "schemas/component.crd.schema.json"
     },
     "schemas/manifest.schema.json": {
-      "href": "/registry/v0.10.0/schemas/manifest.schema.json",
+      "href": "/registry/v0.11.0/schemas/manifest.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
-      "sha256": "bb59dab4aae10ab3a2a73bab0b9d67a468281451b884f0dba85b7c4f2ad79091",
+      "sha256": "52594c58f1f6ce09c27285dd563e48f5542e7ea5cf151918aba182cc7ff68ddb",
       "size": 3011,
       "target": "schemas/manifest.schema.json"
     }
   },
   "releaseStatus": "discovery-preview",
-  "releaseVersion": "0.10.0",
+  "releaseVersion": "0.11.0",
   "resources": {
-    "componentIndex": "/registry/v0.10.0/components.md",
-    "crdSchema": "/registry/v0.10.0/schemas/component.crd.schema.json",
-    "llms": "/registry/v0.10.0/llms.txt",
-    "manifestSchema": "/registry/v0.10.0/schemas/manifest.schema.json"
+    "componentIndex": "/registry/v0.11.0/components.md",
+    "crdSchema": "/registry/v0.11.0/schemas/component.crd.schema.json",
+    "llms": "/registry/v0.11.0/llms.txt",
+    "manifestSchema": "/registry/v0.11.0/schemas/manifest.schema.json"
   },
   "schemaVersion": "0.1.0"
 }

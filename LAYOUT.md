@@ -198,3 +198,23 @@ import { ResponsiveVisibility } from './Layout'
 ```
 
 Hidden children remain mounted but leave the layout, tab order and accessibility tree. Keep required controls outside the wrapper. In Figma choose the Device variant and Visible property and hide the instance to reclaim its space.
+
+## Virtualised List
+
+[Design examples and guides](https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui?node-id=216-2) · React playground `/#list`
+
+Pass a named collection of items with unique IDs, short labels and optional disabled flags. The list uses 48 px rows and renders only the visible window, nearby rows and the active option. It supplies its own Scroll Area unless placed in an existing vertical Scroll Area or Resizable Panel.
+
+```tsx
+import { useState } from 'react'
+import { VirtualisedList } from './Layout'
+
+const items = Array.from({ length: 10000 }, (_, i) => ({ id: String(i), label: 'Session ' + (i + 1) }))
+
+function Sessions() {
+  const [selectedId, setSelectedId] = useState('0')
+  return <VirtualisedList label="Sessions" items={items} selectedId={selectedId} onSelect={setSelectedId} />
+}
+```
+
+Use arrows, Home, End, Page Up and Page Down to move. Enter or Space selects the active option. The Figma examples show eight rows. Use a regular list for variable-height content.
