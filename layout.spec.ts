@@ -593,3 +593,48 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test('Infinite Scroll loads and recovers in ' + colorScheme, async ({ page }) => {
+    test.setTimeout(60000)
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    for (const { width } of sizes) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/?width=' + width + '#infinite')
+      const handle = page.getByRole('separator', { name: 'Session panel' })
+      await handle.press('Home')
+      const before = Number(await handle.getAttribute('aria-valuenow'))
+      await handle.press(width >= 1024 ? 'ArrowRight' : 'ArrowDown')
+      await expect.poll(async () => Number(await handle.getAttribute('aria-valuenow'))).toBeGreaterThan(before)
+      for (const name of ['All sessions', 'Panel sessions']) {
+        const list = page.getByRole('listbox', { name })
+        const area = list.locator('xpath=ancestor::div[contains(@class,"blui-scroll-area")]')
+        const status = area.locator('.blui-infinite-status')
+        const active = list.locator('[data-active=true]')
+        await list.press('End')
+        await expect(status).toHaveAttribute('data-state', 'loading')
+        await expect(list).toBeFocused()
+        if (name === 'Panel sessions') {
+          await expect(status).toHaveAttribute('data-state', 'error')
+          await expect(active).toHaveText('Session 12')
+          await status.getByRole('button', { name: 'Retry' }).press('Enter')
+        }
+        await expect(active).toHaveAttribute('aria-setsize', '24')
+        await expect(active).toHaveText('Session 12')
+        await area.evaluate(el => { el.scrollTop = el.scrollHeight })
+        await expect(status).toHaveAttribute('data-state', 'end')
+        await list.press('End')
+        await expect(active).toHaveText('Session 36')
+        await expect(active).toHaveAttribute('aria-setsize', '36')
+        await expect(list).toBeFocused()
+        const row = (await active.boundingBox())!
+        const viewport = (await area.boundingBox())!
+        expect(row.x).toBeCloseTo(viewport.x)
+        expect(row.y + row.height).toBeLessThanOrEqual(viewport.y + viewport.height + 1)
+        await list.press('Home')
+        await expect(active).toHaveText('Session 1')
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
+  })
+}

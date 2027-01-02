@@ -3,7 +3,7 @@ import portrait from './avatar-sample.jpg'
 import { CalendarExample } from './Calendars'
 import { Button } from './Button'
 import { Signup } from './Signup'
-import { VirtualisedList, ResponsiveVisibility, AppShell, PageLayout, PageFooter, ContentSection, SectionHeader, AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
+import { InfiniteScroll, VirtualisedList, ResponsiveVisibility, AppShell, PageLayout, PageFooter, ContentSection, SectionHeader, AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
 
 export function Layouts() {
   const [direction, setDirection] = useState<'vertical' | 'horizontal'>('vertical')
@@ -312,6 +312,40 @@ export function ListExamples() {
         </ResizablePanel>
         <ResizablePanel id="list-details" label="Details">
           <div className="shell-details" role="status">Session {selectedId}</div>
+        </ResizablePanel>
+      </PanelGroup>
+    </Stack>
+  </div>
+}
+
+function SessionFeed({ label, failFirst }: { label: string; failFirst?: boolean }) {
+  const [count, setCount] = useState(12)
+  const [selectedId, setSelectedId] = useState('1')
+  const failed = useRef(false)
+  async function loadMore(signal: AbortSignal) {
+    await new Promise(resolve => setTimeout(resolve, 450))
+    if (signal.aborted) return
+    if (failFirst && !failed.current) {
+      failed.current = true
+      throw new Error('Simulated request failure')
+    }
+    setCount(value => Math.min(value + 12, 36))
+  }
+  return <InfiniteScroll itemName="sessions" label={label} hasMore={count < 36} onLoadMore={loadMore}>
+    <VirtualisedList label={label} items={sessions.slice(0, count)} selectedId={selectedId} onSelect={setSelectedId} />
+  </InfiniteScroll>
+}
+
+export function InfiniteExamples() {
+  return <div className="layout-demo list-demo">
+    <Stack>
+      <SessionFeed label="All sessions" />
+      <PanelGroup>
+        <ResizablePanel id="feed-sessions" label="Session panel">
+          <SessionFeed label="Panel sessions" failFirst />
+        </ResizablePanel>
+        <ResizablePanel id="feed-details" label="Details">
+          <div className="shell-details">Session details</div>
         </ResizablePanel>
       </PanelGroup>
     </Stack>

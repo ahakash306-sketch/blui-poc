@@ -434,3 +434,18 @@
 .list-demo .blui-stack > .blui-scroll-area { max-height: 21rem; }
 .list-demo .blui-panel-group { height: 30rem; width: 100%; margin-inline: 0; }
 .list-demo .blui-panel-group[data-direction=horizontal] { height: 21rem; }
+
+.blui-infinite-scroll { width: 100%; min-width: 0; }
+.blui-scroll-content:has(> .blui-infinite-scroll) { padding-block: 0; }
+.blui-infinite-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  text-align: center;
+  background: var(--blui-surface-default);
+  color: var(--blui-field-label);
+  font: 400 16px/24px "Figtree Variable", sans-serif;
+}
+.blui-infinite-status[data-state=error] { color: var(--blui-feedback-error-text); }

@@ -1,6 +1,7 @@
+import { Button } from './Button'
 import { Separator } from '@heroui/react'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react'
-import { createContext, useContext, useEffect, useId, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type FocusEvent, type ReactNode, type ReactElement, type RefObject, type PointerEvent } from 'react'
+import { createContext, useContext, useEffect, useCallback, useId, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type FocusEvent, type ReactNode, type ReactElement, type RefObject, type PointerEvent } from 'react'
 import './layout.css'
 
 type ContainerProps = ComponentPropsWithoutRef<'div'> & {
@@ -342,6 +343,80 @@ function ListRows({ label, items, selectedId, onSelect, viewport }: VirtualisedL
         {item.label}
       </div>
     })}
+  </div>
+}
+
+type InfiniteScrollProps = {
+  label: string
+  children: ReactNode
+  hasMore: boolean
+  empty?: boolean
+  itemName?: string
+  onLoadMore: (signal: AbortSignal) => Promise<void>
+}
+
+export function InfiniteScroll(props: InfiniteScrollProps) {
+  const viewport = useContext(ScrollViewport)
+  if (!viewport) return <ScrollArea label={props.label}><InfiniteScroll {...props} /></ScrollArea>
+  return <ScrollFeed {...props} viewport={viewport} />
+}
+
+function ScrollFeed({ children, hasMore, empty, itemName = "items", onLoadMore, viewport }: InfiniteScrollProps & {
+  viewport: RefObject<HTMLDivElement | null>
+}) {
+  const sentinel = useRef<HTMLDivElement>(null)
+  const pending = useRef<AbortController | null>(null)
+  const [state, setState] = useState<'ready' | 'loading' | 'error'>('ready')
+
+  useEffect(() => () => {
+    pending.current?.abort()
+    pending.current = null
+  }, [])
+
+  const load = useCallback(async () => {
+    if (!hasMore || pending.current) return
+    const request = new AbortController()
+    pending.current = request
+    setState('loading')
+    try {
+      await onLoadMore(request.signal)
+      if (!request.signal.aborted) setState('ready')
+    } catch {
+      if (!request.signal.aborted) setState('error')
+    } finally {
+      if (pending.current === request) pending.current = null
+    }
+  }, [hasMore, onLoadMore])
+
+  useEffect(() => {
+    if (!hasMore || state !== 'ready' || !viewport.current || !sentinel.current) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) void load()
+    }, { root: viewport.current, rootMargin: '0px 0px 48px' })
+    observer.observe(sentinel.current)
+    return () => observer.disconnect()
+  }, [hasMore, state, load, viewport])
+
+  const focusedAction = useRef(false)
+  useEffect(() => {
+    if (!hasMore && focusedAction.current && document.activeElement === document.body) {
+      sentinel.current?.focus()
+    }
+  }, [hasMore])
+
+  const message = !hasMore ? (empty ? `No ${itemName} yet.` : `All ${itemName} loaded.`)
+    : state === 'error' ? `Could not load ${itemName}.`
+    : state === 'loading' ? `Loading ${itemName}…` : `More ${itemName} available.`
+  return <div className="blui-infinite-scroll">
+    <div aria-busy={state === 'loading'}>{children}</div>
+    <div ref={sentinel} tabIndex={-1}
+      onFocus={() => { focusedAction.current = true }}
+      onBlur={() => { focusedAction.current = false }}
+      className="blui-infinite-status" data-state={hasMore ? state : 'end'}>
+      <span role="status">{message}</span>
+      {hasMore && <Button size="lg" label={state === 'error' ? 'Retry' : state === 'loading' ? 'Loading' : 'Load more'}
+        isPending={state === 'loading'} onPress={load} />}
+    </div>
   </div>
 }
 
