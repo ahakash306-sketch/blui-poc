@@ -638,3 +638,59 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test('Drag & Drop reorders across pages in ' + colorScheme, async ({ page }) => {
+    test.setTimeout(60000)
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    for (const { width } of sizes) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/?width=' + width + '#drag')
+      const list = page.getByRole('listbox', { name: 'Reorder sessions' })
+      const area = page.locator('.blui-scroll-area')
+      const row = (position: number) => list.locator('[aria-posinset="' + position + '"]')
+      const active = list.locator('[data-active=true]')
+      await list.press('Home')
+      await list.press('ArrowDown')
+      await list.press('Space')
+      await list.press('ArrowDown')
+      await expect(active).toHaveText('Session 4')
+      await list.press('Escape')
+      await expect(active).toHaveText('Session 2')
+      await expect(row(3)).toHaveAttribute('aria-disabled', 'true')
+      await list.press('Space')
+      await list.press('End')
+      await expect(active).toHaveAttribute('aria-setsize', '24')
+      await expect(list.locator('[data-drag=source]')).toHaveText('Session 2')
+      await list.press('End')
+      await expect(active).toHaveAttribute('aria-setsize', '36')
+      await list.press('Enter')
+      await expect(row(24)).toHaveText('Session 2')
+      await expect(list).toBeFocused()
+      await list.press('Home')
+      await expect(row(3)).toHaveText('Session 3')
+      await expect(row(2)).toHaveText('Session 4')
+      const from = (await row(1).locator('[data-grip]').boundingBox())!
+      const to = (await row(5).boundingBox())!
+      expect(from.width).toBeGreaterThanOrEqual(44)
+      await page.mouse.move(from.x + 20, from.y + 24)
+      await page.mouse.down()
+      await page.mouse.move(to.x + 24, to.y + 24, { steps: 8 })
+      await expect(row(5)).toHaveAttribute('data-drag', 'target')
+      await page.mouse.up()
+      await expect(row(5)).toHaveText('Session 1')
+      await expect(row(3)).toHaveText('Session 3')
+      await list.press('Home')
+      const box = (await area.boundingBox())!
+      await page.mouse.move(box.x + 24, box.y + 24)
+      await page.mouse.down()
+      await page.mouse.move(box.x + 24, box.y + box.height - 8)
+      await expect.poll(() => area.evaluate(el => el.scrollTop)).toBeGreaterThan(48)
+      await page.keyboard.press('Escape')
+      await page.mouse.up()
+      await expect(row(1)).toHaveText('Session 4')
+      await expect(list).toBeFocused()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
+  })
+}

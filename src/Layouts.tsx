@@ -3,7 +3,7 @@ import portrait from './avatar-sample.jpg'
 import { CalendarExample } from './Calendars'
 import { Button } from './Button'
 import { Signup } from './Signup'
-import { InfiniteScroll, VirtualisedList, ResponsiveVisibility, AppShell, PageLayout, PageFooter, ContentSection, SectionHeader, AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
+import { DragDrop, InfiniteScroll, VirtualisedList, ResponsiveVisibility, AppShell, PageLayout, PageFooter, ContentSection, SectionHeader, AspectRatio, StickyContainer, Box, Divider, Flex, Grid, GridItem, PanelGroup, ResizablePanel, ScrollArea, Spacer, Stack } from './Layout'
 
 export function Layouts() {
   const [direction, setDirection] = useState<'vertical' | 'horizontal'>('vertical')
@@ -318,10 +318,23 @@ export function ListExamples() {
   </div>
 }
 
-function SessionFeed({ label, failFirst }: { label: string; failFirst?: boolean }) {
+function SessionFeed({ label, failFirst, reorder }: { label: string; failFirst?: boolean; reorder?: boolean }) {
   const [count, setCount] = useState(12)
   const [selectedId, setSelectedId] = useState('1')
   const failed = useRef(false)
+  const [order, setOrder] = useState(sessions.slice(0, 36))
+  function onReorder(id: string, targetId: string) {
+    setOrder(previous => {
+      const from = previous.findIndex(item => item.id === id)
+      const to = previous.findIndex(item => item.id === targetId)
+      const next = previous.slice()
+      const slots = next.map((item, index) => item.disabled ? -1 : index).filter(index => index >= 0)
+      const enabled = slots.map(index => next[index])
+      enabled.splice(slots.indexOf(to), 0, ...enabled.splice(slots.indexOf(from), 1))
+      slots.forEach((index, i) => { next[index] = enabled[i] })
+      return next
+    })
+  }
   async function loadMore(signal: AbortSignal) {
     await new Promise(resolve => setTimeout(resolve, 450))
     if (signal.aborted) return
@@ -332,7 +345,9 @@ function SessionFeed({ label, failFirst }: { label: string; failFirst?: boolean 
     setCount(value => Math.min(value + 12, 36))
   }
   return <InfiniteScroll itemName="sessions" label={label} hasMore={count < 36} onLoadMore={loadMore}>
-    <VirtualisedList label={label} items={sessions.slice(0, count)} selectedId={selectedId} onSelect={setSelectedId} />
+    {reorder
+      ? <DragDrop label={label} items={order.slice(0, count)} selectedId={selectedId} onSelect={setSelectedId} onReorder={onReorder} />
+      : <VirtualisedList label={label} items={sessions.slice(0, count)} selectedId={selectedId} onSelect={setSelectedId} />}
   </InfiniteScroll>
 }
 
@@ -348,6 +363,16 @@ export function InfiniteExamples() {
           <div className="shell-details">Session details</div>
         </ResizablePanel>
       </PanelGroup>
+    </Stack>
+  </div>
+}
+
+
+export function DragExamples() {
+  return <div className="layout-demo list-demo">
+    <Stack>
+      <p>Drag a session by its grip. Press Space to pick up, use the arrow keys to move, then press Enter to drop or Escape to cancel.</p>
+      <SessionFeed label="Reorder sessions" reorder />
     </Stack>
   </div>
 }

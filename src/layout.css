@@ -449,3 +449,33 @@
   font: 400 16px/24px "Figtree Variable", sans-serif;
 }
 .blui-infinite-status[data-state=error] { color: var(--blui-feedback-error-text); }
+
+.blui-virtualised-list [data-drag=source] { background: var(--blui-surface-pressed); }
+.blui-virtualised-list [data-drag=target] {
+  background: var(--blui-surface-hover);
+  outline: 2px solid var(--blui-focus-ring);
+  outline-offset: -2px;
+}
+.blui-virtualised-list [role=option]:has([data-grip]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+.blui-virtualised-list [data-grip] {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 48px;
+  touch-action: none;
+  cursor: grab;
+}
+.blui-virtualised-list [aria-disabled=true] [data-grip] { cursor: not-allowed; }
+.blui-virtualised-list [data-grip] svg { width: 24px; height: 24px; stroke-width: 1.5; }
+.blui-drag-note {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}

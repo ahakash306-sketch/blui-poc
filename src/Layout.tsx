@@ -1,6 +1,6 @@
 import { Button } from './Button'
 import { Separator } from '@heroui/react'
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react'
+import { GripVertical, ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react'
 import { createContext, useContext, useEffect, useCallback, useId, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type FocusEvent, type ReactNode, type ReactElement, type RefObject, type PointerEvent } from 'react'
 import './layout.css'
 
@@ -254,6 +254,15 @@ type VirtualisedListProps = {
   onSelect: (id: string) => void
 }
 
+type Reorder = (id: string, targetId: string) => void
+type DragDropProps = VirtualisedListProps & { onReorder: Reorder }
+
+export function DragDrop(props: DragDropProps) {
+  const viewport = useContext(ScrollViewport)
+  if (!viewport) return <ScrollArea label={props.label}><DragDrop {...props} /></ScrollArea>
+  return <ListRows {...props} viewport={viewport} />
+}
+
 const rowHeight = 48
 const overscan = 3
 
@@ -263,7 +272,8 @@ export function VirtualisedList(props: VirtualisedListProps) {
   return <ListRows {...props} viewport={viewport} />
 }
 
-function ListRows({ label, items, selectedId, onSelect, viewport }: VirtualisedListProps & {
+function ListRows({ label, items, selectedId, onSelect, viewport, onReorder }: VirtualisedListProps & {
+  onReorder?: Reorder
   viewport: RefObject<HTMLDivElement | null>
 }) {
   const list = useRef<HTMLDivElement>(null)
@@ -303,13 +313,97 @@ function ListRows({ label, items, selectedId, onSelect, viewport }: VirtualisedL
     else if (top + rowHeight > node.clientHeight) node.scrollTop += top + rowHeight - node.clientHeight
   }
 
+  const [drag, setDrag] = useState<{ id: string; position: number }>()
+  const [message, setMessage] = useState('')
+  const pointer = useRef<{ id: number; x: number; y: number; start: number; frame: number } | null>(null)
+  const source = items.findIndex(item => item.id === drag?.id && !item.disabled)
+  const target = drag?.position ?? current
+
+  function clearPointer() {
+    if (!pointer.current) return
+    cancelAnimationFrame(pointer.current.frame)
+    pointer.current = null
+  }
+
+  useEffect(() => clearPointer, [])
+
+  function finish(cancel: boolean) {
+    clearPointer()
+    if (!drag) return
+    const item = items[source]
+    const destination = items[target]
+    if (item && destination && !destination.disabled) {
+      if (!cancel && source !== target) onReorder?.(item.id, destination.id)
+      setMessage(cancel ? 'Move cancelled.' : item.label + ' placed at position ' + (target + 1) + '.')
+      move(cancel ? source : target)
+      setActiveId(item.id)
+    }
+    setDrag(undefined)
+  }
+
+  function pickup(index: number) {
+    const item = items[index]
+    setDrag({ id: item.id, position: index })
+    setMessage(item.label + ' picked up. Position ' + (index + 1) + '.')
+    move(index)
+  }
+
+  function aim(index: number) {
+    if (!drag || !items[index] || items[index].disabled || index === target) return
+    setDrag({ ...drag, position: index })
+    setMessage('Move ' + items[source].label + ' to position ' + (index + 1) + '.')
+    move(index)
+  }
+
+  function startPointer(event: PointerEvent<HTMLDivElement>, index: number) {
+    if (!onReorder || !event.isPrimary || event.button !== 0 || items[index].disabled || drag) return
+    if (event.pointerType === 'touch' && !(event.target as Element).closest('[data-grip]')) return
+    event.preventDefault()
+    list.current!.focus({ preventScroll: true })
+    list.current!.setPointerCapture(event.pointerId)
+    pointer.current = { id: event.pointerId, x: event.clientX, y: event.clientY, start: event.clientY, frame: 0 }
+    pickup(index)
+  }
+
+  function track(event: PointerEvent<HTMLDivElement>) {
+    const point = pointer.current
+    if (!point || point.id !== event.pointerId || !drag) return
+    point.x = event.clientX
+    point.y = event.clientY
+    cancelAnimationFrame(point.frame)
+    const node = viewport.current!
+    const bounds = node.getBoundingClientRect()
+    const update = () => {
+      const distance = point.y - bounds.top
+      const speed = distance < 32 ? -8 : distance > bounds.height - 32 ? 8 : 0
+      if (speed) node.scrollTop += speed
+      const offset = point.y - list.current!.getBoundingClientRect().top
+      const next = Math.max(0, Math.min(items.length - 1, Math.floor(offset / rowHeight)))
+      if (!items[next].disabled) {
+        setDrag({ id: drag.id, position: next })
+        setActiveId(items[next].id)
+        setMessage('Move ' + items[source].label + ' to position ' + (next + 1) + '.')
+      }
+      if (speed && pointer.current === point) point.frame = requestAnimationFrame(update)
+    }
+    update()
+  }
+
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (current < 0 || event.altKey || event.ctrlKey || event.metaKey) return
     const page = Math.max(1, Math.floor(viewport.current!.clientHeight / rowHeight))
     const steps: Record<string, number> = { ArrowDown: 1, ArrowUp: -1, PageDown: page, PageUp: -page }
+    if (drag && event.key === 'Escape') {
+      event.preventDefault()
+      finish(true)
+      return
+    }
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
-      onSelect(items[current].id)
+      if (event.repeat) return
+      if (drag) finish(false)
+      else if (onReorder && event.key === ' ') pickup(current)
+      else onSelect(items[current].id)
       return
     }
     if (!(event.key in steps) && event.key !== 'Home' && event.key !== 'End') return
@@ -318,32 +412,54 @@ function ListRows({ label, items, selectedId, onSelect, viewport }: VirtualisedL
     let index = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
       : Math.max(0, Math.min(items.length - 1, current + steps[event.key]))
     while (items[index]?.disabled) index += direction
-    if (items[index]) move(index)
+    if (drag) aim(index)
+    else if (items[index]) move(index)
   }
 
   const visible = Array.from({ length: Math.max(0, range.end - range.start) }, (_, i) => range.start + i)
   if (current >= 0 && !visible.includes(current)) visible.push(current)
-  return <div ref={list} role="listbox" aria-label={label} tabIndex={current < 0 ? -1 : 0}
+  if (source >= 0 && !visible.includes(source)) visible.push(source)
+  return <><div ref={list} role="listbox" aria-label={label} tabIndex={current < 0 ? -1 : 0}
     aria-activedescendant={current < 0 ? undefined : prefix + '-' + current}
     className="blui-virtualised-list" style={{ height: items.length * rowHeight }}
-    onKeyDown={onKeyDown} onFocus={() => move(current)}>
+    aria-describedby={onReorder ? prefix + '-instructions' : undefined}
+    onKeyDown={onKeyDown} onFocus={() => move(current)} onBlur={() => finish(true)}
+    onPointerMove={track} onPointerCancel={() => finish(true)}
+    onLostPointerCapture={() => { if (pointer.current) finish(true) }}
+    onPointerUp={event => {
+      const point = pointer.current
+      if (!point || point.id !== event.pointerId) return
+      const bounds = viewport.current!.getBoundingClientRect()
+      const outside = event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom
+      const click = Math.abs(point.start - event.clientY) < 4 && source === target
+      finish(outside || click)
+      if (click && !outside) onSelect(items[source].id)
+    }}>
     {visible.map(index => {
       const item = items[index]
       if (!item) return null
       return <div key={item.id} id={prefix + '-' + index} role="option"
         aria-posinset={index + 1} aria-setsize={items.length} aria-disabled={item.disabled}
         aria-selected={selectedId === item.id} data-active={current === index}
+        data-drag={drag ? index === source ? 'source' : index === target ? 'target' : undefined : undefined}
+        onPointerDown={event => startPointer(event, index)}
         style={{ top: index * rowHeight, height: rowHeight }}
         onClick={() => {
-          if (item.disabled) return
+          if (item.disabled || drag) return
           list.current!.focus({ preventScroll: true })
           move(index)
           onSelect(item.id)
         }}>
+        {onReorder && <span data-grip aria-hidden="true"><GripVertical /></span>}
         {item.label}
       </div>
     })}
   </div>
+  {onReorder && <>
+    <span className="blui-drag-note" id={prefix + '-instructions'}>Space to pick up, arrows to move, Enter to drop, Escape to cancel.</span>
+    <span className="blui-drag-note" role="status">{message}</span>
+  </>}</>
 }
 
 type InfiniteScrollProps = {
